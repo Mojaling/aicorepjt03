@@ -1,0 +1,29 @@
+@baseUrl = http://127.0.0.1:8000
+@tokenAddress = 0x55d398326f99059ff775485246999027b3197955
+
+### 서버 상태 (키 없이 사용 가능)
+GET {{baseUrl}}/health
+
+### 최근 24시간 전송 이벤트
+GET {{baseUrl}}/api/bsc/tokens/{{tokenAddress}}/transfers?hours=24
+
+### 컨트랙트 소스 검증·프록시 메타데이터
+GET {{baseUrl}}/api/bsc/tokens/{{tokenAddress}}/contract
+
+### 사용자 수량 기준을 지정한 분석
+POST {{baseUrl}}/api/analyze
+Content-Type: application/json
+
+{
+  "token_address": "{{tokenAddress}}",
+  "user_query": "최근 24시간 관찰 신호와 데이터 한계를 알려줘.",
+  "large_transfer_min_amount": "1000000"
+}
+
+### 기준을 생략하면 대량 여부는 판정 불가
+POST {{baseUrl}}/api/analyze
+Content-Type: application/json
+
+{
+  "token_address": "{{tokenAddress}}"
+}
