@@ -108,6 +108,27 @@ class MarketClient:
             "source": "DEX Screener",
         })
 
+    def get_candidates(self):
+        """최신 프로필 피드에서 Ethereum 주소만 선별한다. 위험 순위나 체인 전체 목록이 아니다."""
+        addresses=[]
+        errors=[]
+        feed_rows=0
+        available=0
+        for feed in ("latest","recent-updates"):
+            result=self._get(f"https://api.dexscreener.com/token-profiles/{feed}/v1",self._dex_gate)
+            if result.ok and not isinstance(result.data,list):result=failure("INVALID_RESPONSE","후보 목록 형식을 확인하지 못했습니다.")
+            if not result.ok:
+                errors.append({"feed":feed,**result.error.model_dump()})
+                continue
+            available+=1
+            feed_rows+=len(result.data)
+            for row in result.data[:200]:
+                if not isinstance(row,dict) or row.get("chainId")!="ethereum":continue
+                address=str(row.get("tokenAddress","")).lower()
+                if ADDRESS.fullmatch(address) and address not in addresses:addresses.append(address)
+        if not available:return failure(errors[0]["code"],"후보 피드를 조회하지 못했습니다.")
+        return Success(data={"addresses":addresses,"feed_rows":feed_rows,"errors":errors,"source":"DEX Screener 최신·수정 프로필"})
+
     def get_security(self, token_address: str):
         """상위 10개 주소 보유 비율과 컨트랙트 권한 관련 제공자 정보를 확인할 때 사용한다."""
         token_address = token_address.strip().lower()

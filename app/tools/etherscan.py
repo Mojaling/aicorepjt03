@@ -72,6 +72,8 @@ class EtherscanClient:
             return failure("INVALID_RESPONSE", "데이터 제공자의 응답이 JSON 형식이 아닙니다.")
         if not isinstance(body, dict) or "result" not in body:
             return failure("INVALID_RESPONSE", "데이터 제공자의 응답 형식이 올바르지 않습니다.")
+        if module=="proxy" and body.get("jsonrpc")=="2.0" and "error" not in body:
+            return Success(data=body["result"])
         if body.get("status") == "1":
             return Success(data=body["result"])
 

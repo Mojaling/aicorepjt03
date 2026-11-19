@@ -1,0 +1,375 @@
+{
+  "verified_at": "2026-11-19T05:53:57.557405+00:00",
+  "cases": [
+    {
+      "case_id": "paid-2021",
+      "case_chain_id": 1,
+      "source": "https://www.certik.com/blog/paid-network-post-mortem",
+      "receipts": [
+        {
+          "transaction_hash": "0x733dd279b3d24f3415f3850b8eceafc651c1998163dcd0352b9e83c46e2b33d9",
+          "source": "Etherscan eth_getTransactionReceipt",
+          "found": true,
+          "decoded_events": [
+            {
+              "event_id": "0x733dd279b3d24f3415f3850b8eceafc651c1998163dcd0352b9e83c46e2b33d9:124",
+              "type": "ownership_change",
+              "transaction_hash": "0x733dd279b3d24f3415f3850b8eceafc651c1998163dcd0352b9e83c46e2b33d9",
+              "log_index": 124,
+              "transaction_index": 116,
+              "block_number": 11979725,
+              "block_hash": "0xb4a545f2221b721978d1219f88eafd3be489677cc82f47c3408c6088bfb9e3b2",
+              "token_address": "0x7bb7580edb70170daf8a24afc6aaef93db720c24",
+              "emitter_address": "0x7bb7580edb70170daf8a24afc6aaef93db720c24",
+              "explorer_url": "https://etherscan.io/tx/0x733dd279b3d24f3415f3850b8eceafc651c1998163dcd0352b9e83c46e2b33d9",
+              "raw_log": {
+                "topics": [
+                  "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+                  "0x0000000000000000000000006ba10437fd18899a4d920b60a9663b9a1d7a1120",
+                  "0x00000000000000000000000018738290af1aaf96f0acfa945c9c31ab21cd65be"
+                ],
+                "data": "0x"
+              },
+              "previous": "0x6ba10437fd18899a4d920b60a9663b9a1d7a1120",
+              "current": "0x18738290af1aaf96f0acfa945c9c31ab21cd65be"
+            }
+          ],
+          "block_number": 11979725,
+          "status": "0x1",
+          "from_address": "0x6ba10437fd18899a4d920b60a9663b9a1d7a1120",
+          "to_address": "0x7bb7580edb70170daf8a24afc6aaef93db720c24",
+          "raw_logs": [
+            {
+              "address": "0x7bb7580edb70170daf8a24afc6aaef93db720c24",
+              "topics": [
+                "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+                "0x0000000000000000000000006ba10437fd18899a4d920b60a9663b9a1d7a1120",
+                "0x00000000000000000000000018738290af1aaf96f0acfa945c9c31ab21cd65be"
+              ],
+              "data": "0x",
+              "blockNumber": "0xb6cbcd",
+              "transactionHash": "0x733dd279b3d24f3415f3850b8eceafc651c1998163dcd0352b9e83c46e2b33d9",
+              "transactionIndex": "0x74",
+              "blockHash": "0xb4a545f2221b721978d1219f88eafd3be489677cc82f47c3408c6088bfb9e3b2",
+              "blockTimestamp": "0x60426c47",
+              "logIndex": "0x7c",
+              "removed": false
+            }
+          ]
+        },
+        {
+          "transaction_hash": "0xe4678ca53b308bb35f6fd393ca369e853f936788cd6c318cd38b0a25bec88b70",
+          "source": "Etherscan eth_getTransactionReceipt",
+          "found": true,
+          "decoded_events": [
+            {
+              "event_id": "0xe4678ca53b308bb35f6fd393ca369e853f936788cd6c318cd38b0a25bec88b70:228",
+              "type": "implementation_change",
+              "transaction_hash": "0xe4678ca53b308bb35f6fd393ca369e853f936788cd6c318cd38b0a25bec88b70",
+              "log_index": 228,
+              "transaction_index": 239,
+              "block_number": 11979824,
+              "block_hash": "0x0927220498d2164e17dd6412846cd2cdaaff4973e6b20cf8f1a95fe253ea3b9d",
+              "token_address": "0x8c8687fc965593dfb2f0b4eaefd55e9d8df348df",
+              "emitter_address": "0x8c8687fc965593dfb2f0b4eaefd55e9d8df348df",
+              "explorer_url": "https://etherscan.io/tx/0xe4678ca53b308bb35f6fd393ca369e853f936788cd6c318cd38b0a25bec88b70",
+              "raw_log": {
+                "topics": [
+                  "0xbc7cd75a20ee27fd9adebab32041f755214dbc6bffa90cc0225b39da2e5c2d3b",
+                  "0x000000000000000000000000b828e66eb5b41b9ada9aa42420a6542cd095b9c7"
+                ],
+                "data": "0x"
+              },
+              "current": "0xb828e66eb5b41b9ada9aa42420a6542cd095b9c7"
+            }
+          ],
+          "block_number": 11979824,
+          "status": "0x1",
+          "from_address": "0x18738290af1aaf96f0acfa945c9c31ab21cd65be",
+          "to_address": "0x7bb7580edb70170daf8a24afc6aaef93db720c24",
+          "raw_logs": [
+            {
+              "address": "0x8c8687fc965593dfb2f0b4eaefd55e9d8df348df",
+              "topics": [
+                "0xbc7cd75a20ee27fd9adebab32041f755214dbc6bffa90cc0225b39da2e5c2d3b",
+                "0x000000000000000000000000b828e66eb5b41b9ada9aa42420a6542cd095b9c7"
+              ],
+              "data": "0x",
+              "blockNumber": "0xb6cc30",
+              "transactionHash": "0xe4678ca53b308bb35f6fd393ca369e853f936788cd6c318cd38b0a25bec88b70",
+              "transactionIndex": "0xef",
+              "blockHash": "0x0927220498d2164e17dd6412846cd2cdaaff4973e6b20cf8f1a95fe253ea3b9d",
+              "blockTimestamp": "0x6042718f",
+              "logIndex": "0xe4",
+              "removed": false
+            }
+          ]
+        },
+        {
+          "transaction_hash": "0x3a483dd881d98541ebbd51e9a64daa700546bae9c2b33a30c2192f9981334b9b",
+          "source": "Etherscan eth_getTransactionReceipt",
+          "found": true,
+          "decoded_events": [
+            {
+              "event_id": "0x3a483dd881d98541ebbd51e9a64daa700546bae9c2b33a30c2192f9981334b9b:263",
+              "type": "burn",
+              "transaction_hash": "0x3a483dd881d98541ebbd51e9a64daa700546bae9c2b33a30c2192f9981334b9b",
+              "log_index": 263,
+              "transaction_index": 123,
+              "block_number": 11979832,
+              "block_hash": "0x9bea5f6553234d18dc0a53b355ddad59acf587f97abfa58b9d418990a1c50294",
+              "token_address": "0x8c8687fc965593dfb2f0b4eaefd55e9d8df348df",
+              "emitter_address": "0x8c8687fc965593dfb2f0b4eaefd55e9d8df348df",
+              "explorer_url": "https://etherscan.io/tx/0x3a483dd881d98541ebbd51e9a64daa700546bae9c2b33a30c2192f9981334b9b",
+              "raw_log": {
+                "topics": [
+                  "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+                  "0x000000000000000000000000d500aa2cffb70f460f4da6afa038ce35bed029bc",
+                  "0x0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "data": "0x0000000000000000000000000000000000000000003131a1c9983c1c5c238000"
+              },
+              "from_address": "0xd500aa2cffb70f460f4da6afa038ce35bed029bc",
+              "to_address": "0x0000000000000000000000000000000000000000",
+              "raw_value": "59471745571000000000000000"
+            }
+          ],
+          "block_number": 11979832,
+          "status": "0x1",
+          "from_address": "0x18738290af1aaf96f0acfa945c9c31ab21cd65be",
+          "to_address": "0x8c8687fc965593dfb2f0b4eaefd55e9d8df348df",
+          "raw_logs": [
+            {
+              "address": "0x8c8687fc965593dfb2f0b4eaefd55e9d8df348df",
+              "topics": [
+                "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+                "0x000000000000000000000000d500aa2cffb70f460f4da6afa038ce35bed029bc",
+                "0x0000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "data": "0x0000000000000000000000000000000000000000003131a1c9983c1c5c238000",
+              "blockNumber": "0xb6cc38",
+              "transactionHash": "0x3a483dd881d98541ebbd51e9a64daa700546bae9c2b33a30c2192f9981334b9b",
+              "transactionIndex": "0x7b",
+              "blockHash": "0x9bea5f6553234d18dc0a53b355ddad59acf587f97abfa58b9d418990a1c50294",
+              "blockTimestamp": "0x604271ef",
+              "logIndex": "0x107",
+              "removed": false
+            }
+          ]
+        },
+        {
+          "transaction_hash": "0x4bb10927ea7afc2336033574b74ebd6f73ef35ac0db1bb96229627c9d77555a0",
+          "source": "Etherscan eth_getTransactionReceipt",
+          "found": true,
+          "decoded_events": [
+            {
+              "event_id": "0x4bb10927ea7afc2336033574b74ebd6f73ef35ac0db1bb96229627c9d77555a0:191",
+              "type": "mint",
+              "transaction_hash": "0x4bb10927ea7afc2336033574b74ebd6f73ef35ac0db1bb96229627c9d77555a0",
+              "log_index": 191,
+              "transaction_index": 161,
+              "block_number": 11979840,
+              "block_hash": "0xeafbcc2d1051c50e19d012a6d4df5ca384f3052c867a7b9ddf6b838d429b8493",
+              "token_address": "0x8c8687fc965593dfb2f0b4eaefd55e9d8df348df",
+              "emitter_address": "0x8c8687fc965593dfb2f0b4eaefd55e9d8df348df",
+              "explorer_url": "https://etherscan.io/tx/0x4bb10927ea7afc2336033574b74ebd6f73ef35ac0db1bb96229627c9d77555a0",
+              "raw_log": {
+                "topics": [
+                  "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+                  "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "0x00000000000000000000000018738290af1aaf96f0acfa945c9c31ab21cd65be"
+                ],
+                "data": "0x0000000000000000000000000000000000000000003131a1c9983c1c5c238000"
+              },
+              "from_address": "0x0000000000000000000000000000000000000000",
+              "to_address": "0x18738290af1aaf96f0acfa945c9c31ab21cd65be",
+              "raw_value": "59471745571000000000000000"
+            }
+          ],
+          "block_number": 11979840,
+          "status": "0x1",
+          "from_address": "0x18738290af1aaf96f0acfa945c9c31ab21cd65be",
+          "to_address": "0x8c8687fc965593dfb2f0b4eaefd55e9d8df348df",
+          "raw_logs": [
+            {
+              "address": "0x8c8687fc965593dfb2f0b4eaefd55e9d8df348df",
+              "topics": [
+                "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+                "0x0000000000000000000000000000000000000000000000000000000000000000",
+                "0x00000000000000000000000018738290af1aaf96f0acfa945c9c31ab21cd65be"
+              ],
+              "data": "0x0000000000000000000000000000000000000000003131a1c9983c1c5c238000",
+              "blockNumber": "0xb6cc40",
+              "transactionHash": "0x4bb10927ea7afc2336033574b74ebd6f73ef35ac0db1bb96229627c9d77555a0",
+              "transactionIndex": "0xa1",
+              "blockHash": "0xeafbcc2d1051c50e19d012a6d4df5ca384f3052c867a7b9ddf6b838d429b8493",
+              "blockTimestamp": "0x6042725d",
+              "logIndex": "0xbf",
+              "removed": false
+            }
+          ]
+        },
+        {
+          "transaction_hash": "0xe3f1b8852b574683fda5036cd337b7641d027404d482cdb32328fc86c452aef2",
+          "source": "Etherscan eth_getTransactionReceipt",
+          "found": true,
+          "decoded_events": [
+            {
+              "event_id": "0xe3f1b8852b574683fda5036cd337b7641d027404d482cdb32328fc86c452aef2:8",
+              "type": "transfer",
+              "transaction_hash": "0xe3f1b8852b574683fda5036cd337b7641d027404d482cdb32328fc86c452aef2",
+              "log_index": 8,
+              "transaction_index": 6,
+              "block_number": 11979859,
+              "block_hash": "0x8a51851a5fec5d7dfd9897a58c65537b8650591f9fb973901334552e71708984",
+              "token_address": "0x8c8687fc965593dfb2f0b4eaefd55e9d8df348df",
+              "emitter_address": "0x8c8687fc965593dfb2f0b4eaefd55e9d8df348df",
+              "explorer_url": "https://etherscan.io/tx/0xe3f1b8852b574683fda5036cd337b7641d027404d482cdb32328fc86c452aef2",
+              "raw_log": {
+                "topics": [
+                  "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+                  "0x00000000000000000000000018738290af1aaf96f0acfa945c9c31ab21cd65be",
+                  "0x00000000000000000000000075e5852385fa856791d703e3f04da24f5bc13975"
+                ],
+                "data": "0x000000000000000000000000000000000000000000002a9b3c8a50d187ec0000"
+              },
+              "from_address": "0x18738290af1aaf96f0acfa945c9c31ab21cd65be",
+              "to_address": "0x75e5852385fa856791d703e3f04da24f5bc13975",
+              "raw_value": "201203000000000000000000"
+            },
+            {
+              "event_id": "0xe3f1b8852b574683fda5036cd337b7641d027404d482cdb32328fc86c452aef2:10",
+              "type": "transfer",
+              "transaction_hash": "0xe3f1b8852b574683fda5036cd337b7641d027404d482cdb32328fc86c452aef2",
+              "log_index": 10,
+              "transaction_index": 6,
+              "block_number": 11979859,
+              "block_hash": "0x8a51851a5fec5d7dfd9897a58c65537b8650591f9fb973901334552e71708984",
+              "token_address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+              "emitter_address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+              "explorer_url": "https://etherscan.io/tx/0xe3f1b8852b574683fda5036cd337b7641d027404d482cdb32328fc86c452aef2",
+              "raw_log": {
+                "topics": [
+                  "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+                  "0x00000000000000000000000075e5852385fa856791d703e3f04da24f5bc13975",
+                  "0x0000000000000000000000007a250d5630b4cf539739df2c5dacb4c659f2488d"
+                ],
+                "data": "0x000000000000000000000000000000000000000000000011451ee472550821fd"
+              },
+              "from_address": "0x75e5852385fa856791d703e3f04da24f5bc13975",
+              "to_address": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+              "raw_value": "318575318670684725757"
+            }
+          ],
+          "block_number": 11979859,
+          "status": "0x1",
+          "from_address": "0x18738290af1aaf96f0acfa945c9c31ab21cd65be",
+          "to_address": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+          "raw_logs": [
+            {
+              "address": "0x8c8687fc965593dfb2f0b4eaefd55e9d8df348df",
+              "topics": [
+                "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+                "0x00000000000000000000000018738290af1aaf96f0acfa945c9c31ab21cd65be",
+                "0x00000000000000000000000075e5852385fa856791d703e3f04da24f5bc13975"
+              ],
+              "data": "0x000000000000000000000000000000000000000000002a9b3c8a50d187ec0000",
+              "blockNumber": "0xb6cc53",
+              "transactionHash": "0xe3f1b8852b574683fda5036cd337b7641d027404d482cdb32328fc86c452aef2",
+              "transactionIndex": "0x6",
+              "blockHash": "0x8a51851a5fec5d7dfd9897a58c65537b8650591f9fb973901334552e71708984",
+              "blockTimestamp": "0x60427357",
+              "logIndex": "0x8",
+              "removed": false
+            },
+            {
+              "address": "0x8c8687fc965593dfb2f0b4eaefd55e9d8df348df",
+              "topics": [
+                "0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925",
+                "0x00000000000000000000000018738290af1aaf96f0acfa945c9c31ab21cd65be",
+                "0x0000000000000000000000007a250d5630b4cf539739df2c5dacb4c659f2488d"
+              ],
+              "data": "0xffffffffffffffffffffffffffffffffffffffffffffd564c375af2e7813ffff",
+              "blockNumber": "0xb6cc53",
+              "transactionHash": "0xe3f1b8852b574683fda5036cd337b7641d027404d482cdb32328fc86c452aef2",
+              "transactionIndex": "0x6",
+              "blockHash": "0x8a51851a5fec5d7dfd9897a58c65537b8650591f9fb973901334552e71708984",
+              "blockTimestamp": "0x60427357",
+              "logIndex": "0x9",
+              "removed": false
+            },
+            {
+              "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+              "topics": [
+                "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+                "0x00000000000000000000000075e5852385fa856791d703e3f04da24f5bc13975",
+                "0x0000000000000000000000007a250d5630b4cf539739df2c5dacb4c659f2488d"
+              ],
+              "data": "0x000000000000000000000000000000000000000000000011451ee472550821fd",
+              "blockNumber": "0xb6cc53",
+              "transactionHash": "0xe3f1b8852b574683fda5036cd337b7641d027404d482cdb32328fc86c452aef2",
+              "transactionIndex": "0x6",
+              "blockHash": "0x8a51851a5fec5d7dfd9897a58c65537b8650591f9fb973901334552e71708984",
+              "blockTimestamp": "0x60427357",
+              "logIndex": "0xa",
+              "removed": false
+            },
+            {
+              "address": "0x75e5852385fa856791d703e3f04da24f5bc13975",
+              "topics": [
+                "0x1c411e9a96e071241c2f21f7726b17ae89e3cab4c78be50e062b03a9fffbbad1"
+              ],
+              "data": "0x000000000000000000000000000000000000000000012c951352a19b6957b5e0000000000000000000000000000000000000000000000068e1d60c503ad18fdd",
+              "blockNumber": "0xb6cc53",
+              "transactionHash": "0xe3f1b8852b574683fda5036cd337b7641d027404d482cdb32328fc86c452aef2",
+              "transactionIndex": "0x6",
+              "blockHash": "0x8a51851a5fec5d7dfd9897a58c65537b8650591f9fb973901334552e71708984",
+              "blockTimestamp": "0x60427357",
+              "logIndex": "0xb",
+              "removed": false
+            },
+            {
+              "address": "0x75e5852385fa856791d703e3f04da24f5bc13975",
+              "topics": [
+                "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822",
+                "0x0000000000000000000000007a250d5630b4cf539739df2c5dacb4c659f2488d",
+                "0x0000000000000000000000007a250d5630b4cf539739df2c5dacb4c659f2488d"
+              ],
+              "data": "0x000000000000000000000000000000000000000000002a9b3c8a50d187ec000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011451ee472550821fd",
+              "blockNumber": "0xb6cc53",
+              "transactionHash": "0xe3f1b8852b574683fda5036cd337b7641d027404d482cdb32328fc86c452aef2",
+              "transactionIndex": "0x6",
+              "blockHash": "0x8a51851a5fec5d7dfd9897a58c65537b8650591f9fb973901334552e71708984",
+              "blockTimestamp": "0x60427357",
+              "logIndex": "0xc",
+              "removed": false
+            },
+            {
+              "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+              "topics": [
+                "0x7fcf532c15f0a6db0bd6d0e038bea71d30d808c7d98cb3bf7268a95bf5081b65",
+                "0x0000000000000000000000007a250d5630b4cf539739df2c5dacb4c659f2488d"
+              ],
+              "data": "0x000000000000000000000000000000000000000000000011451ee472550821fd",
+              "blockNumber": "0xb6cc53",
+              "transactionHash": "0xe3f1b8852b574683fda5036cd337b7641d027404d482cdb32328fc86c452aef2",
+              "transactionIndex": "0x6",
+              "blockHash": "0x8a51851a5fec5d7dfd9897a58c65537b8650591f9fb973901334552e71708984",
+              "blockTimestamp": "0x60427357",
+              "logIndex": "0xd",
+              "removed": false
+            }
+          ]
+        }
+      ],
+      "notice": "확인된 참조 거래만 보존하며 사건 전체 원본 그래프나 유죄/정상 학습 데이터라고 주장하지 않습니다."
+    },
+    {
+      "case_id": "safemoon-verdict-2025",
+      "case_chain_id": 56,
+      "source": "https://www.justice.gov/usao-edny/pr/chief-executive-officer-digital-asset-company-found-guilty-multi-million-dollar-crypto",
+      "receipts": [],
+      "notice": "확인된 참조 거래만 보존하며 사건 전체 원본 그래프나 유죄/정상 학습 데이터라고 주장하지 않습니다."
+    }
+  ]
+}

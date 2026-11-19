@@ -12,6 +12,7 @@ from app.agent.llm import LLMGateway
 from app.agent.audit import ExecutionEvaluator
 from app.tools.calendar import CalendarService, CalendarWindow, RegisterPlan
 from app.tools.knowledge import KnowledgeService, SearchDocuments
+from app.monitoring.service import MonitoringService
 
 
 class SessionBusy(Exception):
@@ -40,6 +41,7 @@ class Runtime:
         self.executor = ThreadPoolExecutor(max_workers=4, thread_name_prefix="observation")
         self._busy = set()
         self._lock = Lock()
+        self.monitoring=MonitoringService(self)
 
     @staticmethod
     def redact(value):

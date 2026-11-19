@@ -32,11 +32,12 @@ function showPage(page) {
   window.scrollTo(0,0);
   document.querySelectorAll(".page").forEach(section => {section.hidden = section.id !== "page-" + page; section.classList.toggle("active", !section.hidden);});
   document.querySelectorAll(".nav-item").forEach(button => button.classList.toggle("active", button.dataset.page === page));
-  $("#page-label").textContent = {planner:"관찰 플래너",plans:"저장한 계획",logs:"실행 기록",resources:"문서·일정"}[page];
+  $("#page-label").textContent = {monitors:"토큰 모니터링",planner:"관찰 플래너",plans:"저장한 계획",logs:"실행 기록",resources:"문서·일정"}[page];
   $("#hero").hidden = page !== "planner";
   if (page === "plans") loadPlans().catch(error => toast(error.message));
   if (page === "logs") loadLogs().catch(error => toast(error.message));
   if (page === "resources") loadIntegrations().catch(error=>toast(error.message));
+  if (page === "monitors" && typeof loadMonitors === "function") loadMonitors().catch(error=>toast(error.message));
 }
 document.querySelectorAll("[data-page]").forEach(button => button.addEventListener("click", () => showPage(button.dataset.page)));
 function switchMode(agent) {

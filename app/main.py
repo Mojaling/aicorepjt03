@@ -2,6 +2,7 @@ from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
 from typing import Annotated, Any
+from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
@@ -18,8 +19,22 @@ from app.runtime import Runtime, SessionBusy
 from app.schemas import AnalysisData, AnalyzeRequest, ContractData, Failure, Success, TokenAddress, TransferData, failure
 from app.tools.calendar import CalendarWindow, RegisterPlan
 from app.tools.knowledge import SearchDocuments
+from app.monitoring.policy import MonitorInput,POLICY
+from app.monitoring.patterns import references
 
-app = FastAPI(title="CHAINNOTE · 이더리움 관찰 플래너", version="1.0.0",
+
+@asynccontextmanager
+async def lifespan(application):
+    # 테스트에서 다른 의존성을 대체하면 무관한 실제 수집기를 실행하지 않는다.
+    factory=application.dependency_overrides.get(get_runtime)
+    service=factory() if factory else get_runtime() if not application.dependency_overrides else None
+    if service:service.monitoring.start()
+    try:yield
+    finally:
+        if service:service.monitoring.stop()
+        if not factory:get_runtime.cache_clear()
+
+app = FastAPI(title="CHAINNOTE · 토큰 관찰", version="1.1.0",lifespan=lifespan,
               description="공개 데이터 기반 관찰 계획, 제약 판단·재계획, 실행 로그. 투자 조언이나 범죄 판단을 하지 않습니다.")
 app.add_middleware(CORSMiddleware, allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"],
                    allow_methods=["GET", "POST", "PUT", "DELETE"], allow_headers=["Content-Type"])
@@ -274,6 +289,65 @@ def calendar_events(service: Service,starts_at: datetime,ends_at: datetime):
 @app.post("/api/calendar/registrations",status_code=201)
 def register_calendar(request: RegisterPlan,service: Service):
     return tool_response(service.calendar.register_plan(request.plan_id))
+
+
+@app.get("/api/monitors")
+def monitors(service: Service):
+    values=service.monitoring.store.list()
+    return Success(data={"monitors":values,"interval_seconds":service.settings.monitor_interval_seconds,
+                         "max_tokens":service.settings.monitor_max_tokens,"policy":POLICY,
+                         "discovery":service.monitoring.store.discovery(),
+                         "collector_running":bool(service.monitoring.thread and service.monitoring.thread.is_alive())})
+
+
+@app.post("/api/monitors",status_code=202)
+def add_monitor(request: MonitorInput,service: Service):
+    try:return Success(data=service.monitoring.add(request.token_address))
+    except ValueError as exc:return api_error(409,"MONITOR_LIMIT",str(exc))
+
+
+@app.get("/api/monitors/{identifier}")
+def monitor_detail(identifier: str,service: Service):
+    value=service.monitoring.detail(identifier)
+    return Success(data=value) if value else api_error(404,"NOT_FOUND","관찰 대상을 찾을 수 없습니다.")
+
+
+@app.post("/api/monitors/{identifier}/collect",status_code=202)
+def collect_monitor(identifier: str,service: Service):
+    value=service.monitoring.store.get(identifier)
+    if not value:return api_error(404,"NOT_FOUND","관찰 대상을 찾을 수 없습니다.")
+    if not value["enabled"]:return api_error(409,"MONITOR_PAUSED","관찰을 재개한 뒤 수집하세요.")
+    service.monitoring.store.request(identifier)
+    service.monitoring.changed.set()
+    return Success(data={"queued":True})
+
+
+@app.post("/api/monitors/{identifier}/pause")
+def pause_monitor(identifier: str,service: Service):
+    if not service.monitoring.store.get(identifier):return api_error(404,"NOT_FOUND","관찰 대상을 찾을 수 없습니다.")
+    service.monitoring.store.enable(identifier,False,service.settings.monitor_max_tokens)
+    return Success(data={"enabled":False})
+
+
+@app.post("/api/monitors/{identifier}/resume",status_code=202)
+def resume_monitor(identifier: str,service: Service):
+    if not service.monitoring.store.get(identifier):return api_error(404,"NOT_FOUND","관찰 대상을 찾을 수 없습니다.")
+    try:service.monitoring.store.enable(identifier,True,service.settings.monitor_max_tokens)
+    except ValueError as exc:return api_error(409,"MONITOR_LIMIT",str(exc))
+    service.monitoring.changed.set()
+    return Success(data={"enabled":True})
+
+
+@app.get("/api/reference-cases")
+def reference_cases():return Success(data={"cases":references(),"notice":"사례의 공통 이벤트 구조를 비교합니다. 통계적 유사도·범죄 확률·새 토큰의 법적 판단이 아닙니다."})
+
+
+@app.post("/api/discovery/{action}",status_code=202)
+def toggle_discovery(action: str,service: Service):
+    if action not in {"start","stop"}:return api_error(422,"INVALID_ARGUMENT","start 또는 stop을 지정하세요.")
+    state=service.monitoring.store.discovery(action=="start")
+    service.monitoring.changed.set()
+    return Success(data=state)
 
 
 app.mount("/", StaticFiles(directory=Path(__file__).resolve().parent.parent / "frontend", html=True), name="frontend")

@@ -4,6 +4,22 @@ Base URL: `http://127.0.0.1:8000`. 요청/응답은 JSON. Swagger `/docs`, 기�
 
 성공 `{"ok":true,"data":...}`, 실패 `{"ok":false,"error":{"code":"...","message":"..."}}`.
 
+## 자동 모니터링
+
+| 메서드 | 경로 | 설명 |
+|---|---|---|
+| GET | `/api/monitors` | 대상·최신 측정·기준·주기·수집기·자동 후보 탐색 상태 |
+| POST | `/api/monitors` | `{"token_address":"0x..."}`만 입력. HTTP 202, 자동 첫 수집. 중복 주소는 같은 ID·이력 유지, 정지 대상은 직접 재등록하면 재개 |
+| GET | `/api/monitors/{id}` | 최신 네 지표·블록 수집률·원본 링크·흐름·사례 비교·최근 200개 이력 |
+| POST | `/api/monitors/{id}/collect` | 다음 수집 예약을 앞당김. 정지 대상이면 409 |
+| POST | `/api/monitors/{id}/pause` | 이후 수집 정지, 이력 보존. 진행 중 요청은 마무리될 수 있음 |
+| POST | `/api/monitors/{id}/resume` | 수집 재개. 동시 대상 상한이면 409 |
+| POST | `/api/discovery/start` | 추가 입력 없이 후보 탐색 시작, 설정 영속 저장 |
+| POST | `/api/discovery/stop` | 후보 추가 중지. 이미 등록된 대상의 수집과 별개 |
+| GET | `/api/reference-cases` | 출처·법적 맥락·사건 체인·비교 단계·확보한 참조 영수증 근거 |
+
+일반 사용자에게 주기·수집 상한·대량 기준 입력을 요구하지 않는다. 기본값과 한계는 응답·화면에 공개한다. 백그라운드 수집은 서버 프로세스 실행 중 동작한다. 자동 수집은 LLM을 호출하지 않으며 기존 Agent Tool 실행 로그와 별도로 `monitor_*` 테이블에 범위·이벤트·측정을 보존한다. [세부 정책](MONITORING.md).
+
 ## 대화와 실행
 
 | 메서드 | 경로 | 설명 |

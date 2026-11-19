@@ -30,6 +30,12 @@ class Settings(BaseModel):
     google_credentials_path: Path = PROJECT_ROOT / "data" / "google-client.json"
     google_token_path: Path = PROJECT_ROOT / "data" / "google-token.json"
     google_calendar_id: str = "primary"
+    ethereum_rpc_url: str = "https://ethereum-rpc.publicnode.com"
+    monitor_interval_seconds: int = Field(default=900,ge=60,le=86400)
+    monitor_max_tokens: int = Field(default=5,ge=1,le=20)
+    monitor_rpc_daily_budget: int = Field(default=10000,ge=50,le=50000)
+    monitor_log_calls_per_cycle: int = Field(default=16,ge=1,le=40)
+    monitor_confirmations: int = Field(default=12,ge=2,le=128)
 
     @property
     def llm_configured(self) -> bool:
@@ -61,5 +67,11 @@ def get_settings() -> Settings:
         google_credentials_path=values.get("GOOGLE_CREDENTIALS_PATH") or PROJECT_ROOT / "data" / "google-client.json",
         google_token_path=values.get("GOOGLE_TOKEN_PATH") or PROJECT_ROOT / "data" / "google-token.json",
         google_calendar_id=values.get("GOOGLE_CALENDAR_ID") or "primary",
+        ethereum_rpc_url=values.get("ETHEREUM_RPC_URL") or "https://ethereum-rpc.publicnode.com",
+        monitor_interval_seconds=values.get("MONITOR_INTERVAL_SECONDS") or "900",
+        monitor_max_tokens=values.get("MONITOR_MAX_TOKENS") or "5",
+        monitor_rpc_daily_budget=values.get("MONITOR_RPC_DAILY_BUDGET") or "10000",
+        monitor_log_calls_per_cycle=values.get("MONITOR_LOG_CALLS_PER_CYCLE") or "16",
+        monitor_confirmations=values.get("MONITOR_CONFIRMATIONS") or "12",
     )
 

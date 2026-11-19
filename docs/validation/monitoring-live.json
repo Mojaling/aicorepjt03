@@ -1,0 +1,765 @@
+{
+  "checked_at": "2026-11-19T06:27:23.018749+00:00",
+  "collector_running": true,
+  "interval_seconds": 900,
+  "discovery": {
+    "checked_at": "2026-11-19T06:16:46.768249+00:00",
+    "added_addresses": [
+      "0xd08481058399490b83a72676901d4e9db70e75ac",
+      "0x0a58153a0cd1cfaea94ce1f7fdc5d7e679eca936"
+    ],
+    "candidate_count": 2,
+    "error": null,
+    "feed_rows": 60,
+    "feed_errors": [],
+    "message": "관찰 후보를 자동 등록했습니다.",
+    "enabled": true,
+    "next_due": 1795069906.7399585,
+    "scope": "DEX Screener 최신·수정 프로필의 Ethereum 주소 · 피드 제공 순서 · 남은 관찰 슬롯만 등록",
+    "limitations": "유료 프로필 등 목록 편향이 있으며 전체 네트워크 탐색·위험도 순위가 아닙니다. 등록된 대상은 자동 교체하지 않습니다."
+  },
+  "observations": [
+    {
+      "token_address": "0x0a58153a0cd1cfaea94ce1f7fdc5d7e679eca936",
+      "enabled": true,
+      "collecting": false,
+      "last_error": "제공자가 반환한 목록에서 해당 토큰의 Ethereum 풀을 확인하지 못했습니다.",
+      "sample_count": 2,
+      "as_of": "2026-11-19T06:20:05.220392+00:00",
+      "status": "판정 불가",
+      "coverage": {
+        "start_block": 26440094,
+        "end_block": 26447281,
+        "covered_blocks": 7188,
+        "total_blocks": 7188,
+        "complete": true,
+        "queried_block_percent": 100.0,
+        "window_start": 1794982655,
+        "window_end": 1795069055,
+        "confirmations": 12,
+        "source": "Ethereum JSON-RPC eth_getLogs",
+        "scope_addresses": [
+          "0x0a58153a0cd1cfaea94ce1f7fdc5d7e679eca936"
+        ]
+      },
+      "metrics": [
+        {
+          "name": "상위 보유자 집중도",
+          "status": "관찰 필요",
+          "value": {
+            "observed_percent": "69.367023725364345800",
+            "complete": true,
+            "source": "GoPlus",
+            "holders": [
+              {
+                "address": "0xa6237656d15a7f15348c7fd9a0e11551c516e378",
+                "share": "0.536437332405699852",
+                "balance": "4215937660126.771747049971136225",
+                "tag": "UniswapV2",
+                "is_contract": true
+              },
+              {
+                "address": "0x53f7ac76ea0212753b6c2feeb21e340643be5c0e",
+                "share": "0.074951432272431185",
+                "balance": "589054017886.295453842413671462",
+                "tag": "",
+                "is_contract": false
+              },
+              {
+                "address": "0xbd7b914c5f33829585227b7474f9ca67bbbfe2ac",
+                "share": "0.015113247414752291",
+                "balance": "118777171336.911867806499525049",
+                "tag": "",
+                "is_contract": false
+              },
+              {
+                "address": "0xe247e96f4a95bb164e5633f9bbb43a2311e0b75f",
+                "share": "0.014708297686585140",
+                "balance": "115594613550",
+                "tag": "",
+                "is_contract": false
+              },
+              {
+                "address": "0xf786a8a224561bf35012934b711f2b84d666b751",
+                "share": "0.011271421573274021",
+                "balance": "88583712995.561795417691114084",
+                "tag": "",
+                "is_contract": false
+              },
+              {
+                "address": "0x190417184a9a19386c29022399d6b291fac6c92d",
+                "share": "0.010633471128300307",
+                "balance": "83569969276.052656500647677902",
+                "tag": "",
+                "is_contract": false
+              },
+              {
+                "address": "0x465a2d97d9b560c72487dbfbbf8e518570e45392",
+                "share": "0.008978360648471097",
+                "balance": "70562219475.549927681374239813",
+                "tag": "",
+                "is_contract": true
+              },
+              {
+                "address": "0x9559d93e8a77dead8c62b88562103e696d0fad0d",
+                "share": "0.008805929821721536",
+                "balance": "69207060965.234911710326699994",
+                "tag": "",
+                "is_contract": false
+              },
+              {
+                "address": "0xd86189a2f54f9f8fe63ddd28469d5ccde5d431c3",
+                "share": "0.006408727407813229",
+                "balance": "50367104599",
+                "tag": "",
+                "is_contract": false
+              },
+              {
+                "address": "0xf4a6b733a56d2a4531b3e538d4edbd82180346f2",
+                "share": "0.006362016894594800",
+                "balance": "50000000000",
+                "tag": "",
+                "is_contract": false
+              }
+            ]
+          },
+          "criterion": "운영 기본값: 상위 10개 주소 합계 50% 이상",
+          "limitations": [
+            "주소는 실제 운영 주체와 다르며 LP·소각 주소를 임의 제외하지 않습니다.",
+            "GoPlus의 분석·인덱싱 결과이며 동일 블록의 직접 검증 결과가 아닙니다."
+          ]
+        },
+        {
+          "name": "최근 24시간 대량 전송",
+          "status": "정상",
+          "value": {
+            "observed_transfer_event_count": 0,
+            "observed_large_transfer_event_count": 0,
+            "complete": true,
+            "coverage": {
+              "start_block": 26440094,
+              "end_block": 26447281,
+              "covered_blocks": 7188,
+              "total_blocks": 7188,
+              "complete": true,
+              "queried_block_percent": 100.0,
+              "window_start": 1794982655,
+              "window_end": 1795069055,
+              "confirmations": 12,
+              "source": "Ethereum JSON-RPC eth_getLogs",
+              "scope_addresses": [
+                "0x0a58153a0cd1cfaea94ce1f7fdc5d7e679eca936"
+              ]
+            },
+            "reference_supply_raw": "7859142914643976769291210789845",
+            "large_transfer_threshold_raw": "78591429146439767692912107899",
+            "large_transfer_threshold_amount": "78591429146.439767692912107899",
+            "observed_large_transfer_total_amount": "0",
+            "mint_count": 0,
+            "burn_count": 0,
+            "source": "Ethereum JSON-RPC eth_getLogs"
+          },
+          "criterion": "운영 기본값: 이전 관찰 발행량(없으면 현재)의 1% 이상. 확정 블록 기준 최근 24시간",
+          "limitations": [
+            "미완료 블록이 있으면 건수·규모는 확인된 범위의 하한입니다.",
+            "logIndex로 이벤트를 구별하고 전송 수량은 원본 정수로 합산합니다.",
+            "확정 대기 블록은 제외하며 제공자 인덱싱·응답 한계가 있습니다.",
+            "전송은 매매·자금 전용의 증거가 아닙니다."
+          ]
+        },
+        {
+          "name": "거래량 또는 유동성 급감",
+          "status": "판정 불가",
+          "value": {
+            "pool_address": null,
+            "current_liquidity_usd": null,
+            "current_volume_h24": null,
+            "comparisons": [
+              {
+                "hours": 1,
+                "baseline_at": null,
+                "actual_seconds": null,
+                "liquidity_drop_percent": null,
+                "volume_drop_percent": null
+              },
+              {
+                "hours": 24,
+                "baseline_at": null,
+                "actual_seconds": null,
+                "liquidity_drop_percent": null,
+                "volume_drop_percent": null
+              }
+            ],
+            "source": "DEX Screener"
+          },
+          "criterion": "운영 기본값: 동일 풀의 1시간·24시간 비교, 유동성 20% 또는 24시간 이동 거래량 30% 이상 감소",
+          "limitations": [
+            "첫 조회에는 비교 이력이 없습니다. 자료를 자동 누적한 뒤 계산합니다.",
+            "선택한 풀의 관측 값이며 모든 DEX를 합친 유동성이 아닙니다.",
+            "달러 유동성 감소를 실제 인출로 단정하지 않습니다. 거래량은 겹칠 수 있는 24시간 이동 합계입니다."
+          ]
+        },
+        {
+          "name": "컨트랙트 권한 집중",
+          "status": "판정 불가",
+          "value": {
+            "owner_address": "0x0000000000000000000000000000000000000000",
+            "authorities": {
+              "owner": "0x0000000000000000000000000000000000000000",
+              "implementation": "0x0000000000000000000000000000000000000000",
+              "admin": "0x0000000000000000000000000000000000000000",
+              "beacon": "0x0000000000000000000000000000000000000000"
+            },
+            "controller_kinds": {},
+            "provider_flags": {
+              "is_open_source": true,
+              "is_proxy": false,
+              "is_mintable": false,
+              "transfer_pausable": false,
+              "owner_change_balance": false,
+              "can_take_back_ownership": false
+            },
+            "observed_signals": [],
+            "change_event_count": 0,
+            "scope": [
+              "owner() 읽기",
+              "ERC-1967 admin·implementation·beacon 슬롯",
+              "관측된 관리 주소의 코드 존재 여부"
+            ],
+            "full_authority_verification": "판정 불가",
+            "source": "Ethereum JSON-RPC + GoPlus",
+            "block": {
+              "number": 26447281,
+              "timestamp": 1795069055,
+              "hash": "0x4ef896cbbcc6e13c485dd9b530c982beec0694978cd37659cd8933bd5c2d54d3"
+            },
+            "unavailable_calls": {}
+          },
+          "criterion": "owner()·ERC-1967 슬롯·표준 권한 변경 이벤트를 직접 확인. 전체 권한 미검증",
+          "limitations": [
+            "0 주소·0 슬롯은 모든 권한이 없다는 증명이 아닙니다.",
+            "역할 전체·멀티시그 구성·타임락·비표준 프록시·숨은 권한은 전수 검증하지 않습니다.",
+            "관측된 관리 구조·기능과 실제 권한 행사 가능성·운영 주체는 구분합니다."
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "id": "paid-2021",
+          "status": "판정 불가",
+          "matched_count": 0,
+          "receipt_count": 5
+        },
+        {
+          "id": "safemoon-verdict-2025",
+          "status": "판정 불가",
+          "matched_count": 0,
+          "receipt_count": 0
+        }
+      ],
+      "history_timestamps": [
+        "2026-11-19T06:17:10.065007+00:00",
+        "2026-11-19T06:20:05.220392+00:00"
+      ]
+    },
+    {
+      "token_address": "0xd08481058399490b83a72676901d4e9db70e75ac",
+      "enabled": true,
+      "collecting": false,
+      "last_error": "제공자가 반환한 목록에서 해당 토큰의 Ethereum 풀을 확인하지 못했습니다.",
+      "sample_count": 1,
+      "as_of": "2026-11-19T06:16:51.113432+00:00",
+      "status": "판정 불가",
+      "coverage": {
+        "start_block": 26440077,
+        "end_block": 26447264,
+        "covered_blocks": 7188,
+        "total_blocks": 7188,
+        "complete": true,
+        "queried_block_percent": 100.0,
+        "window_start": 1794982451,
+        "window_end": 1795068851,
+        "confirmations": 12,
+        "source": "Ethereum JSON-RPC eth_getLogs",
+        "scope_addresses": [
+          "0xd08481058399490b83a72676901d4e9db70e75ac"
+        ]
+      },
+      "metrics": [
+        {
+          "name": "상위 보유자 집중도",
+          "status": "관찰 필요",
+          "value": {
+            "observed_percent": "81.271695335604400100",
+            "complete": true,
+            "source": "GoPlus",
+            "holders": [
+              {
+                "address": "0xfdc5d049bb4ddc0f0c6fc31829a51aac25b7bb3a",
+                "share": "0.112678237390337127",
+                "balance": "225243107",
+                "tag": "",
+                "is_contract": false
+              },
+              {
+                "address": "0x907bd155704321d8c27d7ce8d9a51452e7eb22b6",
+                "share": "0.111385993112182898",
+                "balance": "222659918.595959595959595959",
+                "tag": "",
+                "is_contract": false
+              },
+              {
+                "address": "0xa8325b64343e3a71f5f06c14bc4b817db0abe086",
+                "share": "0.110662438823135053",
+                "balance": "221213538",
+                "tag": "",
+                "is_contract": false
+              },
+              {
+                "address": "0xcf7f186ead3dd805d8bf59cd5b007b0977e3f927",
+                "share": "0.109305769828593045",
+                "balance": "218501564.982152514872904272",
+                "tag": "",
+                "is_contract": false
+              },
+              {
+                "address": "0xbda05478d4c3ac7df961042d871a19f37c062033",
+                "share": "0.108496828891859765",
+                "balance": "216884497",
+                "tag": "",
+                "is_contract": false
+              },
+              {
+                "address": "0xfadb3cf02993e327d382371737a93f8c303f2150",
+                "share": "0.067656848536625794",
+                "balance": "135245626.193340315882619457",
+                "tag": "",
+                "is_contract": false
+              },
+              {
+                "address": "0xc1c39b9cebd6c5af891af3e8bc8911fddd76d6d2",
+                "share": "0.056844494679504657",
+                "balance": "113631797",
+                "tag": "",
+                "is_contract": false
+              },
+              {
+                "address": "0x62f830510fbfe094356c8bc54167113d957f0121",
+                "share": "0.050256583793222074",
+                "balance": "100462603.453556888571951051",
+                "tag": "UniswapV3",
+                "is_contract": true
+              },
+              {
+                "address": "0x8f5b2a3e4a5ea65fd9fbb60be165d04c48b54f97",
+                "share": "0.045830847656556131",
+                "balance": "91615584",
+                "tag": "",
+                "is_contract": false
+              },
+              {
+                "address": "0x779bfa0b198987eda765101973c96c5a38c2b19c",
+                "share": "0.039598910644027457",
+                "balance": "79157980.048781",
+                "tag": "",
+                "is_contract": false
+              }
+            ]
+          },
+          "criterion": "운영 기본값: 상위 10개 주소 합계 50% 이상",
+          "limitations": [
+            "주소는 실제 운영 주체와 다르며 LP·소각 주소를 임의 제외하지 않습니다.",
+            "GoPlus의 분석·인덱싱 결과이며 동일 블록의 직접 검증 결과가 아닙니다."
+          ]
+        },
+        {
+          "name": "최근 24시간 대량 전송",
+          "status": "정상",
+          "value": {
+            "observed_transfer_event_count": 0,
+            "observed_large_transfer_event_count": 0,
+            "complete": true,
+            "coverage": {
+              "start_block": 26440077,
+              "end_block": 26447264,
+              "covered_blocks": 7188,
+              "total_blocks": 7188,
+              "complete": true,
+              "queried_block_percent": 100.0,
+              "window_start": 1794982451,
+              "window_end": 1795068851,
+              "confirmations": 12,
+              "source": "Ethereum JSON-RPC eth_getLogs",
+              "scope_addresses": [
+                "0xd08481058399490b83a72676901d4e9db70e75ac"
+              ]
+            },
+            "reference_supply_raw": "1998993880421810923549920625",
+            "large_transfer_threshold_raw": "19989938804218109235499207",
+            "large_transfer_threshold_amount": "19989938.804218109235499207",
+            "observed_large_transfer_total_amount": "0",
+            "mint_count": 0,
+            "burn_count": 0,
+            "source": "Ethereum JSON-RPC eth_getLogs"
+          },
+          "criterion": "운영 기본값: 이전 관찰 발행량(없으면 현재)의 1% 이상. 확정 블록 기준 최근 24시간",
+          "limitations": [
+            "미완료 블록이 있으면 건수·규모는 확인된 범위의 하한입니다.",
+            "logIndex로 이벤트를 구별하고 전송 수량은 원본 정수로 합산합니다.",
+            "확정 대기 블록은 제외하며 제공자 인덱싱·응답 한계가 있습니다.",
+            "전송은 매매·자금 전용의 증거가 아닙니다."
+          ]
+        },
+        {
+          "name": "거래량 또는 유동성 급감",
+          "status": "판정 불가",
+          "value": {
+            "pool_address": null,
+            "current_liquidity_usd": null,
+            "current_volume_h24": null,
+            "comparisons": [
+              {
+                "hours": 1,
+                "baseline_at": null,
+                "actual_seconds": null,
+                "liquidity_drop_percent": null,
+                "volume_drop_percent": null
+              },
+              {
+                "hours": 24,
+                "baseline_at": null,
+                "actual_seconds": null,
+                "liquidity_drop_percent": null,
+                "volume_drop_percent": null
+              }
+            ],
+            "source": "DEX Screener"
+          },
+          "criterion": "운영 기본값: 동일 풀의 1시간·24시간 비교, 유동성 20% 또는 24시간 이동 거래량 30% 이상 감소",
+          "limitations": [
+            "첫 조회에는 비교 이력이 없습니다. 자료를 자동 누적한 뒤 계산합니다.",
+            "선택한 풀의 관측 값이며 모든 DEX를 합친 유동성이 아닙니다.",
+            "달러 유동성 감소를 실제 인출로 단정하지 않습니다. 거래량은 겹칠 수 있는 24시간 이동 합계입니다."
+          ]
+        },
+        {
+          "name": "컨트랙트 권한 집중",
+          "status": "판정 불가",
+          "value": {
+            "owner_address": "0x0000000000000000000000000000000000000000",
+            "authorities": {
+              "owner": "0x0000000000000000000000000000000000000000",
+              "implementation": "0x0000000000000000000000000000000000000000",
+              "admin": "0x0000000000000000000000000000000000000000",
+              "beacon": "0x0000000000000000000000000000000000000000"
+            },
+            "controller_kinds": {},
+            "provider_flags": {
+              "is_open_source": true,
+              "is_proxy": false,
+              "is_mintable": false,
+              "transfer_pausable": false,
+              "owner_change_balance": false,
+              "can_take_back_ownership": false
+            },
+            "observed_signals": [],
+            "change_event_count": 0,
+            "scope": [
+              "owner() 읽기",
+              "ERC-1967 admin·implementation·beacon 슬롯",
+              "관측된 관리 주소의 코드 존재 여부"
+            ],
+            "full_authority_verification": "판정 불가",
+            "source": "Ethereum JSON-RPC + GoPlus",
+            "block": {
+              "number": 26447264,
+              "timestamp": 1795068851,
+              "hash": "0x8e4e00f287c5779bf52d483bd8e1249ba8d34f6e5e70baedcab02a362e167d16"
+            },
+            "unavailable_calls": {}
+          },
+          "criterion": "owner()·ERC-1967 슬롯·표준 권한 변경 이벤트를 직접 확인. 전체 권한 미검증",
+          "limitations": [
+            "0 주소·0 슬롯은 모든 권한이 없다는 증명이 아닙니다.",
+            "역할 전체·멀티시그 구성·타임락·비표준 프록시·숨은 권한은 전수 검증하지 않습니다.",
+            "관측된 관리 구조·기능과 실제 권한 행사 가능성·운영 주체는 구분합니다."
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "id": "paid-2021",
+          "status": "판정 불가",
+          "matched_count": 0,
+          "receipt_count": 5
+        },
+        {
+          "id": "safemoon-verdict-2025",
+          "status": "판정 불가",
+          "matched_count": 0,
+          "receipt_count": 0
+        }
+      ],
+      "history_timestamps": [
+        "2026-11-19T06:16:51.113432+00:00"
+      ]
+    },
+    {
+      "token_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "enabled": true,
+      "collecting": false,
+      "last_error": null,
+      "sample_count": 11,
+      "as_of": "2026-11-19T06:25:20.403358+00:00",
+      "status": "판정 불가",
+      "coverage": {
+        "start_block": 26440120,
+        "end_block": 26447307,
+        "covered_blocks": 7188,
+        "total_blocks": 7188,
+        "complete": true,
+        "queried_block_percent": 100.0,
+        "window_start": 1794982967,
+        "window_end": 1795069367,
+        "confirmations": 12,
+        "source": "Ethereum JSON-RPC eth_getLogs",
+        "scope_addresses": [
+          "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        ]
+      },
+      "metrics": [
+        {
+          "name": "상위 보유자 집중도",
+          "status": "정상",
+          "value": {
+            "observed_percent": "23.206408389005568000",
+            "complete": true,
+            "source": "GoPlus",
+            "holders": [
+              {
+                "address": "0x37305b1cd40574e4c5ce33f8e8306be057fd7341",
+                "share": "0.057535276455452125",
+                "balance": "2559025693.337228",
+                "tag": "",
+                "is_contract": false
+              },
+              {
+                "address": "0xffa69c0080582098af595156240214b742735a5e",
+                "share": "0.033342695697640354",
+                "balance": "1482999999.8601",
+                "tag": "",
+                "is_contract": true
+              },
+              {
+                "address": "0xad354cfbaa4a8572dd6df021514a3931a8329ef5",
+                "share": "0.031476583950398925",
+                "balance": "1400000000.5201",
+                "tag": "",
+                "is_contract": true
+              },
+              {
+                "address": "0x40ec5b33f54e0e8a33a975908c5ba1c14e5bbbdf",
+                "share": "0.023533131951668511",
+                "balance": "1046695054.218485",
+                "tag": "",
+                "is_contract": true
+              },
+              {
+                "address": "0xe20d20b0cc4e44cd23d5b0488d5250a9ac426875",
+                "share": "0.022483274250824028",
+                "balance": "1000000000.395477",
+                "tag": "",
+                "is_contract": false
+              },
+              {
+                "address": "0x5227f603c1ee34ce3c06efe6477003bdfccb2f8c",
+                "share": "0.018503734701110373",
+                "balance": "823000000",
+                "tag": "",
+                "is_contract": false
+              },
+              {
+                "address": "0x08f619716db7c6245401b543e59acac1d25cb483",
+                "share": "0.012054767694643885",
+                "balance": "536166021.235517",
+                "tag": "",
+                "is_contract": true
+              },
+              {
+                "address": "0x38aaef3782910bdd9ea3566c839788af6ff9b200",
+                "share": "0.011544646660242899",
+                "balance": "513477109.073",
+                "tag": "",
+                "is_contract": true
+              },
+              {
+                "address": "0x36db199f0a1cd131ad0b5cf4fe94286faab9fda5",
+                "share": "0.011202173366828150",
+                "balance": "498244750.5771",
+                "tag": "",
+                "is_contract": true
+              },
+              {
+                "address": "0x3b4d794a66304f130a4db8f2551b0070dfcf5ca7",
+                "share": "0.010387799161246430",
+                "balance": "462023415.694173",
+                "tag": "",
+                "is_contract": true
+              }
+            ]
+          },
+          "criterion": "운영 기본값: 상위 10개 주소 합계 50% 이상",
+          "limitations": [
+            "주소는 실제 운영 주체와 다르며 LP·소각 주소를 임의 제외하지 않습니다.",
+            "GoPlus의 분석·인덱싱 결과이며 동일 블록의 직접 검증 결과가 아닙니다."
+          ]
+        },
+        {
+          "name": "최근 24시간 대량 전송",
+          "status": "정상",
+          "value": {
+            "observed_transfer_event_count": 569484,
+            "observed_large_transfer_event_count": 0,
+            "complete": true,
+            "coverage": {
+              "start_block": 26440120,
+              "end_block": 26447307,
+              "covered_blocks": 7188,
+              "total_blocks": 7188,
+              "complete": true,
+              "queried_block_percent": 100.0,
+              "window_start": 1794982967,
+              "window_end": 1795069367,
+              "confirmations": 12,
+              "source": "Ethereum JSON-RPC eth_getLogs",
+              "scope_addresses": [
+                "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+              ]
+            },
+            "reference_supply_raw": "44468955790716949",
+            "large_transfer_threshold_raw": "444689557907170",
+            "large_transfer_threshold_amount": "444689557.90717",
+            "observed_large_transfer_total_amount": "0",
+            "mint_count": 5089,
+            "burn_count": 3201,
+            "source": "Ethereum JSON-RPC eth_getLogs"
+          },
+          "criterion": "운영 기본값: 이전 관찰 발행량(없으면 현재)의 1% 이상. 확정 블록 기준 최근 24시간",
+          "limitations": [
+            "미완료 블록이 있으면 건수·규모는 확인된 범위의 하한입니다.",
+            "logIndex로 이벤트를 구별하고 전송 수량은 원본 정수로 합산합니다.",
+            "확정 대기 블록은 제외하며 제공자 인덱싱·응답 한계가 있습니다.",
+            "전송은 매매·자금 전용의 증거가 아닙니다."
+          ]
+        },
+        {
+          "name": "거래량 또는 유동성 급감",
+          "status": "판정 불가",
+          "value": {
+            "pool_address": "0x3416cf6c708da44db2624d63ea0aaef7113527c6",
+            "current_liquidity_usd": "33569199.2",
+            "current_volume_h24": "9519852.72",
+            "comparisons": [
+              {
+                "hours": 1,
+                "baseline_at": null,
+                "actual_seconds": null,
+                "liquidity_drop_percent": null,
+                "volume_drop_percent": null
+              },
+              {
+                "hours": 24,
+                "baseline_at": null,
+                "actual_seconds": null,
+                "liquidity_drop_percent": null,
+                "volume_drop_percent": null
+              }
+            ],
+            "source": "DEX Screener"
+          },
+          "criterion": "운영 기본값: 동일 풀의 1시간·24시간 비교, 유동성 20% 또는 24시간 이동 거래량 30% 이상 감소",
+          "limitations": [
+            "첫 조회에는 비교 이력이 없습니다. 자료를 자동 누적한 뒤 계산합니다.",
+            "선택한 풀의 관측 값이며 모든 DEX를 합친 유동성이 아닙니다.",
+            "달러 유동성 감소를 실제 인출로 단정하지 않습니다. 거래량은 겹칠 수 있는 24시간 이동 합계입니다."
+          ]
+        },
+        {
+          "name": "컨트랙트 권한 집중",
+          "status": "판정 불가",
+          "value": {
+            "owner_address": "0xfcb19e6a322b27c06842a71e8c725399f049ae3a",
+            "authorities": {
+              "owner": "0xfcb19e6a322b27c06842a71e8c725399f049ae3a",
+              "implementation": "0x0000000000000000000000000000000000000000",
+              "admin": "0x0000000000000000000000000000000000000000",
+              "beacon": "0x0000000000000000000000000000000000000000"
+            },
+            "controller_kinds": {
+              "0xfcb19e6a322b27c06842a71e8c725399f049ae3a": "코드 없음"
+            },
+            "provider_flags": {
+              "is_open_source": true,
+              "is_proxy": true,
+              "is_mintable": null,
+              "transfer_pausable": null,
+              "owner_change_balance": null,
+              "can_take_back_ownership": null
+            },
+            "observed_signals": [
+              "owner으로 읽힌 주소에 코드가 없음"
+            ],
+            "change_event_count": 0,
+            "scope": [
+              "owner() 읽기",
+              "ERC-1967 admin·implementation·beacon 슬롯",
+              "관측된 관리 주소의 코드 존재 여부"
+            ],
+            "full_authority_verification": "판정 불가",
+            "source": "Ethereum JSON-RPC + GoPlus",
+            "block": {
+              "number": 26447307,
+              "timestamp": 1795069367,
+              "hash": "0x00a35441f2b500a60f62f70ed2222a7fbf04a8f87e7059f99cb30e875306140d"
+            },
+            "unavailable_calls": {}
+          },
+          "criterion": "owner()·ERC-1967 슬롯·표준 권한 변경 이벤트를 직접 확인. 전체 권한 미검증",
+          "limitations": [
+            "0 주소·0 슬롯은 모든 권한이 없다는 증명이 아닙니다.",
+            "역할 전체·멀티시그 구성·타임락·비표준 프록시·숨은 권한은 전수 검증하지 않습니다.",
+            "관측된 관리 구조·기능과 실제 권한 행사 가능성·운영 주체는 구분합니다."
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "id": "paid-2021",
+          "status": "일치 흐름 미관측",
+          "matched_count": 0,
+          "receipt_count": 5
+        },
+        {
+          "id": "safemoon-verdict-2025",
+          "status": "일치 흐름 미관측",
+          "matched_count": 0,
+          "receipt_count": 0
+        }
+      ],
+      "history_timestamps": [
+        "2026-11-19T05:54:01.035654+00:00",
+        "2026-11-19T06:02:13.157403+00:00",
+        "2026-11-19T06:03:28.342879+00:00",
+        "2026-11-19T06:04:52.221842+00:00",
+        "2026-11-19T06:06:12.059744+00:00",
+        "2026-11-19T06:17:30.380308+00:00",
+        "2026-11-19T06:19:04.361145+00:00",
+        "2026-11-19T06:20:36.689157+00:00",
+        "2026-11-19T06:22:06.895734+00:00",
+        "2026-11-19T06:23:39.963638+00:00",
+        "2026-11-19T06:25:20.403358+00:00"
+      ]
+    }
+  ],
+  "notice": "실제 조회 시점의 관측 기록이다. 첫날 비교 이력·범위 미완료를 성공이나 정상으로 바꾸지 않는다. 외부 제공자는 이후 변경될 수 있다."
+}

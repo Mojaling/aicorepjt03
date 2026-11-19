@@ -1,0 +1,63 @@
+[
+  {
+    "id": "paid-2021",
+    "name": "PAID Network · 2021년 사건 분석",
+    "chain_id": 1,
+    "date": "2021-03-05",
+    "case_type": "보안 분석 보고서",
+    "legal_status": "이 자료는 형사 유죄 판결을 의미하지 않습니다.",
+    "source": "https://www.certik.com/blog/paid-network-post-mortem",
+    "corroborating_source": "https://slowmist.medium.com/slow-mist-analysis-of-paid-networks-hacked-event-b13a44415131",
+    "source_summary": "분석 보고서는 소유권·구현 변경 이후 토큰 발행과 풀을 통한 처분 순서를 기술합니다. 원인과 운영 주체를 새 관찰 토큰에 대입하지 않습니다.",
+    "reference_transaction_hashes": [
+      "0x733dd279b3d24f3415f3850b8eceafc651c1998163dcd0352b9e83c46e2b33d9",
+      "0xe4678ca53b308bb35f6fd393ca369e853f936788cd6c318cd38b0a25bec88b70",
+      "0x3a483dd881d98541ebbd51e9a64daa700546bae9c2b33a30c2192f9981334b9b",
+      "0x4bb10927ea7afc2336033574b74ebd6f73ef35ac0db1bb96229627c9d77555a0",
+      "0xe3f1b8852b574683fda5036cd337b7641d027404d482cdb32328fc86c452aef2"
+    ],
+    "steps": [
+      {
+        "kind": "authority_change",
+        "label": "표준 소유권·관리자 변경 이벤트"
+      },
+      {
+        "kind": "mint",
+        "label": "토큰 발행 이벤트"
+      },
+      {
+        "kind": "mint_recipient_to_pool",
+        "label": "발행 수령 주소에서 확인된 풀로 전송"
+      }
+    ],
+    "comparison_scope": "Ethereum의 토큰과 현재 관측한 관리 컨트랙트 주소 집합에서 이벤트 순서의 일부 구조를 비교합니다.",
+    "validation": "정성적 사건 구조를 규칙으로 옮겼으며 범죄/정상 표본으로 검증한 탐지 모델이 아닙니다.",
+    "reference_pool_addresses": [
+      "0x75e5852385fa856791d703e3f04da24f5bc13975"
+    ],
+    "reference_followup_provenance": "Etherscan의 11979840~11980100 블록 tokentx 첫 페이지에서 발행 수령 주소의 후속 전송을 확인한 뒤 영수증을 별도 검증. 해당 첫 페이지는 사건 전체 목록이 아닙니다."
+  },
+  {
+    "id": "safemoon-verdict-2025",
+    "name": "SafeMoon · 2025년 유죄 평결 관련 사건",
+    "chain_id": 56,
+    "date": "2025-05-21",
+    "case_type": "법무부 유죄 평결 발표",
+    "legal_status": "해당 피고인에 대한 2025-05-21 유죄 평결 발표를 인용합니다. 새 관찰 토큰의 법적 상태와 무관합니다.",
+    "source": "https://www.justice.gov/usao-edny/pr/chief-executive-officer-digital-asset-company-found-guilty-multi-million-dollar-crypto",
+    "source_summary": "법무부는 관계자의 유동성 풀 접근과 자산 전용, 여러 지갑을 통한 이동을 기술합니다. 이 서비스는 그 중 공개 이벤트로 확인할 수 있는 주소 간 전송 구조만 비교합니다.",
+    "reference_transaction_hashes": [],
+    "steps": [
+      {
+        "kind": "pool_to_controller",
+        "label": "확인된 풀에서 관측된 관리 주소로 전송"
+      },
+      {
+        "kind": "controller_to_other",
+        "label": "해당 주소에서 다른 주소로 후속 전송"
+      }
+    ],
+    "comparison_scope": "BSC 사건의 전송 구조를 Ethereum에서 일반화해 관찰합니다. 체인·토큰·자금의 동일성이나 수치 유사성을 주장하지 않습니다.",
+    "validation": "이 출처에 재현 가능한 거래 전체 목록은 없으며 정량 원본 그래프 유사도는 판정 불가입니다."
+  }
+]
