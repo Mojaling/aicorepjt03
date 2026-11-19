@@ -7,6 +7,7 @@ from app.schemas import Metric
 from app.tools.etherscan import token_amount
 from app.monitoring.policy import POLICY,ZERO,percent
 from app.monitoring.patterns import compare_patterns
+from app.tools.etherscan import ADDRESS
 
 
 def metric(name,status,value,criterion,limitations):
@@ -24,9 +25,24 @@ def build_monitor_sample(monitor,observation,security,pool,all_pools,collection,
             top10=format(sum(Decimal(row["share"]) for row in holders["holders"])*100,"f")
     concentration="관찰 필요" if top10 is not None and Decimal(top10)>=Decimal(POLICY["top10_percent"]) else "정상"
     if top10 is None or not holders["holders_complete"]:concentration="판정 불가"
-    if top10 is not None and Decimal(top10)>=Decimal(POLICY["top10_percent"]):signals.append(f"조회된 상위 주소의 보유 비중 합계 {top10}%가 운영 관찰 기준 50% 이상입니다.")
-    metrics.append(metric("상위 보유자 집중도",concentration,{"observed_percent":top10,"complete":bool(holders and holders["holders_complete"]),"source":"GoPlus","holders":holders["holders"] if holders else []},
-                          "운영 기본값: 상위 10개 주소 합계 50% 이상",["주소는 실제 운영 주체와 다르며 LP·소각 주소를 임의 제외하지 않습니다."]+(holders.get("limitations",[]) if holders else ["보유자 자료를 확인하지 못했습니다."])))
+    consistency={"status":"미확인"}
+    balances=[row.get("balance") for row in holders["holders"]] if holders else []
+    if balances and all(value is not None for value in balances) and observation.get("decimals") is not None and observation.get("total_supply_raw") is not None:
+        with localcontext() as context:
+            context.prec=360
+            balance_sum=sum(Decimal(value) for value in balances)
+            supply_amount=Decimal(token_amount(int(observation["total_supply_raw"]),observation["decimals"]))
+        consistency={"status":"잔액 합계 범위 일치" if balance_sum<=supply_amount else "자료 불일치", "provider_balance_sum":format(balance_sum,"f"),
+                     "rpc_total_supply":format(supply_amount,"f"), "confirmed_block":observation.get("block",{}).get("number"),
+                     "notice":"범위 일치는 상위 순위·동일 시점·모든 잔액의 검증이 아닙니다."}
+    conflict=consistency["status"]=="자료 불일치"
+    if conflict:
+        concentration="판정 불가"
+        signals.append("GoPlus 보유 잔액 합계가 확정 블록의 총공급량을 초과해 자료 불일치를 관측했습니다. 집중도는 판정 불가입니다.")
+    elif top10 is not None and Decimal(top10)>=Decimal(POLICY["top10_percent"]):signals.append(f"조회된 상위 주소의 보유 비중 합계 {top10}%가 운영 관찰 기준 50% 이상입니다.")
+    metrics.append(metric("상위 보유자 집중도",concentration,{"observed_percent":top10,"complete":bool(holders and holders["holders_complete"]),"source":"GoPlus","holders":holders["holders"] if holders else [],"balance_supply_check":consistency},
+                          "운영 기본값: 상위 10개 주소 합계 50% 이상. 제공자 잔액 합계가 RPC 총공급량을 초과하면 판정 불가",
+                          ["주소는 실제 운영 주체와 다르며 LP·소각 주소를 임의 제외하지 않습니다."]+(["보유 잔액 합계와 RPC 총공급량이 불일치합니다. 제공자 시점·인덱싱·단위 차이 등을 구분할 수 없어 집중도를 판단하지 않습니다."] if conflict else [])+(holders.get("limitations",[]) if holders else ["보유자 자료를 확인하지 못했습니다."])))
     events=collection.get("events",[])
     transfers=[event for event in events if event["type"] in {"transfer","mint","burn"}]
     coverage=collection.get("coverage")
@@ -91,9 +107,12 @@ def build_monitor_sample(monitor,observation,security,pool,all_pools,collection,
                       "full_authority_verification":"판정 불가","source":"Ethereum JSON-RPC + GoPlus","block":observation.get("block"),"unavailable_calls":observation.get("unavailable_calls",{})}
     metrics.append(metric("컨트랙트 권한 집중", "판정 불가",permission_value,"owner()·ERC-1967 슬롯·표준 권한 변경 이벤트를 직접 확인. 전체 권한 미검증",
                           observation.get("limitations",[])+["관측된 관리 구조·기능과 실제 권한 행사 가능성·운영 주체는 구분합니다."]))
-    pools={row["pool_address"] for row in all_pools}
+    # bytes32 Pool ID는 토큰 전송의 20바이트 수신 주소와 동일시할 수 없다.
+    pools={row["pool_address"] for row in all_pools if ADDRESS.fullmatch(row["pool_address"])}
     controllers={address for name,address in authorities.items() if name in {"owner","admin"} and address and address!=ZERO}
     pattern_results=compare_patterns(events,pools,controllers,coverage,threshold)
+    if any(not ADDRESS.fullmatch(row["pool_address"]) for row in all_pools):
+        for result in pattern_results:result["limitations"].append("Pool ID와 개별 풀의 전송 주소를 매핑하지 못해 해당 풀 관련 전송 순서는 판정 불가입니다.")
     for match in pattern_results:
         if match["status"]=="순서 일치":signals.append(f"{match['name']}의 참고 구조와 {match['matched_count']}단계 공통 순서를 관측했습니다. 범죄 판단을 의미하지 않습니다.")
     flow=defaultdict(lambda:{"raw_value":0,"event_count":0,"examples":[]})
@@ -109,7 +128,7 @@ def build_monitor_sample(monitor,observation,security,pool,all_pools,collection,
     addresses={address for edge in edges for address in (edge["from"],edge["to"])}
     nodes=[{"address":address,"role":"mint/burn" if address==ZERO else "관측된 풀" if address in pools else "관측된 관리 주소" if address in controllers else "주소"} for address in sorted(addresses)]
     report={"token_address":monitor["token_address"],"chain_id":1,"as_of":at.isoformat(),"status":aggregate_status(metrics),"observed_signals":signals,
-            "rationale":[m.model_dump(mode="json") for m in metrics],"data_limitations":list(dict.fromkeys(limit for m in metrics for limit in m.limitations)),
+            "rationale":[m.model_dump(mode="json") for m in metrics],"data_limitations":list(dict.fromkeys([limit for m in metrics for limit in m.limitations]+(["Pool ID는 지갑 주소가 아닙니다. 개별 풀과 전송 주소의 매핑을 확인하지 못해 해당 풀 관련 순서는 판정 불가입니다."] if any(not ADDRESS.fullmatch(row["pool_address"]) for row in all_pools) else []))),
             "notice":"공개 데이터 기반 참고 정보이며 투자 조언이나 범죄·사기 판단이 아닙니다.","source":"Ethereum JSON-RPC · GoPlus · DEX Screener"}
     return {"as_of":at.isoformat(),"report":report,"policy":POLICY,"pool":pool,"supply_raw":supply,"decimals":decimals,
             "rpc_observation":observation,"coverage":coverage,"patterns":pattern_results,"flow":{"nodes":nodes,"edges":edges,"edge_total":len(flow),"display_limit":20,

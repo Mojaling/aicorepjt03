@@ -89,7 +89,7 @@ class MonitoringService:
         state=dict(monitor["state"])
         observation=self.rpc.observe(address)
         security=self.runtime.market.get_security(address)
-        markets=self.runtime.market.get_pools(address)
+        markets=self.runtime.market.get_pools(address,include_pool_ids=True)
         pools=markets.data["pools"] if markets.ok else []
         if not state.get("pool_address") and pools:
             state["pool_address"]=pools[0]["pool_address"]

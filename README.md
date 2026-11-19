@@ -91,6 +91,10 @@ python -m http.server 5173 --bind 127.0.0.1 --directory frontend
 
 이 색인은 프로젝트가 작성한 참고 문서를 사용하며 2회차 DB를 재사용했다고 주장하지 않습니다. 기본 임베딩은 로컬 문자 n-gram 해시 벡터로, 모델 다운로드·외부 임베딩 비용이 없습니다. 기존 DB는 같은 임베딩 모델로 검색해야 합니다. [심화 설계·검증·구조 비교](docs/ADVANCED.md), [Google 연결 준비](docs/GOOGLE_CALENDAR_SETUP.md)를 참고하세요.
 
+## CEX 주간 표본 테스트
+
+시총 100만 USD 이상·최근 7일 +100% 상승군/-50% 하락군·CEX 현물 거래 가능·Ethereum 주소 조건으로 CZR/JCT/KYO를 실제 수집했습니다. [선정 근거와 결과](docs/WEEKLY_MOVERS_TEST.md). 테스트에서 발견한 풀 ID 누락과 보유 잔액·공급량 불일치 처리를 수정했습니다. 운영 후보 자동 탐색의 정책은 별도로 유지합니다.
+
 ## 데이터 해석
 
 | 지표 | 값과 한계 |
@@ -129,7 +133,7 @@ python -m http.server 5173 --bind 127.0.0.1 --directory frontend
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-97개 자동 테스트가 통과했습니다. API와 LLM은 모의 응답을 사용하며 Chroma 색인·검색은 실제 로컬 엔진도 검증합니다. 필수 기능 45개는 새 `.venv` 설치 환경에서 먼저 통과했습니다. 실제 통합 검증은 별도 명령이며 API 호출·GMS 크레딧이 사용됩니다.
+105개 자동 테스트가 통과했습니다. API와 LLM은 모의 응답을 사용하며 Chroma 색인·검색은 실제 로컬 엔진도 검증합니다. 필수 기능 45개는 새 `.venv` 설치 환경에서 먼저 통과했습니다. 실제 통합 검증은 별도 명령이며 API 호출·GMS 크레딧이 사용됩니다.
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 scripts/verify_live.py --agent

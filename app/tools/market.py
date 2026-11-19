@@ -1,5 +1,6 @@
 """GoPlus와 DEX Screener의 공개 조회. 제공자 분석 결과는 온체인 확정 사실과 구분한다."""
 import time
+import re
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation, localcontext
 from threading import Lock
@@ -59,7 +60,7 @@ class MarketClient:
         except ValueError:
             return failure("INVALID_RESPONSE", "공개 데이터 제공자의 JSON 응답이 유효하지 않습니다.")
 
-    def get_pools(self, token_address: str):
+    def get_pools(self, token_address: str, *, include_pool_ids: bool = False):
         """해당 Ethereum 토큰을 포함하는 관찰 후보 풀을 찾을 때 사용한다."""
         token_address = token_address.strip().lower()
         if not ADDRESS.fullmatch(token_address):
@@ -79,7 +80,9 @@ class MarketClient:
                 continue
             addresses = [str(base.get("address", "")).lower(), str(quote.get("address", "")).lower()]
             pool_address = str(row.get("pairAddress", "")).lower()
-            if row.get("chainId") != "ethereum" or token_address not in addresses or not ADDRESS.fullmatch(pool_address) or pool_address in seen:
+            is_address=bool(ADDRESS.fullmatch(pool_address))
+            is_pool_id=include_pool_ids and bool(re.fullmatch(r"0x[0-9a-f]{64}",pool_address))
+            if row.get("chainId") != "ethereum" or token_address not in addresses or not (is_address or is_pool_id) or pool_address in seen:
                 continue
             seen.add(pool_address)
             liquidity, volume = row.get("liquidity"), row.get("volume")
@@ -88,6 +91,7 @@ class MarketClient:
             target = base if addresses[0] == token_address else quote
             pools.append({
                 "pool_address": pool_address, "token_address": token_address,
+                "pool_identifier_type":"address" if is_address else "pool_id",
                 "token_symbol": str(target.get("symbol", ""))[:50] or None,
                 "base_symbol": str(base.get("symbol", ""))[:50],
                 "quote_symbol": str(quote.get("symbol", ""))[:50],

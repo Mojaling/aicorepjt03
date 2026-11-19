@@ -169,6 +169,22 @@ class StoreTests(unittest.TestCase):
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_conflicting_provider_balances_do_not_produce_concentration_verdict(self):
+        holders=Success(data={"holders":[{"share":"1","balance":"2000"}],"holders_complete":True})
+        result=sample(security=holders)
+        metric=result["report"]["rationale"][0]
+        self.assertEqual(metric["status"],"판정 불가")
+        self.assertEqual(metric["value"]["balance_supply_check"]["status"],"자료 불일치")
+        self.assertEqual(metric["value"]["observed_percent"],"100")
+
+    def test_pool_id_supports_liquidity_comparison_but_is_not_a_transfer_address(self):
+        identifier="0x"+"d"*64
+        pools=[market_pool(pool_address=identifier,pool_identifier_type="pool_id")]
+        baselines={h:{"as_of":(NOW-timedelta(hours=h)).isoformat(),"pool":{**pools[0],"liquidity_usd":"100","volume_h24":"100"}} for h in (1,24)}
+        result=build_monitor_sample({"token_address":TOKEN},observation(),None,pools[0],pools,{"coverage":{"complete":True},"events":[]},baselines,None,NOW)
+        self.assertEqual(result["report"]["rationale"][2]["status"],"관찰 필요")
+        self.assertTrue(all(p["status"]=="판정 불가" for p in result["patterns"]))
+        self.assertTrue(any("Pool ID" in text for text in result["patterns"][0]["limitations"]))
     def test_first_read_never_invents_comparison_history_or_permission_certainty(self):
         result=sample()
         self.assertEqual(result["report"]["status"],"판정 불가")
@@ -217,6 +233,15 @@ class EvidenceTests(unittest.TestCase):
 
 
 class RPCTests(unittest.TestCase):
+    def test_bytes32_pool_ids_are_opt_in_and_do_not_change_legacy_agent_address_contract(self):
+        client=MarketClient()
+        row={"chainId":"ethereum","pairAddress":"0x"+"d"*64,"baseToken":{"address":TOKEN,"symbol":"T"},"quoteToken":{"address":ACTOR,"symbol":"Q"},"liquidity":{"usd":100},"volume":{"h24":50}}
+        client._get=Mock(return_value=Success(data=[row]))
+        self.assertFalse(client.get_pools(TOKEN).ok)
+        result=client.get_pools(TOKEN,include_pool_ids=True)
+        self.assertTrue(result.ok)
+        self.assertEqual(result.data["pools"][0]["pool_identifier_type"],"pool_id")
+        self.assertIn("dexscreener.com/ethereum/",result.data["pools"][0]["url"])
     def test_candidate_feed_filters_chain_address_and_duplicates_without_inventing_candidates(self):
         client=MarketClient()
         client._get=Mock(return_value=Success(data=[{"chainId":"ethereum","tokenAddress":TOKEN},{"chainId":"ethereum","tokenAddress":TOKEN},
