@@ -1,0 +1,136 @@
+{
+  "checked_at": "2026-11-19T08:05:31.086269+00:00",
+  "confirmed_block": {
+    "number": 26447804,
+    "timestamp": 1795075379,
+    "hash": "0xd1dd12d942873e252c3aa43943499711eb40eff421aaa3916904e2884d17590a"
+  },
+  "historical_state": [
+    {
+      "hours_ago": 1,
+      "target_timestamp": 1795071779,
+      "block_number": 26447504,
+      "supply_raw": null,
+      "owner_address": null,
+      "errors": [
+        "RPC_UNAVAILABLE",
+        "RPC_UNAVAILABLE"
+      ]
+    },
+    {
+      "hours_ago": 24,
+      "target_timestamp": 1794988979,
+      "block_number": 26440619,
+      "supply_raw": null,
+      "owner_address": null,
+      "errors": [
+        "RPC_UNAVAILABLE",
+        "RPC_UNAVAILABLE"
+      ]
+    },
+    {
+      "hours_ago": 168,
+      "target_timestamp": 1794470579,
+      "block_number": 26397537,
+      "supply_raw": null,
+      "owner_address": null,
+      "errors": [
+        "RPC_UNAVAILABLE",
+        "RPC_UNAVAILABLE"
+      ]
+    }
+  ],
+  "controller_read_probes": [
+    {
+      "address": "0x65f8e5583166ff101d9a84265a1103f45c1ca0a6",
+      "block_number": 26447804,
+      "views": {
+        "getOwners()": {
+          "ok": true,
+          "raw": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000007000000000000000000000000d786f841edcbd198179e2a8677184959104c1ffb0000000000000000000000003196f9694292d2f0cc031b8d103a3c05754bf09e0000000000000000000000005fa92dc27d8343c1bd9a50fad749750f296217b6000000000000000000000000542790881992e690684458287e46dab7adc11de90000000000000000000000006ef191a6e15c7e43e5e396c5a620c6d7b2941bd10000000000000000000000005c2c1806d50aaf049bccf60de1711db04e187c24000000000000000000000000cb8bcf166f933bfe8396b2542d9f838bd73b97a7",
+          "error": null
+        },
+        "getThreshold()": {
+          "ok": true,
+          "raw": "0x0000000000000000000000000000000000000000000000000000000000000005",
+          "error": null
+        },
+        "getMinDelay()": {
+          "ok": false,
+          "raw": null,
+          "error": "RPC_CALL_UNAVAILABLE"
+        },
+        "owner()": {
+          "ok": false,
+          "raw": null,
+          "error": "RPC_CALL_UNAVAILABLE"
+        }
+      },
+      "source_name": "SafeProxy",
+      "source_verified": true,
+      "implementation": "0x41675c099f32341bf84bfc5382af534df5c7461a"
+    },
+    {
+      "address": "0x977c9dbf3f0af5ebbe00e2cf64a9f483fecde737",
+      "block_number": 26447804,
+      "views": {
+        "getOwners()": {
+          "ok": false,
+          "raw": null,
+          "error": "RPC_CALL_UNAVAILABLE"
+        },
+        "getThreshold()": {
+          "ok": false,
+          "raw": null,
+          "error": "RPC_CALL_UNAVAILABLE"
+        },
+        "getMinDelay()": {
+          "ok": true,
+          "raw": "0x0000000000000000000000000000000000000000000000000000000000015180",
+          "error": null
+        },
+        "owner()": {
+          "ok": false,
+          "raw": null,
+          "error": "RPC_CALL_UNAVAILABLE"
+        }
+      },
+      "source_name": "TimelockController",
+      "source_verified": true,
+      "implementation": ""
+    }
+  ],
+  "notice": "구조 검토를 위한 읽기 기능 검증. 전체 권한이나 안전성을 증명하지 않는다.",
+  "historical_single_request_probe": {
+    "http_status": 403,
+    "block_number": 26440619,
+    "has_result": false,
+    "error": {
+      "code": -32602,
+      "message": "Archive requests require a personal token. Get one at: https://www.allnodes.com/publicnode"
+    },
+    "result": null
+  },
+  "parsed_current_controller_getters": {
+    "jct": {
+      "owner_count": 7,
+      "threshold": 5,
+      "source_name": "SafeProxy",
+      "verification_scope": "getter 응답 및 검증 소스명. 모듈·가드·우회 경로는 아직 확인하지 않음",
+      "owners": [
+        "0xd786f841edcbd198179e2a8677184959104c1ffb",
+        "0x3196f9694292d2f0cc031b8d103a3c05754bf09e",
+        "0x5fa92dc27d8343c1bd9a50fad749750f296217b6",
+        "0x542790881992e690684458287e46dab7adc11de9",
+        "0x6ef191a6e15c7e43e5e396c5a620c6d7b2941bd1",
+        "0x5c2c1806d50aaf049bccf60de1711db04e187c24",
+        "0xcb8bcf166f933bfe8396b2542d9f838bd73b97a7"
+      ]
+    },
+    "kyo": {
+      "min_delay_seconds": 86400,
+      "source_name": "TimelockController",
+      "verification_scope": "getter 응답 및 검증 소스명. 관리자·제안자·업그레이드 우회 경로는 아직 확인하지 않음"
+    }
+  }
+}
