@@ -14,7 +14,7 @@ SLOTS={
     "beacon":"0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50",
 }
 HEX=re.compile(r"^0x[0-9a-fA-F]*$")
-ALLOWED={"eth_chainId","eth_blockNumber","eth_getBlockByNumber","eth_getCode","eth_call","eth_getStorageAt","eth_getLogs","eth_getTransactionReceipt"}
+ALLOWED={"eth_chainId","eth_blockNumber","eth_getBlockByNumber","eth_getCode","eth_call","eth_getStorageAt","eth_getLogs","eth_getTransactionReceipt","eth_getTransactionByHash"}
 
 
 def word_address(value):
@@ -28,13 +28,16 @@ def word_number(value):
 
 
 class EthereumRPC:
-    def __init__(self,settings,store):
+    def __init__(self,settings,store,chain_id=1):
         self.settings,self.store=settings,store
+        self.chain_id=chain_id
         self._lock=Lock()
         self._last=0
 
     def many(self,calls):
         if any(method not in ALLOWED for method,_ in calls):raise ValueError("read-only RPC methods only")
+        if time.monotonic()>getattr(self,"deadline",float("inf")):
+            return [failure("CYCLE_TIME_LIMIT","이 주기의 체인 수집 시간 상한에 도달해 다음 주기에 이어서 수집합니다.") for _ in calls]
         if not self.store.reserve("ethereum_rpc",len(calls),self.settings.monitor_rpc_daily_budget):
             return [failure("DAILY_BUDGET","서비스의 일일 공개 RPC 호출 예산에 도달했습니다.") for _ in calls]
         payload=[{"jsonrpc":"2.0","id":i+1,"method":method,"params":params} for i,(method,params) in enumerate(calls)]
@@ -43,7 +46,7 @@ class EthereumRPC:
             if delay>0:time.sleep(delay)
             self._last=time.monotonic()
         try:
-            response=requests.post(self.settings.ethereum_rpc_url,json=payload,timeout=(3.05,12),allow_redirects=False)
+            response=requests.post(self.settings.ethereum_rpc_url if self.chain_id==1 else self.settings.bsc_rpc_url,json=payload,timeout=(3.05,12),allow_redirects=False)
             if response.status_code!=200:
                 code="RATE_LIMITED" if response.status_code==429 else "RPC_UNAVAILABLE"
                 return [failure(code,"공개 RPC가 요청을 처리하지 못했습니다.") for _ in calls]
@@ -80,7 +83,7 @@ class EthereumRPC:
         if isinstance(chain,Failure):return chain
         if isinstance(head,Failure):return head
         try:
-            if int(chain.data,16)!=1:return failure("WRONG_CHAIN","Ethereum Mainnet 응답이 아닙니다.")
+            if int(chain.data,16)!=self.chain_id:return failure("WRONG_CHAIN","설정한 네트워크 응답이 아닙니다.")
             number=max(0,int(head.data,16)-self.settings.monitor_confirmations)
         except (TypeError,ValueError):return failure("INVALID_RESPONSE","체인·블록 번호를 검증하지 못했습니다.")
         block=self.block(number)

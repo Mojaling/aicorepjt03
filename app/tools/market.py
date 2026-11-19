@@ -60,12 +60,13 @@ class MarketClient:
         except ValueError:
             return failure("INVALID_RESPONSE", "공개 데이터 제공자의 JSON 응답이 유효하지 않습니다.")
 
-    def get_pools(self, token_address: str, *, include_pool_ids: bool = False):
+    def get_pools(self, token_address: str, *, include_pool_ids: bool = False, chain_id: int = 1):
         """해당 Ethereum 토큰을 포함하는 관찰 후보 풀을 찾을 때 사용한다."""
         token_address = token_address.strip().lower()
         if not ADDRESS.fullmatch(token_address):
             return failure("INVALID_ARGUMENT", "올바른 Ethereum 토큰 주소가 필요합니다.")
-        result = self._get(f"https://api.dexscreener.com/token-pairs/v1/ethereum/{token_address}", self._dex_gate)
+        chain="bsc" if chain_id==56 else "ethereum"
+        result = self._get(f"https://api.dexscreener.com/token-pairs/v1/{chain}/{token_address}", self._dex_gate)
         if isinstance(result, Failure):
             return result
         if not isinstance(result.data, list):
@@ -82,7 +83,7 @@ class MarketClient:
             pool_address = str(row.get("pairAddress", "")).lower()
             is_address=bool(ADDRESS.fullmatch(pool_address))
             is_pool_id=include_pool_ids and bool(re.fullmatch(r"0x[0-9a-f]{64}",pool_address))
-            if row.get("chainId") != "ethereum" or token_address not in addresses or not (is_address or is_pool_id) or pool_address in seen:
+            if row.get("chainId") != chain or token_address not in addresses or not (is_address or is_pool_id) or pool_address in seen:
                 continue
             seen.add(pool_address)
             liquidity, volume = row.get("liquidity"), row.get("volume")
@@ -95,10 +96,12 @@ class MarketClient:
                 "token_symbol": str(target.get("symbol", ""))[:50] or None,
                 "base_symbol": str(base.get("symbol", ""))[:50],
                 "quote_symbol": str(quote.get("symbol", ""))[:50],
+                "base_address": addresses[0], "quote_address": addresses[1],
+                "labels": row.get("labels",[]), "created_at": row.get("pairCreatedAt"),
                 "dex": str(row.get("dexId", ""))[:60],
                 "liquidity_usd": number(liquidity.get("usd")),
                 "volume_h24": number(volume.get("h24")), "volume_h1": number(volume.get("h1")),
-                "url": f"https://dexscreener.com/ethereum/{pool_address}",
+                "url": f"https://dexscreener.com/{chain}/{pool_address}",
                 "source": "DEX Screener",
             })
         # 자료가 풍부한 풀부터 확인하되 투자 우선순위로 해석하지 않는다.
@@ -106,7 +109,7 @@ class MarketClient:
         if not pools:
             return failure("NO_POOLS", "제공자가 반환한 목록에서 해당 토큰의 Ethereum 풀을 확인하지 못했습니다.")
         return Success(data={
-            "token_address": token_address, "chain_id": 1, "pools": pools,
+            "token_address": token_address, "chain_id": chain_id, "pools": pools,
             "queried_at": datetime.now(timezone.utc).isoformat(),
             "coverage": "제공자가 반환한 풀 목록만 포함하며 전체 DEX 풀의 완전한 목록은 아닙니다.",
             "source": "DEX Screener",
@@ -133,12 +136,12 @@ class MarketClient:
         if not available:return failure(errors[0]["code"],"후보 피드를 조회하지 못했습니다.")
         return Success(data={"addresses":addresses,"feed_rows":feed_rows,"errors":errors,"source":"DEX Screener 최신·수정 프로필"})
 
-    def get_security(self, token_address: str):
+    def get_security(self, token_address: str, *, chain_id: int = 1):
         """상위 10개 주소 보유 비율과 컨트랙트 권한 관련 제공자 정보를 확인할 때 사용한다."""
         token_address = token_address.strip().lower()
         if not ADDRESS.fullmatch(token_address):
             return failure("INVALID_ARGUMENT", "올바른 Ethereum 토큰 주소가 필요합니다.")
-        result = self._get("https://api.gopluslabs.io/api/v1/token_security/1", self._goplus_gate,
+        result = self._get(f"https://api.gopluslabs.io/api/v1/token_security/{chain_id}", self._goplus_gate,
                            {"contract_addresses": token_address})
         if isinstance(result, Failure):
             return result
@@ -182,7 +185,7 @@ class MarketClient:
         owner = row.get("owner_address")
         owner_known = isinstance(owner, str) and (owner == "" or bool(ADDRESS.fullmatch(owner)))
         return Success(data={
-            "token_address": token_address, "chain_id": 1,
+            "token_address": token_address, "chain_id": chain_id,
             "token_name": str(row.get("token_name") or "")[:100],
             "token_symbol": str(row.get("token_symbol") or "")[:50],
             "total_supply": number(row.get("total_supply")), "holders": holders,

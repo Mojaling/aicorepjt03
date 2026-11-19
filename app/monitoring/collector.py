@@ -60,10 +60,12 @@ def decode_log(row,address,start,end):
 
 
 class TransferCollector:
-    def __init__(self,store,rpc,etherscan):
+    def __init__(self,store,rpc,etherscan,*,boundary_resolver=None,span=512):
         self.store,self.rpc,self.etherscan=store,rpc,etherscan
+        self.boundary_resolver,self.span=boundary_resolver,span
 
     def start_block(self,timestamp):
+        if self.boundary_resolver:return self.boundary_resolver(timestamp)
         if not self.store.reserve("etherscan",1,20000):return failure("DAILY_BUDGET","Etherscan의 서비스 일일 예산에 도달했습니다.")
         result=self.etherscan._block_at(timestamp)
         if not result.ok:return result
@@ -104,7 +106,7 @@ class TransferCollector:
         previous=state.get("known_end_block")
         if previous is not None and head<previous:
             return {"error":{"code":"CHAIN_MOVED_BACK","message":"확정 체인 높이가 이전보다 낮아져 수집을 중단했습니다."},"state":state,"coverage":None,"events":[]}
-        self.store.add_ranges(identifier,max(start.data,(previous+1) if previous is not None else start.data),head)
+        self.store.add_ranges(identifier,max(start.data,(previous+1) if previous is not None else start.data),head,span=self.span)
         state["known_end_block"]=head
         state["chain_anchor"]={"number":head,"hash":observation["block"]["hash"]}
         calls=0

@@ -21,6 +21,7 @@ from app.tools.calendar import CalendarWindow, RegisterPlan
 from app.tools.knowledge import SearchDocuments
 from app.monitoring.policy import MonitorInput,POLICY
 from app.monitoring.patterns import references
+from app.detector.models import Hypothesis,CompileRequest,BacktestRequest,FEATURES
 
 
 @asynccontextmanager
@@ -28,13 +29,17 @@ async def lifespan(application):
     # 테스트에서 다른 의존성을 대체하면 무관한 실제 수집기를 실행하지 않는다.
     factory=application.dependency_overrides.get(get_runtime)
     service=factory() if factory else get_runtime() if not application.dependency_overrides else None
-    if service:service.monitoring.start()
+    if service:
+        service.monitoring.start()
+        if hasattr(service,"detector"):service.detector.start()
     try:yield
     finally:
-        if service:service.monitoring.stop()
+        if service:
+            if hasattr(service,"detector"):service.detector.stop()
+            service.monitoring.stop()
         if not factory:get_runtime.cache_clear()
 
-app = FastAPI(title="CHAINNOTE · 토큰 관찰", version="1.1.0",lifespan=lifespan,
+app = FastAPI(title="CRIME COIN DETECTOR · 공개 데이터 행동 레이더", version="2.0.0",lifespan=lifespan,
               description="공개 데이터 기반 관찰 계획, 제약 판단·재계획, 실행 로그. 투자 조언이나 범죄 판단을 하지 않습니다.")
 app.add_middleware(CORSMiddleware, allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"],
                    allow_methods=["GET", "POST", "PUT", "DELETE"], allow_headers=["Content-Type"])
@@ -348,6 +353,62 @@ def toggle_discovery(action: str,service: Service):
     state=service.monitoring.store.discovery(action=="start")
     service.monitoring.changed.set()
     return Success(data=state)
+
+
+@app.get("/api/detector/status")
+def detector_status(service:Service):
+    return Success(data=service.detector.status())
+
+
+@app.post("/api/detector/start")
+def detector_start(service:Service):
+    return Success(data=service.detector.control(True))
+
+
+@app.post("/api/detector/pause")
+def detector_pause(service:Service):
+    return Success(data=service.detector.control(False))
+
+
+@app.get("/api/detector/candidates")
+def detector_candidates(service:Service):
+    return Success(data=service.detector.candidates())
+
+
+@app.get("/api/detector/assets/{asset_id}")
+def detector_asset(asset_id:str,service:Service):
+    value=service.detector.store.latest(asset_id)
+    if not value:return api_error(404,"NOT_FOUND","수집된 자산이 없습니다. 먼저 자동 탐색을 시작하세요.")
+    value["stale"]=__import__("time").time()-value["as_of"]>7200
+    if value["stale"]:value["analysis"]={**value["analysis"],"status":"판정 불가","reason":"마지막 관측이 2시간 이상 지나 현재 상태는 판정 불가입니다. 아래 값은 과거 관측입니다."}
+    return Success(data=value)
+
+
+@app.get("/api/detector/rules")
+def detector_rules(service:Service):
+    return Success(data={"rules":service.detector.store.rules(),"features":FEATURES})
+
+
+@app.post("/api/detector/rules")
+def detector_save_rule(request:Hypothesis,service:Service):
+    return Success(data=service.detector.store.save_rule(request.model_dump(mode="json")))
+
+
+@app.post("/api/detector/compile")
+def detector_compile(request:CompileRequest,service:Service):
+    try:return Success(data=service.detector.compile(request.narrative))
+    except LLMFailure as exc:return api_error(503,exc.code,exc.message)
+
+
+@app.post("/api/detector/backtest")
+def detector_backtest(request:BacktestRequest,service:Service):
+    value=service.detector.backtest(request.asset_id,request.rule_id)
+    return Success(data=value) if value else api_error(404,"NOT_FOUND","자산 이력 또는 가설을 찾을 수 없습니다.")
+
+
+@app.get("/api/detector/backtests")
+def detector_backtests(service:Service):
+    return Success(data=service.detector.store.backtests())
 
 
 app.mount("/", StaticFiles(directory=Path(__file__).resolve().parent.parent / "frontend", html=True), name="frontend")

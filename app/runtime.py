@@ -13,6 +13,7 @@ from app.agent.audit import ExecutionEvaluator
 from app.tools.calendar import CalendarService, CalendarWindow, RegisterPlan
 from app.tools.knowledge import KnowledgeService, SearchDocuments
 from app.monitoring.service import MonitoringService
+from app.detector.service import DetectorService
 
 
 class SessionBusy(Exception):
@@ -42,6 +43,7 @@ class Runtime:
         self._busy = set()
         self._lock = Lock()
         self.monitoring=MonitoringService(self)
+        self.detector=DetectorService(self)
 
     @staticmethod
     def redact(value):

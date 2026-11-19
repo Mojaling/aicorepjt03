@@ -1,0 +1,184 @@
+"""Documented, public read-only market endpoints. No account/trading credentials."""
+import math
+import re
+import time
+from datetime import datetime
+from threading import Lock
+
+import requests
+
+ADDRESS=re.compile(r"^0x[0-9a-fA-F]{40}$")
+CHAINS={"ethereum":1,"binance-smart-chain":56}
+
+
+class SourceError(Exception):
+    def __init__(self,source,code):
+        self.source,self.code=source,code
+        super().__init__(f"{source}: {code}")
+
+
+def numeric(value):
+    if isinstance(value,bool):raise ValueError("boolean")
+    number=float(value)
+    if not math.isfinite(number):raise ValueError("finite number required")
+    return number
+
+
+def normalize_candles(rows,kind,now=None):
+    """Normalize known exchange formats; keep closed hours and gaps, never fill them."""
+    now=time.time() if now is None else now
+    result={}
+    for row in rows:
+        if kind=="gate":t,q,c,h,l,o,b=row[:7]
+        elif kind=="kucoin":t,o,c,h,l,b,q=row[:7]
+        elif kind=="bybit":t,o,h,l,c,b,q=row[:7];t=int(t)//1000
+        else:t,o,h,l,c,b,_,q=row[:8];t=int(t)//1000
+        t=int(t)
+        if t%3600:raise ValueError("non-hour candle")
+        if t+3600>now:continue
+        o,h,l,c,b,q=map(numeric,(o,h,l,c,b,q))
+        if min(o,h,l,c)<=0 or min(b,q)<0 or not l<=min(o,c)<=max(o,c)<=h:raise ValueError("invalid candle")
+        item={"time":t,"open":o,"high":h,"low":l,"close":c,"base_volume":b,"quote_volume":q}
+        if t in result and result[t]!=item:raise ValueError("conflicting candle")
+        result[t]=item
+    return sorted(result.values(),key=lambda r:r["time"])
+
+
+class PublicGateway:
+    def __init__(self,settings,store):
+        self.settings,self.store=settings,store
+        self.lock=Lock();self.last={}
+
+    def get(self,source,url,params=None,ttl=60):
+        import json
+        key=url+json.dumps(params or {},sort_keys=True)
+        cached=self.store.cache(key,ttl)
+        if cached is not None:return cached
+        if self.store.cache("cooldown:"+source,120):raise SourceError(source,"RATE_LIMITED_COOLDOWN")
+        if source=="CoinGecko" and not self.store.reserve(source,1,self.settings.detector_cg_monthly_budget,monthly=True):
+            raise SourceError(source,"LOCAL_MONTHLY_BUDGET")
+        # A deliberately low keyless rate, and one rate gate shared across all jobs.
+        interval=(.7 if self.settings.coingecko_demo_key.get_secret_value() else 13) if source=="CoinGecko" else .3
+        with self.lock:
+            delay=interval-(time.monotonic()-self.last.get(source,0))
+            if delay>0:time.sleep(delay)
+            self.last[source]=time.monotonic()
+        headers={}
+        if source=="CoinGecko" and self.settings.coingecko_demo_key.get_secret_value():
+            if not url.startswith("https://api.coingecko.com/api/v3/"):raise ValueError("key destination")
+            headers["x-cg-demo-api-key"]=self.settings.coingecko_demo_key.get_secret_value()
+        try:
+            response=requests.get(url,params=params,headers=headers,timeout=(3.05,12),allow_redirects=False)
+            if response.status_code==429:self.store.put_cache("cooldown:"+source,True)
+            if response.status_code!=200:raise SourceError(source,f"HTTP_{response.status_code}")
+            body=response.json()
+            self.store.put_cache(key,body)
+            return body
+        except (requests.RequestException,ValueError):raise SourceError(source,"UNAVAILABLE_OR_INVALID_JSON") from None
+
+
+VENUES={"gate":"Gate","mxc":"MEXC","mexc":"MEXC","weex":"WEEX","binance":"Binance","bybit_spot":"Bybit","kucoin":"KuCoin"}
+
+
+class MarketProviders:
+    def __init__(self,gateway):self.g=gateway
+
+    def discover(self,progress=lambda value:None):
+        cached=self.g.store.cache("detector:discovery",self.g.settings.detector_discovery_hours*3600)
+        if cached and not cached.get("errors"):return cached
+        platforms=self.g.get("CoinGecko","https://api.coingecko.com/api/v3/coins/list",{"include_platform":"true"},ttl=86400)
+        mapping={row["id"]:{str(cid):address.lower() for name,address in (row.get("platforms") or {}).items() if (cid:=CHAINS.get(name)) and isinstance(address,str) and ADDRESS.fullmatch(address)} for row in platforms}
+        found=[];scanned=0;pages=0;errors=[]
+        for page in range(1,self.g.settings.detector_market_pages+1):
+            progress(f"시총 순 후보 탐색 {page}/{self.g.settings.detector_market_pages} 페이지")
+            try:rows=self.g.get("CoinGecko","https://api.coingecko.com/api/v3/coins/markets",{"vs_currency":"usd","order":"market_cap_desc","per_page":250,"page":page,"sparkline":"false","price_change_percentage":"7d"},ttl=6*3600)
+            except SourceError as exc:errors.append({"source":exc.source,"code":exc.code});break
+            if not isinstance(rows,list):raise SourceError("CoinGecko","INVALID_MARKETS")
+            pages+=1;scanned+=len(rows)
+            for row in rows:
+                cap=row.get("market_cap");weekly=row.get("price_change_percentage_7d_in_currency")
+                contracts=mapping.get(row.get("id"),{})
+                try:
+                    updated=datetime.fromisoformat(row["last_updated"].replace("Z","+00:00")).timestamp()
+                    eligible=contracts and numeric(cap)>=1e6 and (numeric(weekly)>=100 or numeric(weekly)<=-50) and 0<=time.time()-updated<=86400
+                except (TypeError,ValueError,KeyError):eligible=False
+                if eligible:
+                    found.append({"id":row["id"],"name":row["name"],"symbol":str(row["symbol"]).upper(),"contracts":contracts,
+                                  "market_cap_usd":cap,"weekly_change_pct":weekly,"price_usd":row.get("current_price"),"market_updated":updated,
+                                  "identity_source":"CoinGecko platforms + markets","url":"https://www.coingecko.com/en/coins/"+row["id"]})
+            if not rows or (rows[-1].get("market_cap") is not None and rows[-1]["market_cap"]<1e6):break
+        result={"as_of":time.time(),"assets":sorted(found,key=lambda r:abs(r["weekly_change_pct"]),reverse=True),"scanned":scanned,"pages":pages,"errors":errors,
+                "scope":"CoinGecko 시총 순 조회 페이지 범위. 시총 USD 1M 이상, 7일 +100% 이상 또는 -50% 이하, Ethereum/BSC 주소 매핑. 시총은 자산 전체 값입니다."}
+        if not errors:self.g.store.put_cache("detector:discovery",result)
+        return result
+
+    def venues(self,asset):
+        body=self.g.get("CoinGecko",f"https://api.coingecko.com/api/v3/coins/{asset['id']}/tickers",{"page":1,"order":"volume_desc"},ttl=6*3600)
+        result=[]
+        for row in body.get("tickers",[]):
+            venue=VENUES.get((row.get("market") or {}).get("identifier"))
+            base=str(row.get("base",""));quote=str(row.get("target",""))
+            try:fresh=0<=time.time()-datetime.fromisoformat(row["last_traded_at"].replace("Z","+00:00")).timestamp()<=86400
+            except (KeyError,TypeError,ValueError):fresh=False
+            if venue and base.upper()==asset["symbol"] and quote=="USDT" and fresh and not row.get("is_anomaly") and not row.get("is_stale"):
+                result.append({"venue":venue,"base":base,"quote":quote,"volume_usd":(row.get("converted_volume") or {}).get("usd"),"url":row.get("trade_url"),"identity":"CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"})
+        result.sort(key=lambda r:float(r["volume_usd"] or 0),reverse=True)
+        return result
+
+    def candles(self,venue):
+        name,base=venue["venue"],venue["base"]
+        symbol=base+"USDT";now=time.time();kind="standard"
+        if name=="Gate":
+            symbol=base+"_USDT"
+            meta=self.g.get(name,f"https://api.gateio.ws/api/v4/spot/currency_pairs/{symbol}",ttl=3600)
+            if meta.get("trade_status")!="tradable" or meta.get("base")!=base or meta.get("quote")!="USDT":raise SourceError(name,"INACTIVE_OR_WRONG_MARKET")
+            url="https://api.gateio.ws/api/v4/spot/candlesticks";params={"currency_pair":symbol,"interval":"1h","limit":200};kind="gate"
+        elif name in ("MEXC","WEEX","Binance"):
+            host={"MEXC":"https://api.mexc.com","WEEX":"https://api-spot.weex.com","Binance":"https://api.binance.com"}[name]
+            meta=self.g.get(name,host+"/api/v3/exchangeInfo",{"symbol":symbol},ttl=3600)
+            items=[r for r in meta.get("symbols",[]) if r.get("symbol")==symbol and r.get("baseAsset")==base and r.get("quoteAsset")=="USDT"]
+            if not items or str(items[0].get("status")) not in ("1","TRADING") or items[0].get("isSpotTradingAllowed") is False or items[0].get("enableTrade") is False:raise SourceError(name,"INACTIVE_OR_WRONG_MARKET")
+            url=host+("/api/v3/market/historyKlines" if name=="WEEX" else "/api/v3/klines")
+            params={"symbol":symbol,"interval":"60m" if name=="MEXC" else "1h","limit":100 if name=="WEEX" else 200}
+        elif name=="Bybit":
+            meta=self.g.get(name,"https://api.bybit.com/v5/market/instruments-info",{"category":"spot","symbol":symbol},ttl=3600)
+            items=meta.get("result",{}).get("list",[])
+            if not any(r.get("symbol")==symbol and r.get("baseCoin")==base and r.get("status")=="Trading" for r in items):raise SourceError(name,"INACTIVE_OR_WRONG_MARKET")
+            url="https://api.bybit.com/v5/market/kline";params={"category":"spot","symbol":symbol,"interval":"60","limit":200};kind="bybit"
+        elif name=="KuCoin":
+            symbol=base+"-USDT"
+            meta=self.g.get(name,"https://api.kucoin.com/api/v2/symbols",{"symbol":symbol},ttl=3600)
+            if not any(r.get("symbol")==symbol and r.get("baseCurrency")==base and r.get("enableTrading") for r in meta.get("data",[])):raise SourceError(name,"INACTIVE_OR_WRONG_MARKET")
+            url="https://api.kucoin.com/api/v1/market/candles";params={"symbol":symbol,"type":"1hour","startAt":int(now)-200*3600,"endAt":int(now)};kind="kucoin"
+        else:raise SourceError(name,"NO_DOCUMENTED_ADAPTER")
+        body=self.g.get(name,url,params,ttl=180)
+        try:
+            rows=body.get("result",{}).get("list",[]) if kind=="bybit" else body.get("data",[]) if kind=="kucoin" else body
+            bars=normalize_candles(rows,kind,now)
+        except (KeyError,TypeError,ValueError,IndexError):raise SourceError(name,"INVALID_CANDLES") from None
+        if not bars:raise SourceError(name,"NO_CLOSED_CANDLES")
+        gaps=sum((b["time"]-a["time"])//3600-1 for a,b in zip(bars,bars[1:]))
+        return {"candles":bars,"source":name,"symbol":symbol,"quote":"USDT","url":url,"as_of":now,"gaps":gaps,"from":bars[0]["time"],"to":bars[-1]["time"]+3600,
+                "scope":"단일 거래소 현물. 시간당 실제 quote/base 거래량으로 VWAP를 계산하며 종가 시간 평균은 TWAP 근사입니다. USDT 가격은 USD와 구분합니다."}
+
+    def derivatives(self,asset):
+        symbol=asset["symbol"]+"USDT"
+        meta=self.g.get("Bybit","https://api.bybit.com/v5/market/instruments-info",{"category":"linear","symbol":symbol},ttl=86400)
+        items=meta.get("result",{}).get("list",[])
+        instrument=next((r for r in items if r.get("symbol")==symbol and r.get("baseCoin")==asset["symbol"] and r.get("quoteCoin")=="USDT" and r.get("status")=="Trading" and r.get("contractType")=="LinearPerpetual"),None)
+        if not instrument:raise SourceError("Bybit","NO_MATCHING_LINEAR_PERPETUAL")
+        oi=self.g.get("Bybit","https://api.bybit.com/v5/market/open-interest",{"category":"linear","symbol":symbol,"intervalTime":"1h","limit":200},ttl=180)
+        funding=self.g.get("Bybit","https://api.bybit.com/v5/market/funding/history",{"category":"linear","symbol":symbol,"limit":200},ttl=180)
+        try:
+            if oi.get("retCode")!=0 or funding.get("retCode")!=0:raise ValueError("provider error")
+            raw=oi["result"]["list"];basis="singleOpenInterest" if raw and all(r.get("singleOpenInterest") is not None for r in raw) else "openInterest"
+            points=sorted([{"time":int(r["timestamp"])/1000,"value":numeric(r[basis])} for r in raw],key=lambda r:r["time"])
+            payments=sorted([{"time":int(r["fundingRateTimestamp"])/1000,"rate":numeric(r["fundingRate"]),"interval_hours":None} for r in funding["result"]["list"]],key=lambda r:r["time"])
+            for i in range(3,len(payments)):
+                gaps=[payments[j]["time"]-payments[j-1]["time"] for j in range(i-2,i+1)]
+                if min(gaps)>0 and len(set(gaps))==1:payments[i]["interval_hours"]=gaps[0]/3600
+            if any(p["value"]<0 for p in points):raise ValueError("negative OI")
+        except (KeyError,TypeError,ValueError):raise SourceError("Bybit","INVALID_DERIVATIVES") from None
+        return {"oi":points,"funding":payments,"source":"Bybit","symbol":symbol,"oi_basis":basis,"oi_unit":asset["symbol"],"as_of":time.time(),
+                "scope":"단일 거래소 동일 USDT 무기한 선물. OI는 코인 수량이며 명목 USD와 구분합니다. 펀딩 주기는 해당 시점 이전 3회 동일 간격으로만 추정합니다.",
+                "url":"https://bybit-exchange.github.io/docs/v5/market/open-interest"}

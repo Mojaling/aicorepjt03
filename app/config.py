@@ -36,6 +36,15 @@ class Settings(BaseModel):
     monitor_rpc_daily_budget: int = Field(default=10000,ge=50,le=50000)
     monitor_log_calls_per_cycle: int = Field(default=16,ge=1,le=40)
     monitor_confirmations: int = Field(default=12,ge=2,le=128)
+    bsc_rpc_url: str = "https://bsc-rpc.publicnode.com"
+    detector_interval_seconds: int = Field(default=180,ge=60,le=3600)
+    detector_max_assets: int = Field(default=6,ge=1,le=20)
+    detector_market_pages: int = Field(default=12,ge=1,le=20)
+    detector_discovery_hours: int = Field(default=6,ge=1,le=24)
+    detector_cg_monthly_budget: int = Field(default=8000,ge=20,le=100000)
+    coingecko_demo_key: SecretStr = SecretStr("")
+    graph_api_key: SecretStr = SecretStr("")
+    graph_v4_subgraph_id: str = ""
 
     @property
     def llm_configured(self) -> bool:
@@ -73,5 +82,14 @@ def get_settings() -> Settings:
         monitor_rpc_daily_budget=values.get("MONITOR_RPC_DAILY_BUDGET") or "10000",
         monitor_log_calls_per_cycle=values.get("MONITOR_LOG_CALLS_PER_CYCLE") or "16",
         monitor_confirmations=values.get("MONITOR_CONFIRMATIONS") or "12",
+        bsc_rpc_url=values.get("BSC_RPC_URL") or "https://bsc-rpc.publicnode.com",
+        detector_interval_seconds=values.get("DETECTOR_INTERVAL_SECONDS") or "180",
+        detector_max_assets=values.get("DETECTOR_MAX_ASSETS") or "6",
+        detector_market_pages=values.get("DETECTOR_MARKET_PAGES") or "12",
+        detector_discovery_hours=values.get("DETECTOR_DISCOVERY_HOURS") or "6",
+        detector_cg_monthly_budget=values.get("DETECTOR_CG_MONTHLY_BUDGET") or "8000",
+        coingecko_demo_key=values.get("COINGECKO_DEMO_API_KEY") or "",
+        graph_api_key=values.get("GRAPH_API_KEY") or "",
+        graph_v4_subgraph_id=values.get("GRAPH_V4_SUBGRAPH_ID") or "",
     )
 
