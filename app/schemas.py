@@ -43,10 +43,11 @@ class Transfer(BaseModel):
     token_decimals: int
     amount: str
     raw: dict[str, Any]
+    explorer_url: str | None = None
 
 
 class TransferData(BaseModel):
-    chain_id: Literal[56] = 56
+    chain_id: Literal[1] = 1
     token_address: str
     window_start: datetime
     window_end: datetime
@@ -60,7 +61,7 @@ class TransferData(BaseModel):
 
 
 class ContractData(BaseModel):
-    chain_id: Literal[56] = 56
+    chain_id: Literal[1] = 1
     token_address: str
     queried_at: datetime
     source_verified: bool
@@ -69,6 +70,7 @@ class ContractData(BaseModel):
     implementation_address: str | None
     raw: dict[str, Any]
     source: str = ATTRIBUTION
+    explorer_url: str | None = None
 
 
 class AnalyzeRequest(BaseModel):
@@ -95,7 +97,7 @@ class Metric(BaseModel):
 
 class AnalysisData(BaseModel):
     token_address: str
-    chain_id: Literal[56] = 56
+    chain_id: Literal[1] = 1
     as_of: datetime
     status: Status
     observed_signals: list[str]

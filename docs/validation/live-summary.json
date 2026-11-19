@@ -1,0 +1,19 @@
+{
+  "health": {
+    "network": "ethereum",
+    "llm_configured": true
+  },
+  "run_id": "336a942d0f474625822c089c9a7dd319",
+  "status": "completed",
+  "replans": 1,
+  "llm_calls": 2,
+  "event_count": 34,
+  "tools": [
+    "find_token_pools",
+    "get_token_security",
+    "get_token_transfers"
+  ],
+  "tool_failures": [],
+  "sample_count": 13,
+  "token_status": "판정 불가"
+}

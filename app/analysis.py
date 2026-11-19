@@ -4,7 +4,7 @@ from datetime import datetime
 from decimal import Decimal
 
 from app.schemas import AnalysisData, AnalyzeRequest, ContractData, Failure, Metric, Status, Success, TransferData
-from app.tools.bscscan import token_amount
+from app.tools.etherscan import token_amount
 
 NOTICE = "이 결과는 투자 조언이나 범죄·사기 판단이 아닌 공개 데이터 기반 참고 정보입니다."
 
@@ -28,7 +28,7 @@ def build_analysis(
     metrics = [Metric(
         name="상위 보유자 집중도", status="판정 불가", value=None,
         criterion="상위 N개 주소의 보유량 / 동일 시점 총공급량. N과 관찰 임계값 필요.",
-        limitations=["1차 구성에는 상위 보유자·총공급량 조회가 연결되지 않았습니다."],
+        limitations=["이 보고서 입력에는 상위 보유자·총공급량 조회 결과가 없습니다."],
     )]
 
     threshold = request.large_transfer_min_amount
@@ -57,6 +57,8 @@ def build_analysis(
             "observed_large_transfer_event_count": None,
             "observed_large_transfer_transaction_count": None,
             "observed_large_transfer_total_amount": None,
+            "sample_transfers": [{"transaction_hash": event.transaction_hash, "amount": event.amount,
+                                  "timestamp": event.timestamp, "explorer_url": event.explorer_url} for event in events[:5]],
         }
         status: Status = "판정 불가"
         limits = list(data.limitations)
@@ -84,7 +86,7 @@ def build_analysis(
         name="거래량 또는 유동성 급감", status="판정 불가", value=None,
         criterion="동일 DEX 풀·동일 단위의 현재/비교 기간 거래량 또는 유동성 감소율과 관찰 임계값 필요.",
         limitations=[
-            "1차 구성에는 DEX 거래량·유동성 시계열 조회가 연결되지 않았습니다.",
+            "이 보고서 입력에는 DEX 거래량·유동성 비교 시계열이 없습니다.",
             "토큰 전송량을 DEX 거래량이나 유동성으로 대체하지 않습니다.",
         ],
     ))

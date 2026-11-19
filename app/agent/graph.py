@@ -1,0 +1,306 @@
+import json
+import re
+import time
+from datetime import datetime, timedelta, timezone
+from typing import TypedDict
+
+from langgraph.graph import END, START, StateGraph
+from pydantic import ValidationError
+
+from app.agent.llm import LLMFailure, LLMGateway
+from app.config import get_settings
+from app.domain import Conditions, PlanDraft
+from app.reporting import build_report, comparison_tolerance_seconds
+
+
+class State(TypedDict, total=False):
+    run_id: str
+    session_id: str
+    request: dict
+    conditions: dict
+    intent: str
+    tools: list
+    results: dict
+    cache: dict
+    checks: list
+    replan_count: int
+    candidate_index: int
+    interval: int
+    interval_attempts: list
+    need_replan: bool
+    change: dict
+    stop_reason: str
+    missing: list
+    error: dict
+    llm_calls: int
+    result: dict
+    status: str
+    pool: dict
+
+
+def merge_conditions(previous: dict, updates: dict) -> dict:
+    merged = {**previous, **{key: value for key, value in updates.items() if key != "criteria"}}
+    if "criteria" in updates:
+        merged["criteria"] = {**previous.get("criteria", {}), **updates["criteria"]}
+    return Conditions.model_validate(merged).model_dump(mode="json")
+
+
+class ObservationAgent:
+    def __init__(self, store, bus, registry, llm=None, max_replans=None):
+        self.store, self.bus, self.registry = store, bus, registry
+        self.llm = llm or LLMGateway()
+        self.max_replans = get_settings().max_replans if max_replans is None else max_replans
+        builder = StateGraph(State)
+        for name, function in (("analyze", self.analyze), ("plan", self.plan), ("execute", self.execute),
+                               ("evaluate", self.evaluate), ("replan", self.replan), ("respond", self.respond)):
+            builder.add_node(name, self.wrap(name, function))
+        builder.add_edge(START, "analyze")
+        builder.add_conditional_edges("analyze", lambda s: "respond" if s.get("error") or s.get("missing") or s["intent"] == "help" else "plan")
+        builder.add_conditional_edges("plan", lambda s: "respond" if s.get("error") else "execute")
+        builder.add_edge("execute", "evaluate")
+        builder.add_conditional_edges("evaluate", lambda s: "replan" if s.get("need_replan") else "respond")
+        builder.add_conditional_edges("replan", lambda s: "respond" if s.get("stop_reason") else "plan")
+        builder.add_edge("respond", END)
+        self.graph = builder.compile()
+
+    def event(self, state, kind: str, stage: str, **payload):
+        self.bus.publish(state["run_id"], state["session_id"], kind, stage, payload)
+
+    def wrap(self, name, function):
+        def node(state):
+            state = dict(state)
+            self.event(state, "stage_enter", name)
+            started = time.perf_counter()
+            try:
+                return function(state)
+            finally:
+                self.event(state, "stage_exit", name, duration_ms=round((time.perf_counter() - started) * 1000))
+        return node
+
+    def run(self, run_id: str, session_id: str, request: dict):
+        self.store.finish_run(run_id, "running")
+        initial = State(run_id=run_id, session_id=session_id, request=request, results={}, cache={}, checks=[],
+                        replan_count=0, candidate_index=0, interval_attempts=[], llm_calls=0)
+        try:
+            state = self.graph.invoke(initial, {"recursion_limit": 50})
+            self.store.finish_run(run_id, state["status"], state["result"])
+        except Exception:
+            self.event(initial, "run_failed", "runtime", code="INTERNAL_ERROR", reason="실행을 완료하지 못했습니다. 기존 계획과 로그는 유지됩니다.")
+            self.store.finish_run(run_id, "failed", {"answer": "실행 중 오류가 발생했습니다. 실행 로그를 확인하세요.", "error": {"code": "INTERNAL_ERROR"}})
+
+    def analyze(self, state):
+        request = state["request"]
+        session = self.store.get_session(state["session_id"])
+        previous = session["conditions"]
+        try:
+            if request["mode"] == "structured":
+                updates = request.get("conditions") or {}
+                state["intent"] = request.get("intent", "plan")
+                reason = "사용자가 입력한 구조화된 조건을 적용했습니다. 이 모드는 LLM을 호출하지 않습니다."
+            else:
+                state["llm_calls"] += 1
+                parsed = self.llm.parse(request["message"], previous, session["messages"])
+                updates, state["intent"], reason = parsed["updates"], parsed["intent"], parsed["reason"]
+                mentioned = {value.lower() for value in re.findall(r"0x[0-9a-fA-F]{40}(?![0-9a-fA-F])", request["message"])}
+                parsed_token = updates.get("token_address")
+                if parsed_token and parsed_token.lower() not in mentioned and parsed_token.lower() != previous.get("token_address"):
+                    raise LLMFailure("LLM_INVALID_OUTPUT", "사용자 입력이나 이전 대화에서 확인할 수 없는 토큰 주소가 반환되었습니다.")
+                if len(mentioned) == 1 and (parsed_token or previous.get("token_address")) not in mentioned:
+                    raise LLMFailure("LLM_INVALID_OUTPUT", "명시한 토큰 주소와 분석된 주소가 일치하지 않습니다.")
+            state["conditions"] = merge_conditions(previous, updates)
+            self.event(state, "decision", "analyze", intent=state["intent"], reason=reason,
+                       conditions=state["conditions"], llm_used=request["mode"] == "agent")
+            conditions = Conditions.model_validate(state["conditions"])
+            missing = []
+            if state["intent"] != "help" and not conditions.token_address:
+                missing.append("토큰 컨트랙트 주소")
+            if state["intent"] == "plan":
+                for name, label in (("starts_at", "관찰 시작 날짜·시각"), ("ends_at", "관찰 종료 날짜·시각"), ("interval_minutes", "희망 점검 주기")):
+                    if getattr(conditions, name) is None:
+                        missing.append(label)
+                if conditions.starts_at and conditions.ends_at:
+                    duration = (conditions.ends_at - conditions.starts_at).total_seconds()
+                    if duration <= 0 or duration > 7 * 86400:
+                        missing.append("0초 초과, 7일 이하의 올바른 관찰 기간")
+            state["missing"] = missing
+            state["interval"] = conditions.interval_minutes or 10
+        except LLMFailure as exc:
+            state["error"] = {"code": exc.code, "message": exc.message}
+            self.event(state, "decision", "analyze", reason=exc.message, code=exc.code)
+        except ValidationError:
+            state["error"] = {"code": "INVALID_CONDITIONS", "message": "조건의 주소·시각·수량 형식을 확인하세요. 누락 조건은 추정하지 않습니다."}
+        return state
+
+    def plan(self, state):
+        if state.get("tools"):
+            self.event(state, "decision", "plan", reason="재계획에서는 이미 확보한 Tool 결과를 재사용합니다.", tools=[tool["name"] for tool in state["tools"]])
+            return state
+        try:
+            if state["request"]["mode"] == "structured":
+                names = ["find_token_pools", "get_token_security", "get_token_transfers", "get_contract_source"]
+                tools = [{"name": name, "arguments": {"token_address": state["conditions"]["token_address"]}} for name in names]
+            else:
+                state["llm_calls"] += 1
+                tools = self.llm.choose_tools(state["intent"], state["conditions"], self.registry.specifications(), state["request"]["message"])
+            unique = []
+            for tool in tools:
+                if not isinstance(tool, dict) or not isinstance(tool.get("name"), str):
+                    raise LLMFailure("INVALID_TOOL_PLAN", "도구 계획의 형식이 명세와 일치하지 않습니다.")
+                name = tool["name"]
+                if name not in self.registry.tools:
+                    raise LLMFailure("INVALID_TOOL_PLAN", "등록되지 않은 도구가 선택되었습니다.")
+                try:
+                    arguments = self.registry.tools[name][0].model_validate(tool.get("arguments")).model_dump()
+                except ValidationError:
+                    raise LLMFailure("INVALID_TOOL_PLAN", "도구 입력이 등록된 스키마와 일치하지 않습니다.") from None
+                if arguments["token_address"] != state["conditions"]["token_address"]:
+                    raise LLMFailure("INVALID_TOOL_PLAN", "도구 계획이 확정된 토큰 주소 또는 등록 도구와 일치하지 않습니다.")
+                if name == "get_token_transfers" and arguments.get("hours", 24) != 24:
+                    raise LLMFailure("INVALID_TOOL_PLAN", "전송 조회 기간은 최근 24시간으로 고정되어 있습니다.")
+                if name not in {item["name"] for item in unique}:
+                    unique.append({"name": name, "arguments": arguments})
+            if state["intent"] == "plan" and not {"find_token_pools", "get_token_security", "get_token_transfers"}.issubset({item["name"] for item in unique}):
+                raise LLMFailure("INVALID_TOOL_PLAN", "관찰 계획에 필요한 세 제공자의 조회 도구가 누락되었습니다.")
+            unique.sort(key=lambda tool: tool["name"] != "find_token_pools")
+            state["tools"] = unique
+            self.event(state, "decision", "plan", reason="요청에 필요한 도구와 호출 순서를 확정했습니다.", tools=[tool["name"] for tool in unique], llm_used=state["request"]["mode"] == "agent")
+        except LLMFailure as exc:
+            state["error"] = {"code": exc.code, "message": exc.message}
+        return state
+
+    def execute(self, state):
+        for tool in state["tools"]:
+            name, arguments = tool["name"], dict(tool["arguments"])
+            pools = state["results"].get("find_token_pools")
+            source = "user_conditions"
+            if name != "find_token_pools" and pools and pools["ok"]:
+                # 후보 조회 출력의 식별자를 후속 조회 입력으로 실제 전달한다.
+                arguments["token_address"] = pools["data"]["token_address"]
+                source = "find_token_pools.data.token_address"
+            key = name + ":" + json.dumps(arguments, sort_keys=True)
+            if key in state["cache"]:
+                state["results"][name] = state["cache"][key]
+                self.event(state, "tool_cached", "execute", tool=name, reason="동일 입력의 기존 결과 재사용")
+                continue
+            self.event(state, "tool_request", "execute", tool=name, arguments=arguments, argument_source=source)
+            started = time.perf_counter()
+            result = self.registry.call(name, arguments).model_dump(mode="json")
+            state["results"][name] = result
+            state["cache"][key] = result
+            data = result.get("data", {})
+            summary = {"provider": self.registry.tools[name][3], "ok": result["ok"]}
+            if result["ok"]:
+                for field in ("pools", "holders", "transfers"):
+                    if isinstance(data.get(field), list):
+                        summary[field + "_count"] = len(data[field])
+                for field in ("complete", "source_verified", "holders_complete"):
+                    if field in data:
+                        summary[field] = data[field]
+            else:
+                summary["error"] = result["error"]
+            self.event(state, "tool_response", "execute", tool=name, duration_ms=round((time.perf_counter() - started) * 1000), summary=summary, response=result)
+        return state
+
+    def evaluate(self, state):
+        state["need_replan"] = False
+        state["change"] = {}
+        state["checks"] = []
+        conditions = Conditions.model_validate(state["conditions"])
+        result = state["results"].get("find_token_pools")
+        pools = result["data"]["pools"] if result and result["ok"] else []
+        if conditions.preferred_pool:
+            pools = [pool for pool in pools if pool["pool_address"] == conditions.preferred_pool]
+        index = state["candidate_index"]
+        pool = pools[index] if index < len(pools) else None
+        state["pool"] = pool
+        if state["intent"] == "inspect":
+            return state
+        available = pool is not None and pool.get("liquidity_usd") is not None and (not conditions.require_volume or pool.get("volume_h24") is not None)
+        state["checks"].append({"name": "풀 데이터", "passed": available, "actual": pool["pool_address"] if pool else None,
+                                "reason": "유동성과 요청한 거래량 정보의 존재 여부. 값 0과 누락을 구분합니다."})
+        if not available:
+            if not conditions.preferred_pool and index + 1 < len(pools):
+                state["change"]["candidate_index"] = index + 1
+            else:
+                state["stop_reason"] = "필수 데이터를 확인할 수 있는 풀 후보가 없습니다. 토큰 주소나 고정 풀은 자동 변경하지 않습니다."
+        interval = state["interval"]
+        count = int((conditions.ends_at - conditions.starts_at).total_seconds() // (interval * 60)) + 1
+        maximum = min(conditions.max_liquidity_calls or 1440, 1440)
+        within_budget = count <= maximum
+        state["checks"].append({"name": "유동성 조회 횟수", "passed": within_budget, "actual": count, "maximum": maximum,
+                                "interval_minutes": interval, "reason": "floor((종료-시작)/주기)+1. 호출 상한은 유동성 점검 요청에만 적용됩니다."})
+        if interval not in state["interval_attempts"]:
+            state["interval_attempts"].append(interval)
+        if not within_budget:
+            alternatives = [value for value in conditions.allowed_intervals if value not in state["interval_attempts"]]
+            if alternatives:
+                state["change"]["interval"] = alternatives[0]
+            else:
+                state["stop_reason"] = "조회 횟수 상한을 만족하는 허용 주기가 없습니다. 더 긴 주기나 다른 관찰 기간을 허용해 주세요."
+        state["need_replan"] = bool(state["change"]) and not state.get("stop_reason")
+        self.event(state, "decision", "evaluate", checks=state["checks"], reason=state.get("stop_reason") or ("사용자가 허용한 대안을 검토합니다." if state["need_replan"] else "관찰 계획의 데이터·횟수 조건을 충족했습니다."))
+        return state
+
+    def replan(self, state):
+        if state["replan_count"] >= self.max_replans:
+            state["stop_reason"] = f"재계획 상한 {self.max_replans}회에 도달했습니다. 고정 조건을 바꾸지 않고 중단합니다."
+            self.event(state, "replan_limit", "replan", reason=state["stop_reason"])
+            return state
+        state["replan_count"] += 1
+        state.update(state["change"])
+        self.event(state, "replan", "replan", attempt=state["replan_count"], changes=state["change"],
+                   reason="명시적으로 허용한 주기 또는 동일 토큰의 다른 풀로 관찰 계획을 다시 구성합니다.")
+        return state
+
+    def respond(self, state):
+        conditions_dict = state.get("conditions") or self.store.get_session(state["session_id"])["conditions"]
+        result = {"agent_mode": state["request"]["mode"], "intent": state.get("intent"), "conditions": conditions_dict,
+                  "replans": state["replan_count"], "llm_calls": state["llm_calls"], "checks": state["checks"],
+                  "tools": [tool["name"] for tool in state.get("tools", [])], "plan_draft": None, "report": None,
+                  "notice": "공개 데이터 기반 참고 정보이며 투자 조언이나 범죄·사기 판단이 아닙니다."}
+        if state.get("error"):
+            result["error"] = state["error"]
+            result["answer"] = state["error"]["message"]
+            state["status"] = "needs_configuration" if state["error"]["code"] == "LLM_NOT_CONFIGURED" else "failed"
+        elif state.get("missing"):
+            result["answer"] = "다음 조건을 알려주세요: " + ", ".join(state["missing"]) + ". 입력하지 않은 조건은 추정하지 않습니다."
+            result["missing"] = state["missing"]
+            state["status"] = "needs_input"
+        elif state["intent"] == "help":
+            result["answer"] = "Ethereum 토큰 주소와 관찰 시작·종료 시각, 희망 주기를 알려주세요. 허용 대안 주기와 유동성 조회 상한도 정할 수 있습니다. 지금 상태만 확인하려면 '이 토큰을 분석해줘'라고 요청하세요. 관찰 계획은 저장 후 수정·삭제하거나 '지금 점검'으로 실행할 수 있습니다."
+            state["status"] = "completed"
+        else:
+            conditions = Conditions.model_validate(conditions_dict)
+            at = datetime.now(timezone.utc)
+            pool = state.get("pool")
+            baseline = self.store.snapshot_before(
+                conditions.token_address, pool["pool_address"], at - timedelta(hours=conditions.criteria.comparison_hours),
+                tolerance_seconds=comparison_tolerance_seconds(conditions.criteria.comparison_hours),
+            ) if pool else None
+            result["report"] = build_report(conditions, state["results"], pool, baseline, at)
+            if pool:
+                self.store.add_snapshot(conditions.token_address, pool, at)
+            if state.get("stop_reason"):
+                result["answer"] = state["stop_reason"]
+                state["status"] = "unsatisfied"
+            elif state["intent"] == "plan":
+                draft = PlanDraft(
+                    title=f"{pool.get('token_symbol') or '토큰'} 관찰 계획",
+                    token_address=conditions.token_address, token_symbol=pool.get("token_symbol"),
+                    starts_at=conditions.starts_at, ends_at=conditions.ends_at,
+                    interval_minutes=state["interval"], max_liquidity_calls=conditions.max_liquidity_calls,
+                    pool_address=pool["pool_address"], pool_name=f"{pool['dex']} · {pool['base_symbol']}/{pool['quote_symbol']}",
+                    criteria=conditions.criteria, require_volume=conditions.require_volume, source_run_id=state["run_id"],
+                )
+                result["plan_draft"] = {**draft.model_dump(mode="json"), "sample_count": draft.sample_count}
+                result["answer"] = f"관찰 계획의 데이터·조회 횟수 조건을 충족했습니다. {draft.interval_minutes}분 간격으로 {draft.sample_count}회 점검하는 계획입니다. 재계획 {state['replan_count']}회. 토큰 관찰 상태는 '{result['report']['status']}'입니다. 계획을 저장하면 직접 점검을 실행할 수 있습니다."
+                result["execution_scope"] = "저장된 계획은 수동 점검용입니다. 자동 감시·알림이 실행 중이라는 의미가 아닙니다."
+                state["status"] = "completed"
+            else:
+                result["answer"] = f"공개 데이터 조회 결과를 정리했습니다. 전체 관찰 상태는 '{result['report']['status']}'이며, 확인한 신호 {len(result['report']['observed_signals'])}건과 데이터 한계를 함께 확인하세요."
+                state["status"] = "completed"
+        result["tool_failures"] = [{"tool": name, **response["error"]} for name, response in state["results"].items() if not response["ok"]]
+        self.store.update_session(state["session_id"], conditions_dict, state["request"]["message"], result["answer"])
+        state["result"] = result
+        self.event(state, "run_completed", "respond", status=state["status"], replans=state["replan_count"], llm_calls=state["llm_calls"])
+        return state

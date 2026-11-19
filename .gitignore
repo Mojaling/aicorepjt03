@@ -10,4 +10,7 @@ __pycache__/
 htmlcov/
 .ruff_cache/
 *.log
+data/
+tmp/
+.env.backup*
 

@@ -8,9 +8,9 @@ from fastapi.testclient import TestClient
 
 from app.analysis import build_analysis
 from app.config import Settings
-from app.main import app, get_client
+from app.main import app, get_client, get_runtime
 from app.schemas import AnalyzeRequest, ContractData, Failure, Success, failure
-from app.tools.bscscan import API_URL, BscScanClient, token_amount
+from app.tools.etherscan import API_URL, EtherscanClient, token_amount
 
 TOKEN = "0x" + "a" * 40
 OTHER = "0x" + "b" * 40
@@ -35,11 +35,11 @@ def event(*, timestamp=END - 100, value="123456789012345678901234567890", **chan
 
 
 def client(**changes):
-    return BscScanClient(Settings(api_key="private-test-key", request_interval_seconds=0, **changes))
+    return EtherscanClient(Settings(api_key="private-test-key", request_interval_seconds=0, **changes))
 
 
 def transfer_result(rows, **settings):
-    with patch("app.tools.bscscan.requests.get", side_effect=[
+    with patch("app.tools.etherscan.requests.get", side_effect=[
         http_result("100"), http_result("200"), http_result(rows),
     ]):
         return client(**settings).get_recent_transfers(TOKEN, now=NOW)
@@ -47,28 +47,28 @@ def transfer_result(rows, **settings):
 
 class ProviderTests(unittest.TestCase):
     def test_v2_chain_authentication_and_exact_quantity(self):
-        with patch("app.tools.bscscan.requests.get", return_value=http_result([])) as get:
+        with patch("app.tools.etherscan.requests.get", return_value=http_result([])) as get:
             result = client()._request("account", "tokentx", contractaddress=TOKEN)
         self.assertTrue(result.ok)
         self.assertEqual(get.call_args.args[0], API_URL)
-        self.assertEqual(get.call_args.kwargs["params"]["chainid"], 56)
+        self.assertEqual(get.call_args.kwargs["params"]["chainid"], 1)
         self.assertEqual(get.call_args.kwargs["params"]["apikey"], "private-test-key")
         self.assertFalse(get.call_args.kwargs["allow_redirects"])
         self.assertEqual(token_amount(123456789012345678901234567890, 18), "123456789012.34567890123456789")
         self.assertEqual(token_amount(1, 255), "0." + "0" * 254 + "1")
 
     def test_missing_key_does_not_call_network(self):
-        with patch("app.tools.bscscan.requests.get") as get:
-            result = BscScanClient(Settings()).get_recent_transfers(TOKEN, now=NOW)
+        with patch("app.tools.etherscan.requests.get") as get:
+            result = EtherscanClient(Settings()).get_recent_transfers(TOKEN, now=NOW)
         self.assertEqual(result.error.code, "MISSING_API_KEY")
         get.assert_not_called()
 
     def test_empty_result_is_distinct_from_failure(self):
-        with patch("app.tools.bscscan.requests.get", return_value=http_result(
+        with patch("app.tools.etherscan.requests.get", return_value=http_result(
             [], status="0", message="No transactions found"
         )):
             self.assertEqual(client()._request("account", "tokentx").data, [])
-        with patch("app.tools.bscscan.requests.get", return_value=http_result(
+        with patch("app.tools.etherscan.requests.get", return_value=http_result(
             [], status="0", message="NOTOK"
         )):
             self.assertIsInstance(client()._request("account", "tokentx"), Failure)
@@ -85,7 +85,7 @@ class ProviderTests(unittest.TestCase):
             (http_result([], http_status=500), "UPSTREAM_HTTP_ERROR"),
         ]
         for response, code in cases:
-            with self.subTest(code=code), patch("app.tools.bscscan.requests.get", return_value=response):
+            with self.subTest(code=code), patch("app.tools.etherscan.requests.get", return_value=response):
                 result = client()._request("account", "tokentx")
                 self.assertEqual(result.error.code, code)
                 self.assertNotIn("private-test-key", result.model_dump_json())
@@ -95,13 +95,13 @@ class ProviderTests(unittest.TestCase):
             (requests.Timeout("private-test-key"), "UPSTREAM_TIMEOUT"),
             (requests.ConnectionError("private-test-key"), "UPSTREAM_UNAVAILABLE"),
         ]:
-            with self.subTest(code=code), patch("app.tools.bscscan.requests.get", side_effect=exc):
+            with self.subTest(code=code), patch("app.tools.etherscan.requests.get", side_effect=exc):
                 result = client()._request("account", "tokentx")
                 self.assertEqual(result.error.code, code)
                 self.assertNotIn("private-test-key", result.model_dump_json())
         response = Mock(status_code=200)
         response.json.side_effect = ValueError("HTML")
-        with patch("app.tools.bscscan.requests.get", return_value=response):
+        with patch("app.tools.etherscan.requests.get", return_value=response):
             self.assertEqual(client()._request("account", "tokentx").error.code, "INVALID_RESPONSE")
 
     def test_time_boundaries_are_filtered_and_same_transaction_events_preserved(self):
@@ -116,7 +116,7 @@ class ProviderTests(unittest.TestCase):
         self.assertEqual(result.data.transfers[0].transaction_hash, result.data.transfers[1].transaction_hash)
 
     def test_pagination_collects_pages_with_fixed_block_range(self):
-        with patch("app.tools.bscscan.requests.get", side_effect=[
+        with patch("app.tools.etherscan.requests.get", side_effect=[
             http_result("100"), http_result("200"),
             http_result([event(), event(timestamp=END - 99)]), http_result([]),
         ]) as get:
@@ -134,7 +134,7 @@ class ProviderTests(unittest.TestCase):
         self.assertTrue(any("하한" in limit for limit in result.data.limitations))
 
     def test_error_on_later_page_does_not_claim_zero_or_full_coverage(self):
-        with patch("app.tools.bscscan.requests.get", side_effect=[
+        with patch("app.tools.etherscan.requests.get", side_effect=[
             http_result("100"), http_result("200"), http_result([event()]),
             http_result("Max rate limit reached", status="0"),
         ]):
@@ -143,7 +143,7 @@ class ProviderTests(unittest.TestCase):
         self.assertEqual(result.error.code, "RATE_LIMITED")
 
     def test_repeated_page_is_not_double_counted(self):
-        with patch("app.tools.bscscan.requests.get", side_effect=[
+        with patch("app.tools.etherscan.requests.get", side_effect=[
             http_result("100"), http_result("200"), http_result([event()]), http_result([event()]),
         ]):
             result = client(page_size=1).get_recent_transfers(TOKEN, now=NOW)
@@ -160,7 +160,7 @@ class ProviderTests(unittest.TestCase):
         self.assertEqual(result.error.code, "INVALID_RESPONSE")
 
     def test_unverified_source_is_metadata_not_a_failed_query(self):
-        with patch("app.tools.bscscan.requests.get", return_value=http_result([
+        with patch("app.tools.etherscan.requests.get", return_value=http_result([
             {"SourceCode": "", "ABI": "Contract source code not verified", "Proxy": "0"}
         ])):
             result = client().get_contract_source(TOKEN)
@@ -169,7 +169,7 @@ class ProviderTests(unittest.TestCase):
 
     def test_malformed_contract_does_not_claim_unverified(self):
         for row in [{}, {"SourceCode": "x", "Proxy": []}, {"SourceCode": "x", "ContractName": {}}]:
-            with self.subTest(row=row), patch("app.tools.bscscan.requests.get", return_value=http_result([row])):
+            with self.subTest(row=row), patch("app.tools.etherscan.requests.get", return_value=http_result([row])):
                 self.assertEqual(client().get_contract_source(TOKEN).error.code, "INVALID_RESPONSE")
 
 
@@ -218,7 +218,11 @@ class AnalysisTests(unittest.TestCase):
 
 class ApiTests(unittest.TestCase):
     def setUp(self):
-        app.dependency_overrides[get_client] = lambda: BscScanClient(Settings())
+        app.dependency_overrides[get_client] = lambda: EtherscanClient(Settings())
+        self.runtime = Mock()
+        self.runtime.registry.tools = {name: None for name in ["get_token_transfers", "get_contract_source"]}
+        self.runtime.registry.call.return_value = failure("MISSING_API_KEY", "test")
+        app.dependency_overrides[get_runtime] = lambda: self.runtime
         self.api = TestClient(app)
 
     def tearDown(self):
@@ -231,11 +235,11 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(self.api.get("/openapi.json").status_code, 200)
 
     def test_validation_and_missing_credentials_use_error_envelope(self):
-        for route in [f"/api/bsc/tokens/wrong/transfers", f"/api/bsc/tokens/{TOKEN}/transfers?hours=0"]:
+        for route in [f"/api/tokens/wrong/transfers", f"/api/tokens/{TOKEN}/transfers?hours=0"]:
             response = self.api.get(route)
             self.assertEqual(response.status_code, 422)
             self.assertEqual(response.json()["error"]["code"], "VALIDATION_ERROR")
-        response = self.api.get(f"/api/bsc/tokens/{TOKEN}/transfers")
+        response = self.api.get(f"/api/tokens/{TOKEN}/transfers")
         self.assertEqual(response.status_code, 503)
         self.assertEqual(response.json()["error"]["code"], "MISSING_API_KEY")
 

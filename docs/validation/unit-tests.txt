@@ -1,0 +1,47 @@
+test_frontend_registry_and_no_log_update_endpoint (test_planner.NewApiTests.test_frontend_registry_and_no_log_update_endpoint) ... ok
+test_plan_api_lifecycle (test_planner.NewApiTests.test_plan_api_lifecycle) ... ok
+test_fixed_pool_is_not_changed (test_planner.PlannerTests.test_fixed_pool_is_not_changed) ... ok
+test_help_requires_no_tools (test_planner.PlannerTests.test_help_requires_no_tools) ... ok
+test_llm_calls_are_real_branches_and_tool_plan_is_logged (test_planner.PlannerTests.test_llm_calls_are_real_branches_and_tool_plan_is_logged) ... ok
+test_llm_cannot_invent_address_during_extraction (test_planner.PlannerTests.test_llm_cannot_invent_address_during_extraction) ... ok
+test_llm_cannot_switch_token_or_period (test_planner.PlannerTests.test_llm_cannot_switch_token_or_period) ... ok
+test_logger_can_be_disconnected_without_breaking_main_agent (test_planner.PlannerTests.test_logger_can_be_disconnected_without_breaking_main_agent) ... ok
+test_memory_updates_only_explicit_fields (test_planner.PlannerTests.test_memory_updates_only_explicit_fields) ... ok
+test_missing_input_prevents_external_calls (test_planner.PlannerTests.test_missing_input_prevents_external_calls) ... ok
+test_no_silent_relaxation_of_fixed_interval (test_planner.PlannerTests.test_no_silent_relaxation_of_fixed_interval) ... ok
+test_normal_plan_and_unknown_token_report_are_separate (test_planner.PlannerTests.test_normal_plan_and_unknown_token_report_are_separate) ... ok
+test_one_provider_failure_does_not_abort_report (test_planner.PlannerTests.test_one_provider_failure_does_not_abort_report) ... ok
+test_plan_crud_overlap_warning_and_log_delete (test_planner.PlannerTests.test_plan_crud_overlap_warning_and_log_delete) ... ok
+test_plan_model_rejects_naive_time_and_budget_violation (test_planner.PlannerTests.test_plan_model_rejects_naive_time_and_budget_violation) ... ok
+test_pool_data_failure_uses_next_candidate (test_planner.PlannerTests.test_pool_data_failure_uses_next_candidate) ... ok
+test_replan_cap_terminates (test_planner.PlannerTests.test_replan_cap_terminates) ... ok
+test_replan_uses_only_permitted_interval_and_reuses_tools (test_planner.PlannerTests.test_replan_uses_only_permitted_interval_and_reuses_tools) ... ok
+test_same_pool_history_is_required_for_decline (test_planner.PlannerTests.test_same_pool_history_is_required_for_decline) ... ok
+test_dex_ignores_wrong_chain_and_missing_does_not_become_zero (test_planner.PublicApiTests.test_dex_ignores_wrong_chain_and_missing_does_not_become_zero) ... ok
+test_goplus_missing_flags_stay_unknown_and_percent_units (test_planner.PublicApiTests.test_goplus_missing_flags_stay_unknown_and_percent_units) ... ok
+test_no_threshold_is_not_invented (test_project.AnalysisTests.test_no_threshold_is_not_invented) ... ok
+test_partial_data_stays_unknown_even_without_large_events (test_project.AnalysisTests.test_partial_data_stays_unknown_even_without_large_events) ... ok
+test_unavailable_data_is_not_zero (test_project.AnalysisTests.test_unavailable_data_is_not_zero) ... ok
+test_unknown_required_metrics_override_observed_signal (test_project.AnalysisTests.test_unknown_required_metrics_override_observed_signal) ... ok
+test_analysis_without_key_is_an_explicit_unknown_report (test_project.ApiTests.test_analysis_without_key_is_an_explicit_unknown_report) ... ok
+test_health_and_swagger_do_not_need_a_key (test_project.ApiTests.test_health_and_swagger_do_not_need_a_key) ... ok
+test_invalid_thresholds_and_extra_fields_are_rejected (test_project.ApiTests.test_invalid_thresholds_and_extra_fields_are_rejected) ... ok
+test_validation_and_missing_credentials_use_error_envelope (test_project.ApiTests.test_validation_and_missing_credentials_use_error_envelope) ... ok
+test_empty_result_is_distinct_from_failure (test_project.ProviderTests.test_empty_result_is_distinct_from_failure) ... ok
+test_error_on_later_page_does_not_claim_zero_or_full_coverage (test_project.ProviderTests.test_error_on_later_page_does_not_claim_zero_or_full_coverage) ... ok
+test_invalid_transfer_values_fail_closed (test_project.ProviderTests.test_invalid_transfer_values_fail_closed) ... ok
+test_malformed_contract_does_not_claim_unverified (test_project.ProviderTests.test_malformed_contract_does_not_claim_unverified) ... ok
+test_missing_key_does_not_call_network (test_project.ProviderTests.test_missing_key_does_not_call_network) ... ok
+test_page_cap_never_claims_full_24h_coverage (test_project.ProviderTests.test_page_cap_never_claims_full_24h_coverage) ... ok
+test_pagination_collects_pages_with_fixed_block_range (test_project.ProviderTests.test_pagination_collects_pages_with_fixed_block_range) ... ok
+test_repeated_page_is_not_double_counted (test_project.ProviderTests.test_repeated_page_is_not_double_counted) ... ok
+test_time_boundaries_are_filtered_and_same_transaction_events_preserved (test_project.ProviderTests.test_time_boundaries_are_filtered_and_same_transaction_events_preserved) ... ok
+test_timeout_network_and_html_failures (test_project.ProviderTests.test_timeout_network_and_html_failures) ... ok
+test_unverified_source_is_metadata_not_a_failed_query (test_project.ProviderTests.test_unverified_source_is_metadata_not_a_failed_query) ... ok
+test_upstream_failures_are_typed_and_do_not_expose_key (test_project.ProviderTests.test_upstream_failures_are_typed_and_do_not_expose_key) ... ok
+test_v2_chain_authentication_and_exact_quantity (test_project.ProviderTests.test_v2_chain_authentication_and_exact_quantity) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 2.868s
+
+OK

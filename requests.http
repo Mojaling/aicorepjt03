@@ -1,29 +1,58 @@
 @baseUrl = http://127.0.0.1:8000
-@tokenAddress = 0x55d398326f99059ff775485246999027b3197955
+@tokenAddress = 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48
 
-### 서버 상태 (키 없이 사용 가능)
+### Health: configuration only, no paid request
 GET {{baseUrl}}/health
 
-### 최근 24시간 전송 이벤트
-GET {{baseUrl}}/api/bsc/tokens/{{tokenAddress}}/transfers?hours=24
+### Tool catalogue and LangGraph
+GET {{baseUrl}}/api/tools
 
-### 컨트랙트 소스 검증·프록시 메타데이터
-GET {{baseUrl}}/api/bsc/tokens/{{tokenAddress}}/contract
+### GMS connection and tool selection: one model request
+POST {{baseUrl}}/api/llm/check
 
-### 사용자 수량 기준을 지정한 분석
-POST {{baseUrl}}/api/analyze
+### Natural-language Agent: returns run_id and session_id
+POST {{baseUrl}}/api/chat
 Content-Type: application/json
 
 {
-  "token_address": "{{tokenAddress}}",
-  "user_query": "최근 24시간 관찰 신호와 데이터 한계를 알려줘.",
-  "large_transfer_min_amount": "1000000"
+  "mode":"agent",
+  "message":"이더리움 토큰 {{tokenAddress}}를 내일 14시부터 16시까지 관찰하는 계획을 만들어줘. 5분 간격을 선호하지만 유동성 조회는 20회 이내로 제한하고 10분도 허용할게."
 }
 
-### 기준을 생략하면 대량 여부는 판정 불가
-POST {{baseUrl}}/api/analyze
+### Structured plan: no LLM; API calls are real
+POST {{baseUrl}}/api/chat
 Content-Type: application/json
 
 {
-  "token_address": "{{tokenAddress}}"
+  "mode":"structured",
+  "intent":"plan",
+  "conditions":{
+    "token_address":"{{tokenAddress}}",
+    "starts_at":"2026-11-19T14:00:00+09:00",
+    "ends_at":"2026-11-19T16:00:00+09:00",
+    "interval_minutes":5,
+    "allowed_intervals":[10],
+    "max_liquidity_calls":20
+  }
 }
+
+### Direct observation data
+GET {{baseUrl}}/api/tokens/{{tokenAddress}}/pools
+
+### GoPlus holders and permission flags
+GET {{baseUrl}}/api/tokens/{{tokenAddress}}/security
+
+### Etherscan transfers
+GET {{baseUrl}}/api/tokens/{{tokenAddress}}/transfers?hours=24
+
+### Contract metadata
+GET {{baseUrl}}/api/tokens/{{tokenAddress}}/contract
+
+### Plan list
+GET {{baseUrl}}/api/plans
+
+### Run list
+GET {{baseUrl}}/api/runs
+
+### Log sessions
+GET {{baseUrl}}/api/logs

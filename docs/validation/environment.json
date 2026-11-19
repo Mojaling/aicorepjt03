@@ -1,0 +1,34 @@
+{
+  "verified_at": "2026-11-19T02:55:26.321076+00:00",
+  "environment": ".venv created from requirements-dev.txt",
+  "packages": {
+    "fastapi": "0.141.1",
+    "uvicorn": "0.52.4",
+    "requests": "2.34.2",
+    "pydantic": "2.13.5",
+    "python-dotenv": "1.2.3",
+    "langgraph": "1.2.10",
+    "langchain": "1.3.14",
+    "langchain-openai": "1.4.3",
+    "langchain-core": "1.6.0",
+    "openai": "2.54.0",
+    "httpx": "0.28.1",
+    "httpx2": "2.16.0"
+  },
+  "dependency_check": "No broken requirements found",
+  "unit_tests": 45,
+  "mock_scenarios": 6,
+  "live_run_id": "336a942d0f474625822c089c9a7dd319",
+  "browser": {
+    "desktop": [
+      1440,
+      1000
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "mobile_document_width": 375,
+    "console_errors": 0
+  }
+}

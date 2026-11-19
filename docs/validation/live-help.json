@@ -1,0 +1,131 @@
+{
+  "run": {
+    "id": "5dba9369a6fd44d6b39cca72f071f62b",
+    "session_id": "b7a9310e08654301a91a25700973de6b",
+    "status": "completed",
+    "request": {
+      "message": "안녕, 이 서비스 사용법을 알려줘.",
+      "session_id": null,
+      "mode": "agent",
+      "intent": "plan",
+      "conditions": null
+    },
+    "result": {
+      "agent_mode": "agent",
+      "intent": "help",
+      "conditions": {
+        "token_address": null,
+        "starts_at": null,
+        "ends_at": null,
+        "interval_minutes": null,
+        "allowed_intervals": [],
+        "max_liquidity_calls": null,
+        "preferred_pool": null,
+        "require_volume": true,
+        "criteria": {
+          "top10_percent": null,
+          "large_transfer_amount": null,
+          "liquidity_drop_percent": null,
+          "volume_drop_percent": null,
+          "comparison_hours": 24
+        }
+      },
+      "replans": 0,
+      "llm_calls": 1,
+      "checks": [],
+      "tools": [],
+      "plan_draft": null,
+      "report": null,
+      "notice": "공개 데이터 기반 참고 정보이며 투자 조언이나 범죄·사기 판단이 아닙니다.",
+      "answer": "Ethereum 토큰 주소와 관찰 시작·종료 시각, 희망 주기를 알려주세요. 허용 대안 주기와 유동성 조회 상한도 정할 수 있습니다. 지금 상태만 확인하려면 '이 토큰을 분석해줘'라고 요청하세요. 관찰 계획은 저장 후 수정·삭제하거나 '지금 점검'으로 실행할 수 있습니다.",
+      "tool_failures": []
+    },
+    "created_at": "2026-11-18T08:50:53.070062+00:00",
+    "updated_at": "2026-11-18T08:50:54.248463+00:00"
+  },
+  "events": [
+    {
+      "id": 103,
+      "run_id": "5dba9369a6fd44d6b39cca72f071f62b",
+      "session_id": "b7a9310e08654301a91a25700973de6b",
+      "kind": "stage_enter",
+      "stage": "analyze",
+      "timestamp": "2026-11-18T08:50:53.083105+00:00",
+      "payload": {}
+    },
+    {
+      "id": 104,
+      "run_id": "5dba9369a6fd44d6b39cca72f071f62b",
+      "session_id": "b7a9310e08654301a91a25700973de6b",
+      "kind": "decision",
+      "stage": "analyze",
+      "timestamp": "2026-11-18T08:50:54.214004+00:00",
+      "payload": {
+        "intent": "help",
+        "reason": "사용법 문의",
+        "conditions": {
+          "token_address": null,
+          "starts_at": null,
+          "ends_at": null,
+          "interval_minutes": null,
+          "allowed_intervals": [],
+          "max_liquidity_calls": null,
+          "preferred_pool": null,
+          "require_volume": true,
+          "criteria": {
+            "top10_percent": null,
+            "large_transfer_amount": null,
+            "liquidity_drop_percent": null,
+            "volume_drop_percent": null,
+            "comparison_hours": 24
+          }
+        },
+        "llm_used": true
+      }
+    },
+    {
+      "id": 105,
+      "run_id": "5dba9369a6fd44d6b39cca72f071f62b",
+      "session_id": "b7a9310e08654301a91a25700973de6b",
+      "kind": "stage_exit",
+      "stage": "analyze",
+      "timestamp": "2026-11-18T08:50:54.221070+00:00",
+      "payload": {
+        "duration_ms": 1131
+      }
+    },
+    {
+      "id": 106,
+      "run_id": "5dba9369a6fd44d6b39cca72f071f62b",
+      "session_id": "b7a9310e08654301a91a25700973de6b",
+      "kind": "stage_enter",
+      "stage": "respond",
+      "timestamp": "2026-11-18T08:50:54.226575+00:00",
+      "payload": {}
+    },
+    {
+      "id": 107,
+      "run_id": "5dba9369a6fd44d6b39cca72f071f62b",
+      "session_id": "b7a9310e08654301a91a25700973de6b",
+      "kind": "run_completed",
+      "stage": "respond",
+      "timestamp": "2026-11-18T08:50:54.238087+00:00",
+      "payload": {
+        "status": "completed",
+        "replans": 0,
+        "llm_calls": 1
+      }
+    },
+    {
+      "id": 108,
+      "run_id": "5dba9369a6fd44d6b39cca72f071f62b",
+      "session_id": "b7a9310e08654301a91a25700973de6b",
+      "kind": "stage_exit",
+      "stage": "respond",
+      "timestamp": "2026-11-18T08:50:54.243603+00:00",
+      "payload": {
+        "duration_ms": 11
+      }
+    }
+  ]
+}

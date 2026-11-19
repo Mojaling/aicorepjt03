@@ -1,34 +1,43 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from functools import lru_cache
+from pathlib import Path
 from typing import Annotated, Any
 
 from fastapi import Depends, FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.analysis import build_analysis
+from app.agent.llm import LLMFailure, LLMGateway
 from app.config import get_settings
+from app.domain import ChatRequest, Conditions, PlanDraft, PlanUpdate
+from app.reporting import build_report
+from app.runtime import Runtime, SessionBusy
 from app.schemas import AnalysisData, AnalyzeRequest, ContractData, Failure, Success, TokenAddress, TransferData, failure
-from app.tools.bscscan import BscScanClient
 
-app = FastAPI(
-    title="BSC 토큰 이상 징후 모니터링 API",
-    description="공개 데이터 조회를 검증하는 1차 최소 구성입니다. 데이터가 부족하면 판정 불가로 응답합니다.",
-    version="0.1.0",
-)
+app = FastAPI(title="CHAINNOTE · 이더리움 관찰 플래너", version="1.0.0",
+              description="공개 데이터 기반 관찰 계획, 제약 판단·재계획, 실행 로그. 투자 조언이나 범죄 판단을 하지 않습니다.")
+app.add_middleware(CORSMiddleware, allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"],
+                   allow_methods=["GET", "POST", "PUT", "DELETE"], allow_headers=["Content-Type"])
 
 
 @lru_cache
-def get_client() -> BscScanClient:
-    return BscScanClient(get_settings())
+def get_runtime() -> Runtime:
+    return Runtime()
 
 
-Client = Annotated[BscScanClient, Depends(get_client)]
+def get_client():
+    return get_runtime().etherscan
+
+
+Service = Annotated[Runtime, Depends(get_runtime)]
+Client = Annotated[Any, Depends(get_client)]
 ERROR_RESPONSES = {code: {"model": Failure} for code in (422, 502, 503, 504)}
 
 
-def tool_response(result: Success[Any] | Failure) -> Success[Any] | JSONResponse:
+def tool_response(result):
     if isinstance(result, Success):
         return result
     code = result.error.code
@@ -37,69 +46,199 @@ def tool_response(result: Success[Any] | Failure) -> Success[Any] | JSONResponse
         status = 422
     elif code in {"MISSING_API_KEY", "INVALID_API_KEY", "PLAN_REQUIRED", "RATE_LIMITED"}:
         status = 503
+    elif code in {"NO_POOLS", "NO_SECURITY_DATA", "NOT_FOUND"}:
+        status = 404
     elif code == "UPSTREAM_TIMEOUT":
         status = 504
     return JSONResponse(status_code=status, content=result.model_dump(mode="json"))
 
 
+def api_error(status: int, code: str, message: str):
+    return JSONResponse(status_code=status, content=failure(code, message).model_dump())
+
+
 @app.exception_handler(RequestValidationError)
-async def validation_error(_request: Request, _exc: RequestValidationError) -> JSONResponse:
-    result = failure("VALIDATION_ERROR", "입력 형식·필수 필드·허용 범위를 확인하세요. /docs에서 요청 형식을 확인할 수 있습니다.")
-    return JSONResponse(status_code=422, content=result.model_dump())
+async def validation_error(_request: Request, _exc: RequestValidationError):
+    return api_error(422, "VALIDATION_ERROR", "입력 형식·시각·수량·허용 범위를 확인하세요. /docs에서 요청 명세를 확인할 수 있습니다.")
 
 
 @app.exception_handler(StarletteHTTPException)
-async def http_error(_request: Request, exc: StarletteHTTPException) -> JSONResponse:
-    result = failure("HTTP_ERROR", "요청 경로 또는 HTTP 메서드를 확인하세요.")
-    return JSONResponse(status_code=exc.status_code, content=result.model_dump(), headers=exc.headers)
+async def http_error(_request: Request, exc: StarletteHTTPException):
+    return api_error(exc.status_code, "HTTP_ERROR", "요청 경로 또는 HTTP 메서드를 확인하세요.")
 
 
-@app.get("/", include_in_schema=False)
-def root() -> RedirectResponse:
-    return RedirectResponse("/docs")
+@app.exception_handler(Exception)
+async def internal_error(_request: Request, _exc: Exception):
+    return api_error(500, "INTERNAL_ERROR", "요청을 처리하지 못했습니다. 기존 계획과 로그는 유지됩니다.")
 
 
-@app.get("/health", response_model=Success[dict[str, Any]], summary="서버 상태 확인")
-def health() -> Success[dict[str, Any]]:
-    return Success(data={
-        "status": "ok", "chain_id": 56,
-        "api_key_configured": bool(get_settings().api_key.get_secret_value()),
-        "upstream_checked": False,
-    })
+@app.get("/health", response_model=Success[dict[str, Any]])
+def health():
+    settings = get_settings()
+    return Success(data={"status": "ok", "chain_id": 1, "network": "ethereum",
+                         "api_key_configured": bool(settings.api_key.get_secret_value()),
+                         "llm_configured": settings.llm_configured, "llm_model": settings.llm_model or None,
+                         "upstream_checked": False})
 
 
-@app.get(
-    "/api/bsc/tokens/{token_address}/transfers",
-    response_model=Success[TransferData] | Failure, responses=ERROR_RESPONSES,
-    summary="BSC 토큰 최근 전송 내역 조회",
-)
-def transfers(
-    token_address: TokenAddress, client: Client,
-    hours: Annotated[int, Query(ge=1, le=168)] = 24,
-):
+@app.get("/api/tools")
+def tools(service: Service):
+    return Success(data={"tools": service.registry.catalogue(), "graph": service.agent.graph.get_graph().draw_mermaid()})
+
+
+@app.post("/api/llm/check")
+def check_llm(service: Service):
+    try:
+        gateway = LLMGateway()
+        calls = gateway.choose_tools("inspect", {"token_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"},
+                                     service.registry.specifications(), "이 토큰 컨트랙트의 소스 검증 여부만 확인해줘.")
+        if any(call["name"] not in service.registry.tools for call in calls):
+            raise LLMFailure("LLM_INVALID_OUTPUT", "등록되지 않은 Tool을 선택했습니다.")
+        return Success(data={"connected": True, "tool_calling": True, "selected_tools": [call["name"] for call in calls],
+                             "model": get_settings().llm_model, "external_tools_executed": False})
+    except LLMFailure as exc:
+        return api_error(503, exc.code, exc.message)
+
+
+@app.get("/api/tokens/{token_address}/transfers", response_model=Success[TransferData] | Failure, responses=ERROR_RESPONSES)
+def transfers(token_address: TokenAddress, client: Client, hours: Annotated[int, Query(ge=1, le=168)] = 24):
     return tool_response(client.get_recent_transfers(token_address, hours))
 
 
-@app.get(
-    "/api/bsc/tokens/{token_address}/contract",
-    response_model=Success[ContractData] | Failure, responses=ERROR_RESPONSES,
-    summary="컨트랙트 소스 검증·프록시 정보 조회",
-)
+@app.get("/api/tokens/{token_address}/contract", response_model=Success[ContractData] | Failure, responses=ERROR_RESPONSES)
 def contract(token_address: TokenAddress, client: Client):
     return tool_response(client.get_contract_source(token_address))
 
 
-@app.post(
-    "/api/analyze", response_model=Success[AnalysisData],
-    responses={422: {"model": Failure}}, summary="조회 사실과 데이터 한계로 분석 응답 생성",
-)
-def analyze(request: AnalyzeRequest, client: Client) -> Success[AnalysisData]:
-    """조회 실패도 데이터 한계에 기록하며, 필수 지표 부족 시 전체 상태는 판정 불가.
+@app.get("/api/tokens/{token_address}/pools")
+def pools(token_address: TokenAddress, service: Service):
+    return tool_response(service.market.get_pools(token_address))
 
-    user_query는 향후 Agent 연결용 문맥입니다. 현재는 주소·기간·판정 기준을 변경하지 않습니다.
-    """
-    as_of = datetime.now(timezone.utc).replace(microsecond=0)
-    transfer_result = client.get_recent_transfers(request.token_address, 24, now=as_of)
-    contract_result = client.get_contract_source(request.token_address)
-    return Success(data=build_analysis(request, transfer_result, contract_result, as_of))
 
+@app.get("/api/tokens/{token_address}/security")
+def security(token_address: TokenAddress, service: Service):
+    return tool_response(service.market.get_security(token_address))
+
+
+@app.post("/api/analyze", response_model=Success[AnalysisData], responses={422: {"model": Failure}})
+def analyze(request: AnalyzeRequest, service: Service):
+    conditions = Conditions(token_address=request.token_address,
+                            criteria={"large_transfer_amount": request.large_transfer_min_amount})
+    results = {name: service.registry.call(name, {"token_address": request.token_address}).model_dump(mode="json") for name in service.registry.tools}
+    pool_data = results.get("find_token_pools", {})
+    pool = pool_data["data"]["pools"][0] if pool_data.get("ok") else None
+    now = datetime.now(timezone.utc)
+    baseline = service.store.snapshot_before(request.token_address, pool["pool_address"], now - timedelta(hours=24)) if pool else None
+    report = build_report(conditions, results, pool, baseline, now)
+    if pool:
+        service.store.add_snapshot(request.token_address, pool, now)
+    return Success(data=report)
+
+
+@app.post("/api/chat", status_code=202)
+def chat(request: ChatRequest, service: Service):
+    try:
+        return Success(data=service.submit(request))
+    except SessionBusy:
+        return api_error(409, "SESSION_BUSY", "같은 대화의 이전 실행이 진행 중입니다. 완료 후 요청하세요.")
+
+
+@app.get("/api/sessions/{session_id}")
+def session(session_id: str, service: Service):
+    if not session_id.replace("_", "").replace("-", "").isalnum() or len(session_id) > 64:
+        return api_error(422, "INVALID_ARGUMENT", "유효한 대화 식별자를 입력하세요.")
+    return Success(data=service.store.get_session(session_id))
+
+
+@app.get("/api/runs")
+def runs(service: Service, session_id: str | None = None):
+    return Success(data=service.store.list_runs(session_id))
+
+
+@app.get("/api/runs/{run_id}")
+def run(run_id: str, service: Service):
+    value = service.store.get_run(run_id)
+    if value is None:
+        return api_error(404, "NOT_FOUND", "실행 기록을 찾을 수 없습니다.")
+    return Success(data={"run": value, "events": service.store.get_events(run_id)})
+
+
+@app.delete("/api/runs/{run_id}")
+def delete_run(run_id: str, service: Service):
+    value = service.store.get_run(run_id)
+    if not value:
+        return api_error(404, "NOT_FOUND", "실행 기록을 찾을 수 없습니다.")
+    if value["status"] in {"pending", "running"}:
+        return api_error(409, "RUN_ACTIVE", "진행 중인 실행은 완료 후 삭제할 수 있습니다.")
+    service.store.delete_run(run_id)
+    return Success(data={"deleted": True})
+
+
+@app.get("/api/runs/{run_id}/outputs/{tool_name}")
+def tool_output(run_id: str, tool_name: str, service: Service):
+    response = service.store.get_tool_response(run_id, tool_name)
+    if response is None:
+        return api_error(404, "NOT_FOUND", "저장된 도구 응답을 찾을 수 없습니다.")
+    return Success(data={"run_id": run_id, "tool": tool_name, "response": response})
+
+
+@app.get("/api/logs")
+def log_sessions(service: Service):
+    return Success(data=service.store.list_log_sessions())
+
+
+@app.get("/api/logs/{session_id}")
+def logs(session_id: str, service: Service):
+    values = service.store.list_runs(session_id)
+    return Success(data=[{"run": service.store.get_run(item["id"]), "events": service.store.get_events(item["id"])} for item in reversed(values)])
+
+
+@app.delete("/api/logs/{session_id}")
+def delete_logs(session_id: str, service: Service):
+    if not service.store.delete_session_logs(session_id):
+        return api_error(409, "RUN_ACTIVE", "진행 중인 실행이 있는 대화의 로그는 삭제할 수 없습니다.")
+    return Success(data={"deleted": True})
+
+
+@app.get("/api/plans")
+def plans(service: Service):
+    return Success(data=service.store.list_plans())
+
+
+@app.post("/api/plans", status_code=201)
+def create_plan(request: PlanDraft, service: Service):
+    return Success(data=service.store.save_plan(request))
+
+
+@app.get("/api/plans/{plan_id}")
+def plan(plan_id: str, service: Service):
+    value = service.store.get_plan(plan_id)
+    return Success(data=value) if value else api_error(404, "NOT_FOUND", "관찰 계획을 찾을 수 없습니다.")
+
+
+@app.put("/api/plans/{plan_id}")
+def update_plan(plan_id: str, request: PlanUpdate, service: Service):
+    if not service.store.get_plan(plan_id):
+        return api_error(404, "NOT_FOUND", "관찰 계획을 찾을 수 없습니다.")
+    return Success(data=service.store.save_plan(request, plan_id))
+
+
+@app.delete("/api/plans/{plan_id}")
+def delete_plan(plan_id: str, service: Service):
+    if not service.store.delete_plan(plan_id):
+        return api_error(404, "NOT_FOUND", "관찰 계획을 찾을 수 없습니다.")
+    return Success(data={"deleted": True})
+
+
+@app.post("/api/plans/{plan_id}/check", status_code=202)
+def check_plan(plan_id: str, service: Service):
+    plan = service.store.get_plan(plan_id)
+    if not plan:
+        return api_error(404, "NOT_FOUND", "관찰 계획을 찾을 수 없습니다.")
+    request = ChatRequest(mode="structured", intent="inspect", message="저장된 계획의 현재 상태 점검", conditions=Conditions(
+        token_address=plan["token_address"], preferred_pool=plan["pool_address"], criteria=plan["criteria"], require_volume=plan["require_volume"],
+    ))
+    return Success(data=service.submit(request))
+
+
+app.mount("/", StaticFiles(directory=Path(__file__).resolve().parent.parent / "frontend", html=True), name="frontend")
