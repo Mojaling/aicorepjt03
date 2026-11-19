@@ -1,0 +1,33 @@
+{
+  "registration": {
+    "provider": "Local Calendar",
+    "event": {
+      "id": "cn073ecb978b5bbb1c395d4ae9ac2f109cb9068206",
+      "plan_id": "7de4134786b94e1ba1f16a35e313f4e5",
+      "title": "USDC 관찰 계획 · 새 환경 검증",
+      "starts_at": "2026-11-20T05:00:00+00:00",
+      "ends_at": "2026-11-20T07:00:00+00:00",
+      "all_day": false,
+      "blocking": true,
+      "link": null
+    }
+  },
+  "list": {
+    "provider": "Local Calendar",
+    "starts_at": "2026-11-20T14:00:00+09:00",
+    "ends_at": "2026-11-20T16:00:00+09:00",
+    "events": [
+      {
+        "id": "cn073ecb978b5bbb1c395d4ae9ac2f109cb9068206",
+        "plan_id": "7de4134786b94e1ba1f16a35e313f4e5",
+        "title": "USDC 관찰 계획 · 새 환경 검증",
+        "starts_at": "2026-11-20T05:00:00+00:00",
+        "ends_at": "2026-11-20T07:00:00+00:00",
+        "all_day": false,
+        "blocking": true,
+        "link": null
+      }
+    ],
+    "complete": true
+  }
+}

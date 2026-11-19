@@ -4,13 +4,13 @@
 
 ## 자동 테스트
 
-**45개 통과.** 11월 19일 별도 `.venv`를 새로 생성하고 `requirements-dev.txt`만 설치한 환경에서 실행했다. `pip check`도 통과했다. 외부 제공자와 LLM은 모의 응답을 사용하며 실제 크레딧을 소비하는 검증과 구분한다.
+필수 기능 **45개**는 11월 19일 새 `.venv` 설치 환경에서 먼저 통과했다. 심화 확장 후 최신 전체 테스트는 **72개**다. `pip check`도 통과했다. 외부 제공자와 LLM은 모의 응답이며 Chroma 실제 로컬 색인·검색 테스트도 포함한다. 실제 크레딧을 소비하는 검증과 구분한다.
 
 ```powershell
 python -m unittest discover -s tests -v
 ```
 
-최신 전체 출력: [clean-install-tests.txt](validation/clean-install-tests.txt). 전일 42개 테스트 기록: [unit-tests.txt](validation/unit-tests.txt).
+최신 전체 출력: [advanced-tests.txt](validation/advanced-tests.txt). 최초 새 환경 45개 기록: [clean-install-tests.txt](validation/clean-install-tests.txt). 전일 42개 기록: [unit-tests.txt](validation/unit-tests.txt).
 
 검증 범위: 제공자 인증·요금제·호출 제한·HTML/JSON 오류·시간 초과, 정확한 수량, 24시간 경계, 전송 이벤트/거래 구분, 반복 페이지·페이지 상한, 누락값 유지, 조건 판단·허용 재계획·상한·결과 재사용, 주소 고정, 대화 변경분 병합, 로깅 분리, 계획 CRUD·시간 중복 안내, 로그 수정 API 부재, 동일 풀 시계열 비교.
 
@@ -47,7 +47,7 @@ python -X utf8 scripts/export_scenarios.py
 - DEX Screener·GoPlus·Etherscan 모두 성공, Tool 실패 0건.
 - 25회 조건 미충족 → 10분·13회로 재계획 1회.
 - 재계획 중 동일 조회 결과 재사용.
-- 실행 이벤트 34개 저장.
+- 확장 구조의 실행 이벤트 45개 저장(기본 구조 검증에서는 34개).
 - 최종 토큰 상태: **판정 불가**. 관찰 기준 일부 미지정, 전송 페이지 제한, 비교 스냅샷 및 실권한 검증 부족을 명시.
 
 근거: [요약](validation/live-summary.json), [전체 실행 및 이벤트](validation/live-run.json).
@@ -98,4 +98,15 @@ python -X utf8 scripts/export_scenarios.py
 - [x] 대표 시나리오·실제 실행 로그·스크린샷 포함
 - [ ] 강사가 3일차에 별도로 제공하는 셀프 체크리스트와 최종 대조
 
-심화 F3020~F3023, 자동 감시·알림, RAG, 거래·지갑 서명은 이번 구현에 포함하지 않는다. 유료 플랜 구매나 클라우드 배포도 수행하지 않았다.
+자동 감시·알림, 거래·지갑 서명, 유료 플랜 구매 및 클라우드 배포는 수행하지 않았다. 심화 기능과 남은 실제 연결은 아래 및 자체 점검표를 따른다.
+
+## 심화 확장 검증
+
+- F3020: 세 가지 명세 이상 규칙, 근거 부족, 고정 인자 변경, 진단 실패 격리를 테스트했다. 의도적 fixture의 반복 호출에 실제 GMS 진단 1회가 붙었다. 정상 경로는 로깅 LLM 0회다.
+- F3021: 타입 메시지, 정상 Worker 0회, 치명적/필수 누락/모든 인자 고정 시 Worker 0회, 같은 도구 복구·고정 인자 보존·상한, Worker 요청·새 로깅 이상에 따른 Planner 재계획을 테스트했다. 실제 GMS Worker의 계획 변경 요청도 fixture에서 확인했다.
+- 구조 비교: 기존/분리 Worker off/분리 Worker on, 세 시나리오 총 9회. 로컬 시간·재계획·호출 수·전체 이벤트를 [비교 기록](validation/architecture-comparison.json)에 저장했다. 모의 API/LLM 비교이므로 네트워크 성능이나 실제 모델 성공률로 해석하지 않는다.
+- F3022: 실제 GMS가 `search_documents`를 선택하고 실제 Chroma 자료의 문서 id·출처를 포함해 설명했다. LLM 3회, Worker/로깅 0회. 존재하지 않는 인용을 차단하는 테스트를 포함했다. [실제 문서 실행](validation/advanced-live-knowledge.json), [요약](validation/advanced-live-summary.json). 현재 색인은 프로젝트 참고 문서이며 **기존 2회차 DB 재사용은 미확인**이다.
+- F3023: 실제 로컬 등록·조회·중복 방지, 계획 ID만 허용, 일정 충돌·조회 실패 처리. Google 모의 클라이언트로 같은 스키마·저장된 시각·종일 시간대·페이지 순회를 확인했다. [로컬 API 근거](validation/advanced-live-calendar.json). **실제 Google OAuth 연결 후 검증은 미완료**다.
+- 화면: 데스크톱·모바일 문서/일정, 실제 RAG 결과·실행 판정, 등록 버튼, Swagger 경로 확인. 모바일 문서 폭 375px/viewport 390px, 콘솔 error 0건. [문서·일정](screenshots/resources-desktop.jpg), [모바일](screenshots/resources-mobile.jpg), [RAG](screenshots/rag-agent.jpg), [실행 판정](screenshots/agent-verification.jpg), [API](screenshots/swagger-api.jpg), [계획·로그 API](screenshots/swagger-plans-logs.jpg).
+
+원문 대조와 잔여 자료: [SELF_CHECKLIST.md](SELF_CHECKLIST.md). Google 연동과 2회차 이식을 완료로 오기하지 않도록 요구사항 대응표에도 같은 상태를 표시했다.

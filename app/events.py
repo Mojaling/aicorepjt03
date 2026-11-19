@@ -31,8 +31,14 @@ class EventBus:
 
 class LoggingAgent:
     """원본 실행 이벤트를 그대로 SQLite에 저장하는 비LLM 로깅 Agent."""
-    def __init__(self, store):
+    def __init__(self, store, evaluator=None):
         self.store = store
+        self.evaluator=evaluator
 
     def __call__(self, event: dict[str, Any]):
         self.store.append_event(event)
+
+    def evaluate(self, run_id: str, *, diagnose=True):
+        if self.evaluator is None:
+            return {"status":"판정 불가","findings":[],"diagnosis":None,"llm_calls":0}
+        return self.evaluator.evaluate(run_id,diagnose=diagnose)

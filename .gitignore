@@ -13,4 +13,7 @@ htmlcov/
 data/
 tmp/
 .env.backup*
+google-client*.json
+google-token*.json
+client_secret*.json
 

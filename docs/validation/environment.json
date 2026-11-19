@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-11-19T02:55:26.321076+00:00",
+  "verified_at": "2026-11-19T03:56:47.748438+00:00",
   "environment": ".venv created from requirements-dev.txt",
   "packages": {
     "fastapi": "0.141.1",
@@ -13,12 +13,20 @@
     "langchain-core": "1.6.0",
     "openai": "2.54.0",
     "httpx": "0.28.1",
-    "httpx2": "2.16.0"
+    "httpx2": "2.16.0",
+    "chromadb": "1.5.9",
+    "google-api-python-client": "2.201.0",
+    "google-auth-oauthlib": "1.5.0",
+    "google-auth-httplib2": "0.4.3",
+    "langchain-text-splitters": "1.1.2",
+    "langsmith": "0.10.17",
+    "typing-extensions": "4.16.0",
+    "tzdata": "2026.6"
   },
   "dependency_check": "No broken requirements found",
-  "unit_tests": 45,
+  "unit_tests": 72,
   "mock_scenarios": 6,
-  "live_run_id": "336a942d0f474625822c089c9a7dd319",
+  "live_run_id": "87f0978b11724b99bd1b02a46087a44e",
   "browser": {
     "desktop": [
       1440,
@@ -30,5 +38,9 @@
     ],
     "mobile_document_width": 375,
     "console_errors": 0
-  }
+  },
+  "architecture_comparisons": 9,
+  "advanced_live_run_id": "59f447820db040fb9f3eafafd1dd4756",
+  "google_live_verified": false,
+  "course2_index_verified": false
 }

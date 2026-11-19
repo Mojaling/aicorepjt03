@@ -48,6 +48,14 @@ class Store:
                     observed_ts REAL NOT NULL, body TEXT NOT NULL
                 );
                 CREATE INDEX IF NOT EXISTS snapshots_lookup ON snapshots(token_address, pool_address, observed_ts);
+                CREATE TABLE IF NOT EXISTS evaluations (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT, run_id TEXT NOT NULL, body TEXT NOT NULL,
+                    created_at TEXT NOT NULL, FOREIGN KEY(run_id) REFERENCES runs(id) ON DELETE CASCADE
+                );
+                CREATE TABLE IF NOT EXISTS calendar_events (
+                    id TEXT PRIMARY KEY, plan_id TEXT NOT NULL UNIQUE, body TEXT NOT NULL,
+                    starts_at TEXT NOT NULL, ends_at TEXT NOT NULL, created_at TEXT NOT NULL
+                );
             """)
 
     @contextmanager
@@ -126,16 +134,16 @@ class Store:
             payload = json.loads(row["payload"])
             if not include_responses and "response" in payload:
                 payload.pop("response")
-                payload["response_url"] = f"/api/runs/{run_id}/outputs/{payload['tool']}"
+                payload["response_url"] = f"/api/runs/{run_id}/outputs/{payload['tool']}?event_id={row['id']}"
             events.append({**dict(row), "payload": payload})
         return events
 
-    def get_tool_response(self, run_id: str, tool_name: str) -> dict | None:
+    def get_tool_response(self, run_id: str, tool_name: str, event_id: int | None = None) -> dict | None:
         with self.connection() as db:
-            rows = db.execute("SELECT payload FROM events WHERE run_id=? AND kind='tool_response' ORDER BY id", (run_id,)).fetchall()
+            rows = db.execute("SELECT id,payload FROM events WHERE run_id=? AND kind='tool_response' ORDER BY id DESC", (run_id,)).fetchall()
         for row in rows:
             payload = json.loads(row["payload"])
-            if payload.get("tool") == tool_name:
+            if payload.get("tool") == tool_name and (event_id is None or row["id"] == event_id):
                 return payload.get("response")
         return None
 
@@ -159,6 +167,28 @@ class Store:
         with self.connection() as db:
             rows = db.execute("SELECT * FROM plans ORDER BY starts_at DESC LIMIT 100").fetchall()
         return [self._plan(row) for row in rows]
+
+    def save_evaluation(self, run_id: str, value: dict):
+        with self.connection() as db:
+            db.execute("INSERT INTO evaluations(run_id,body,created_at) VALUES (?,?,?)", (run_id,dump(value),now_iso()))
+
+    def latest_evaluation(self, run_id: str) -> dict | None:
+        with self.connection() as db:
+            row=db.execute("SELECT body FROM evaluations WHERE run_id=? ORDER BY id DESC LIMIT 1",(run_id,)).fetchone()
+        return json.loads(row["body"]) if row else None
+
+    def list_calendar_events(self, starts_at: datetime, ends_at: datetime) -> list[dict]:
+        with self.connection() as db:
+            rows=db.execute("SELECT body FROM calendar_events WHERE starts_at<? AND ends_at>? ORDER BY starts_at",
+                            (ends_at.astimezone(timezone.utc).isoformat(),starts_at.astimezone(timezone.utc).isoformat())).fetchall()
+        return [json.loads(row["body"]) for row in rows]
+
+    def register_calendar_event(self, event: dict) -> dict:
+        with self.connection() as db:
+            db.execute("INSERT OR IGNORE INTO calendar_events VALUES (?,?,?,?,?,?)", (
+                event["id"],event["plan_id"],dump(event),event["starts_at"],event["ends_at"],now_iso()))
+            row=db.execute("SELECT body FROM calendar_events WHERE plan_id=?",(event["plan_id"],)).fetchone()
+        return json.loads(row["body"])
 
     @staticmethod
     def _plan(row) -> dict:

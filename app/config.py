@@ -19,6 +19,17 @@ class Settings(BaseModel):
     llm_timeout_seconds: float = Field(default=30, gt=0, le=90)
     max_replans: int = Field(default=3, ge=0, le=5)
     database_path: Path = PROJECT_ROOT / "data" / "tokenwatch.db"
+    agent_architecture: str = Field(default="planner_worker", pattern="^(baseline|planner_worker)$")
+    worker_llm_enabled: bool = True
+    worker_max_retries: int = Field(default=2, ge=0, le=3)
+    audit_replan_threshold: int = Field(default=3, ge=1, le=5)
+    rag_index_path: Path = PROJECT_ROOT / "data" / "rag_index"
+    rag_collection: str = "chainnote_knowledge"
+    rag_embedding_model: str = ""
+    calendar_backend: str = Field(default="local", pattern="^(local|google)$")
+    google_credentials_path: Path = PROJECT_ROOT / "data" / "google-client.json"
+    google_token_path: Path = PROJECT_ROOT / "data" / "google-token.json"
+    google_calendar_id: str = "primary"
 
     @property
     def llm_configured(self) -> bool:
@@ -39,5 +50,16 @@ def get_settings() -> Settings:
         llm_model=(values.get("LLM_MODEL") or "").strip(),
         llm_timeout_seconds=values.get("LLM_TIMEOUT_SECONDS") or "30",
         max_replans=values.get("MAX_REPLANS") or "3",
+        agent_architecture=values.get("AGENT_ARCHITECTURE") or "planner_worker",
+        worker_llm_enabled=str(values.get("WORKER_LLM_ENABLED") or "true").lower() == "true",
+        worker_max_retries=values.get("WORKER_MAX_RETRIES") or "2",
+        audit_replan_threshold=values.get("AUDIT_REPLAN_THRESHOLD") or "3",
+        rag_index_path=values.get("RAG_INDEX_PATH") or PROJECT_ROOT / "data" / "rag_index",
+        rag_collection=values.get("RAG_COLLECTION") or "chainnote_knowledge",
+        rag_embedding_model=values.get("RAG_EMBEDDING_MODEL") or "",
+        calendar_backend=values.get("CALENDAR_BACKEND") or "local",
+        google_credentials_path=values.get("GOOGLE_CREDENTIALS_PATH") or PROJECT_ROOT / "data" / "google-client.json",
+        google_token_path=values.get("GOOGLE_TOKEN_PATH") or PROJECT_ROOT / "data" / "google-token.json",
+        google_calendar_id=values.get("GOOGLE_CALENDAR_ID") or "primary",
     )
 

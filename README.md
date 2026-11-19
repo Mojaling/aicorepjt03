@@ -64,7 +64,24 @@ python -m http.server 5173 --bind 127.0.0.1 --directory frontend
 - 현재 풀 스냅샷을 SQLite에 저장하고 동일 풀의 비교 시점 데이터가 있을 때만 감소율 계산
 - 반응형 화면: 조건/자연어 입력, 관찰 결과, 계획 관리, 실행 로그
 
-관찰 계획은 **수동 점검용**입니다. 일정 저장으로 자동 감시·알림·외부 캘린더 등록이 시작되지는 않습니다. 심화 F3020~F3023의 로깅 이상 평가, Planner/Worker 분리, RAG, 캘린더 연동은 구현 범위에서 제외했습니다.
+관찰 계획은 **수동 점검용**입니다. 계획 저장과 캘린더 등록은 별도 동작이며 자동 감시·알림을 시작하지 않습니다.
+
+## 심화 기능과 실제 검증 상태
+
+| 항목 | 구현·검증 |
+|---|---|
+| F3020 로그 이상 평가 | 반복 입력·과다 재계획·계획 외 호출·고정 인자 변경을 규칙으로 판정. 이상 실행에만 GMS 원인 진단, 정상은 추가 LLM 0회 |
+| F3021 Planner·Worker | 타입이 있는 작업 목록·고정 인자·수행 결과·계획 변경 요청. 정상 Worker LLM 0회, 복구 가능한 실패만 제한적으로 판단. 로깅 검증을 Planner에 전달 |
+| F3022 RAG | Chroma 검색·문서 출처·색인 없음 처리·실제 GMS 근거 답변 확인. **2회차 기존 DB 경로가 없어 이식 검증은 대기** |
+| F3023 캘린더 | 로컬/Google 동일 규격, 저장된 계획 ID만으로 등록, 기존 일정 제약 반영. 로컬 실제 검증·Google 모의 어댑터 검증 완료. **실제 Google OAuth 연결은 대기** |
+
+기본 공개 참고 문서 색인:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 scripts/index_knowledge.py
+```
+
+이 색인은 프로젝트가 작성한 참고 문서를 사용하며 2회차 DB를 재사용했다고 주장하지 않습니다. 기본 임베딩은 로컬 문자 n-gram 해시 벡터로, 모델 다운로드·외부 임베딩 비용이 없습니다. 기존 DB는 같은 임베딩 모델로 검색해야 합니다. [심화 설계·검증·구조 비교](docs/ADVANCED.md), [Google 연결 준비](docs/GOOGLE_CALENDAR_SETUP.md)를 참고하세요.
 
 ## 데이터 해석
 
@@ -96,7 +113,7 @@ python -m http.server 5173 --bind 127.0.0.1 --directory frontend
 
 기존 `.env`의 `BSCSCAN_TIMEOUT_SECONDS`, `BSCSCAN_PAGE_SIZE`, `BSCSCAN_MAX_PAGES`, `BSCSCAN_REQUEST_INTERVAL_SECONDS`도 새 `ETHERSCAN_*` 호출 설정이 없으면 읽습니다. API 키는 `ETHERSCAN_API_KEY`를 사용합니다. 네트워크는 Ethereum(`chainid=1`)입니다. GMS 설정은 요청마다 읽으며 키·접속 주소를 반환하거나 로그에 기록하지 않습니다(모델명은 설정 확인용 상태 응답에만 표시).
 
-데이터 API는 확인한 무료 한도 안에서 사용합니다. **LLM은 GMS의 과제 크레딧을 소비하므로 무제한 무료를 뜻하지 않습니다.** 자연어 계획 요청은 보통 분석 1회 + Tool 선택 1회입니다. 규칙으로 계산하는 재계획과 로깅에는 LLM을 호출하지 않습니다.
+데이터 API는 확인한 무료 한도 안에서 사용합니다. **LLM은 GMS의 과제 크레딧을 소비하므로 무제한 무료를 뜻하지 않습니다.** 자연어 계획의 정상 경로는 분석 1회 + Tool 선택 1회이며 Worker·로깅 진단은 0회입니다. 복구 가능한 실패, Worker 요청을 반영하는 새 도구 계획, 이상 원인 진단, 문서 설명에는 추가 호출이 생길 수 있습니다. 구조화 모드는 모든 역할에서 LLM을 호출하지 않습니다.
 
 ## 테스트 및 검증
 
@@ -104,13 +121,13 @@ python -m http.server 5173 --bind 127.0.0.1 --directory frontend
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-45개 자동 테스트에서 외부 API와 LLM은 모의 응답을 사용합니다. 새 `.venv` 설치 환경에서도 통과했습니다. 실제 통합 검증은 별도 명령이며 API 호출·GMS 크레딧이 사용됩니다.
+72개 자동 테스트가 통과했습니다. API와 LLM은 모의 응답을 사용하며 Chroma 색인·검색은 실제 로컬 엔진도 검증합니다. 필수 기능 45개는 새 `.venv` 설치 환경에서 먼저 통과했습니다. 실제 통합 검증은 별도 명령이며 API 호출·GMS 크레딧이 사용됩니다.
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 scripts/verify_live.py --agent
 ```
 
-실제 GMS와 세 데이터 API를 사용한 검증에서 재계획 1회, 13회 관찰 계획, LLM 2회, 실행 이벤트 34개를 확인했습니다. [검증 기록](docs/VERIFICATION.md)과 [실행 로그 샘플](docs/validation/live-run.json)에 근거를 남겼습니다. 이 샘플의 전송은 페이지 제한으로 불완전하며 전체 토큰 상태는 판정 불가입니다.
+실제 GMS와 세 데이터 API를 사용한 확장 구조 검증에서 재계획 1회, 13회 관찰 계획, LLM 2회, 실행 이벤트 45개를 확인했습니다. [검증 기록](docs/VERIFICATION.md)과 [실행 로그 샘플](docs/validation/live-run.json)에 근거를 남겼습니다. 이 샘플의 전송은 페이지 제한으로 불완전하며 전체 토큰 상태는 판정 불가입니다. 실제 문서 RAG는 LLM 3회·출처 1개·Worker/로깅 추가 호출 0회였습니다.
 
 ## 제출 문서
 
@@ -120,6 +137,7 @@ python -m http.server 5173 --bind 127.0.0.1 --directory frontend
 - [백엔드 API 명세](docs/API.md), [요청 예시](requests.http)
 - [검증 결과·셀프 점검](docs/VERIFICATION.md)
 - [강사 보고 문구·3분 시연 순서](docs/DEMO.md)
+- [명세 원문 대조표·남은 확인](docs/SELF_CHECKLIST.md)
 - [스크린샷](docs/screenshots/), [실행 로그 샘플](docs/validation/live-run.json)
 
 ## 구조

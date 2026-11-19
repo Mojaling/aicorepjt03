@@ -11,7 +11,7 @@ const localInput = (value) => {
   return parts.replace(" ", "T");
 };
 const isoKst = value => value ? value + ":00+09:00" : null;
-const stageNames = {analyze:"요청 분석",plan:"작업 계획",execute:"도구 조회",evaluate:"조건 판단",replan:"재계획",respond:"응답 생성",runtime:"실행"};
+const stageNames = {analyze:"요청 분석",plan:"작업 계획",execute:"도구 조회",verify:"실행 검증",evaluate:"조건 판단",replan:"재계획",respond:"응답 생성",runtime:"실행"};
 const statuses = {pending:["실행 준비","neutral"],running:["진행 중","running"],completed:["완료","success"],needs_input:["추가 조건 필요","warning"],needs_configuration:["설정 필요","warning"],unsatisfied:["조건 미충족","warning"],failed:["실행 오류","error"]};
 function tag(label, cls = "neutral") { return `<span class="status-tag ${cls}">${escape(label)}</span>`; }
 function metricTag(value) { return tag(value, value === "정상" ? "success" : value === "관찰 필요" ? "warning" : "neutral"); }
@@ -29,12 +29,14 @@ function setBusy(busy) {
   $("#plan-button").innerHTML = busy ? "조회하고 있습니다…" : "관찰 계획 만들기 ";
 }
 function showPage(page) {
+  window.scrollTo(0,0);
   document.querySelectorAll(".page").forEach(section => {section.hidden = section.id !== "page-" + page; section.classList.toggle("active", !section.hidden);});
   document.querySelectorAll(".nav-item").forEach(button => button.classList.toggle("active", button.dataset.page === page));
-  $("#page-label").textContent = {planner:"관찰 플래너",plans:"저장한 계획",logs:"실행 기록"}[page];
+  $("#page-label").textContent = {planner:"관찰 플래너",plans:"저장한 계획",logs:"실행 기록",resources:"문서·일정"}[page];
   $("#hero").hidden = page !== "planner";
   if (page === "plans") loadPlans().catch(error => toast(error.message));
   if (page === "logs") loadLogs().catch(error => toast(error.message));
+  if (page === "resources") loadIntegrations().catch(error=>toast(error.message));
 }
 document.querySelectorAll("[data-page]").forEach(button => button.addEventListener("click", () => showPage(button.dataset.page)));
 function switchMode(agent) {
@@ -62,6 +64,7 @@ function readConditions(inspect = false) {
   }
   const conditions = {token_address:form.elements.token.value.trim(),preferred_pool:null,criteria};
   if (!inspect) {
+    conditions.check_calendar=form.elements.calendar.checked;
     if (!form.elements.starts.value || !form.elements.ends.value) throw new Error("관찰 시작과 종료 날짜·시각을 입력하세요.");
     conditions.starts_at = isoKst(form.elements.starts.value); conditions.ends_at = isoKst(form.elements.ends.value);
     conditions.interval_minutes = Number(form.elements.interval.value);
@@ -127,6 +130,8 @@ function eventMarkup(event) {
   if (event.kind === "tool_cached") label = "기존 조회 재사용";
   if (event.kind === "replan") {label = `재계획 ${p.attempt}회`; description = p.reason;}
   if (event.kind === "replan_limit") label = "재계획 상한 도달";
+  if (event.kind === "agent_message") { label = `${p.sender} · ${p.recipient}`; description = p.message_type === "task_list" ? `${p.message.tasks.length}개 작업 · 고정 인자 전달` : p.message_type === "verification" ? `규칙 판정: ${p.message.status}` : `${p.message.tool} · ${p.message.response?.ok ? "성공" : "실패"} · Worker LLM ${p.message.llm_calls}회`; }
+  if (event.kind === "worker_decision") {label="Worker 복구 판단"; description=`${p.action} · ${p.reason}`;}
   if (event.kind === "run_completed") {label = "응답 생성 완료"; description = `재계획 ${p.replans}회 · LLM 호출 ${p.llm_calls}회`;}
   if (p.tools) description += ` ${p.tools.join(" → ")}`;
   if (p.checks) description = p.checks.map(check => `${check.name}: ${check.passed ? "충족" : "미충족"}${check.actual != null && typeof check.actual === "number" ? ` (${check.actual}회)` : ""}`).join(" · ");
@@ -165,6 +170,13 @@ function renderResult(result, status) {
     html += `</div>${report.observed_signals.length ? `<div class="signal-list">${report.observed_signals.map(signal => `<p>· ${escape(signal)}</p>`).join("")}</div>` : ""}<details class="report-notes"><summary>데이터 한계 ${report.data_limitations.length}개 확인하기</summary><ul>${report.data_limitations.map(limit => `<li>${escape(limit)}</li>`).join("")}</ul></details><p class="source-note">${escape(report.source)} · 조회 기준 ${escape(date(report.as_of))} (KST)<br>${escape(report.notice)}</p>`;
   }
   if (result.tool_failures?.length) html += `<div class="signal-list">${result.tool_failures.map(item => `<p>${escape(item.tool)} · ${escape(item.code)} · ${escape(item.message)}</p>`).join("")}</div>`;
+  if (result.citations) html+=citationsMarkup(result.citations);
+  if (result.knowledge_notice) html+=`<p class="source-note">${escape(result.knowledge_notice)}</p>`;
+  if (result.calendar) html+=calendarMarkup(result.calendar);
+  if (result.checks?.length) html+=`<details class="report-notes"><summary>계획의 계산 근거</summary>${result.checks.map(check=>`<p>${escape(check.name)}: ${check.passed ? "충족" : "미충족"}${check.minimum_interval_minutes ? ` · 상한으로 역산한 최소 주기 ${escape(check.minimum_interval_minutes)}분` : ""}<br>${escape(check.reason)}</p>`).join("")}</details>`;
+  if (result.excluded_candidates?.length) html+=`<details class="report-notes"><summary>제외한 풀과 사유</summary>${result.excluded_candidates.map(item=>`<p>${escape(item.pool_address || "확인된 후보 없음")}<br>${escape(item.reason)}</p>`).join("")}</details>`;
+  html+=auditMarkup(result.execution_audit);
+  if (result.agent_llm_calls) html+=`<p class="source-note">Planner ${escape(result.agent_llm_calls.Planner)}회 · Worker ${escape(result.agent_llm_calls.Worker)}회 · 로깅 진단 ${escape(result.agent_llm_calls.LoggingAgent)}회</p>`;
   html += `<p class="source-note">실행 방식: ${result.agent_mode === "agent" ? "자연어 Agent" : "조건 입력 · LLM 미사용"} · 재계획 ${escape(result.replans ?? 0)}회 · LLM ${escape(result.llm_calls ?? 0)}회</p>`;
   $("#result-section").innerHTML = html; $("#result-section").hidden = false;
   if ($("#save-draft")) $("#save-draft").onclick = saveDraft;
@@ -178,7 +190,7 @@ async function saveDraft() {
 async function loadPlans() {
   state.plans = await api("/api/plans"); $("#plan-count").textContent = state.plans.length;
   if (!state.plans.length) {$("#plans-list").innerHTML = `<div class="empty-state"><strong>아직 저장한 관찰 계획이 없습니다.</strong><p>플래너에서 조건을 확인하고 계획을 저장해 보세요.</p></div>`; return;}
-  $("#plans-list").innerHTML = state.plans.map(plan => `<article class="panel plan-card"><div><div class="section-kicker">ETHEREUM · MANUAL CHECK</div><h2 class="plan-title">${escape(plan.title)}</h2><div class="plan-meta">${escape(date(plan.starts_at))} – ${escape(date(plan.ends_at))} (KST)<br>${escape(plan.interval_minutes)}분 간격 · ${escape(plan.sample_count)}회 · ${escape(plan.pool_name)}</div><div class="plan-address">${escape(plan.token_address)}</div></div><div class="plan-actions"><button class="primary-button" data-check="${escape(plan.id)}">지금 점검</button><button class="small-button" data-edit="${escape(plan.id)}">수정</button><button class="small-button danger" data-delete-plan="${escape(plan.id)}">삭제</button></div></article>`).join("");
+  $("#plans-list").innerHTML = state.plans.map(plan => `<article class="panel plan-card"><div><div class="section-kicker">ETHEREUM · MANUAL CHECK</div><h2 class="plan-title">${escape(plan.title)}</h2><div class="plan-meta">${escape(date(plan.starts_at))} – ${escape(date(plan.ends_at))} (KST)<br>${escape(plan.interval_minutes)}분 간격 · ${escape(plan.sample_count)}회 · ${escape(plan.pool_name)}</div><div class="plan-address">${escape(plan.token_address)}</div><p class="source-note">등록 대상: ${escape(state.integrations?.calendar?.provider || "캘린더 연결 상태 확인 중")}</p></div><div class="plan-actions"><button class="primary-button" data-check="${escape(plan.id)}">지금 점검</button><button class="small-button" data-edit="${escape(plan.id)}">수정</button><button class="small-button danger" data-delete-plan="${escape(plan.id)}">삭제</button><button class="small-button" data-calendar-plan="${escape(plan.id)}">캘린더 등록</button></div></article>`).join("");
 }
 $("#plans-list").addEventListener("click", async event => {
   const button = event.target.closest("button"); if (!button) return;
@@ -208,7 +220,7 @@ async function loadLogs(sessionId = null) {
 $("#log-sessions").addEventListener("click",event => {const button=event.target.closest("[data-log-session]"); if(button)loadLogs(button.dataset.logSession || null).catch(error=>toast(error.message));});
 $("#log-table-body").addEventListener("click", async event => {
   const button=event.target.closest("[data-view-run]"); if(!button)return;
-  try {const data=await api("/api/runs/"+button.dataset.viewRun); $("#log-detail").innerHTML=`<div class="result-top"><h2>실행 ${escape(short(data.run.id))}</h2><div><button class="small-button" data-open-run="${escape(data.run.id)}">결과 다시 열기</button> <button class="small-button danger" data-delete-run="${escape(data.run.id)}">실행 로그 삭제</button></div></div><p class="result-answer">${escape(data.run.result?.answer || "진행 중인 실행입니다.")}</p><div class="event-list">${data.events.map(eventMarkup).join("")}</div><details class="report-notes"><summary>구조화된 실행 결과</summary><pre>${escape(JSON.stringify(data.run.result,null,2))}</pre></details>`; $("#log-detail").hidden=false;} catch(error){toast(error.message);}
+  try {const data=await api("/api/runs/"+button.dataset.viewRun); $("#log-detail").innerHTML=`<div class="result-top"><h2>실행 ${escape(short(data.run.id))}</h2><div><button class="small-button" data-open-run="${escape(data.run.id)}">결과 다시 열기</button> <button class="small-button danger" data-delete-run="${escape(data.run.id)}">실행 로그 삭제</button></div></div><p class="result-answer">${escape(data.run.result?.answer || "진행 중인 실행입니다.")}</p>${auditMarkup(data.run.result?.execution_audit)}<div class="event-list">${data.events.map(eventMarkup).join("")}</div><details class="report-notes"><summary>구조화된 실행 결과</summary><pre>${escape(JSON.stringify(data.run.result,null,2))}</pre></details>`; $("#log-detail").hidden=false;} catch(error){toast(error.message);}
 });
 $("#log-detail").addEventListener("click",async event=>{const opener=event.target.closest("[data-open-run]");if(opener){try{const data=await api("/api/runs/"+opener.dataset.openRun);showPage("planner");renderResult(data.run.result,data.run.status);renderEvents(data.events,"#event-list");const label=statuses[data.run.status]||[data.run.status,"neutral"];$("#run-badge").className="status-tag "+label[1];$("#run-badge").textContent=label[0];}catch(error){toast(error.message);}return;}const button=event.target.closest("[data-delete-run]");if(!button)return;try{await api("/api/runs/"+button.dataset.deleteRun,{method:"DELETE"});$("#log-detail").hidden=true;toast("실행 로그를 삭제했습니다. 저장한 계획과 대화 조건은 유지됩니다.");await loadLogs();}catch(error){toast(error.message);}});
 $("#tools-button").onclick=async()=>{try{const data=await api("/api/tools");$("#tools-list").innerHTML=data.tools.map(tool=>`<article class="tool-row"><strong>${escape(tool.name)}</strong><p>${escape(tool.description)}</p><small>${escape(tool.provider)} · 외부 API · ${escape(tool.role)}</small></article>`).join("");$("#graph-view").textContent=data.graph;$("#tools-dialog").showModal();}catch(error){toast(error.message);}};

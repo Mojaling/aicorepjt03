@@ -8,7 +8,8 @@ flowchart TD
     analyze -->|조건 누락·설정 오류·사용법| respond[응답·Memory 갱신]
     analyze -->|조회 필요| plan[계획: Tool 선택]
     plan --> execute[실행: 입력 검증·조회·결과 보관]
-    execute --> evaluate[판단: 풀 속성·조회 횟수 비교]
+    execute --> verify[로깅 검증: 작업 목록·실제 호출 대조]
+    verify --> evaluate[판단: 풀 속성·조회 횟수·일정 비교]
     evaluate -->|충족·대안 없음·사실 조회| respond
     evaluate -->|허용 대안 있음| replan[재계획 횟수·고정 조건 검사]
     replan -->|상한 미도달| plan
@@ -25,6 +26,7 @@ flowchart TD
 | analyze | 사용자 메시지, 이전 조건, 최근 대화, 현재 KST | 의도, 명시적 변경분, 업무상 분류 이유. 누락 조건은 추정하지 않음 |
 | plan | 확정 조건, 등록된 Tool 설명·스키마 | Tool 이름·인자·순서. 호출 전에 입력 스키마, 사용자 주소·전송 24시간 고정 검증 |
 | execute | Tool 계획, 캐시 | 제공자 결과 또는 실패 코드. 후보 출력의 주소를 후속 입력으로 전달 |
+| verify | 원본 이벤트, 작업 목록 | 로깅 규칙 판정·근거·이상인 경우 별도 진단. 새 이상을 Planner에 전달 |
 | evaluate | 후보 풀 속성, 기간·주기·조회 상한 | 조건별 actual/maximum/passed, 허용 대안 필요 여부 |
 | replan | 실패 조건, 허용 주기·다음 풀, 횟수 | 변경 가능한 계획 변수만 갱신, 고정 토큰·기준 유지 |
 | respond | 결과·제약 판단·한계 | 관찰 계획 초안, 네 지표 보고서, 사용한 도구·실패·LLM 횟수 |
@@ -33,8 +35,8 @@ flowchart TD
 
 - 자연어 모드의 분석: `extract_observation_request` 함수 스키마를 강제해 조건을 추출한다.
 - 자연어 모드의 계획: 등록된 외부 API Tool 정의를 전달해 실제 Tool calling 결과를 받는다.
-- 숫자 계산·판정·캐시·재계획·로그 수집·저장에는 LLM을 호출하지 않는다.
-- 최종 수치·상태·안내는 검증된 결과를 템플릿으로 조합한다. 내부 사고 과정을 수집하지 않으며 사용자에게 설명할 짧은 분류·선택 이유만 기록한다.
+- 숫자 계산·캐시·단순 허용 주기/풀 변경·로그 수집·저장에는 LLM을 호출하지 않는다. Worker 복구, Worker 요청을 반영한 새 도구 선택, 이상 진단의 조건은 `ADVANCED.md`를 따른다.
+- 최종 온체인 수치·상태·안내는 검증된 결과를 템플릿으로 조합한다. 문서 설명은 검색 근거에 제한한 LLM 답변과 실제 문서 id를 함께 사용한다. 내부 사고 과정은 수집하지 않으며 짧은 업무상 이유만 기록한다.
 - `mode=structured`는 명시적으로 선택하는 별도 비LLM 입력 모드다. 자연어 Agent의 인증·응답 실패를 이 모드로 숨기지 않는다.
 - GMS 연결 확인은 모델 1회, 자연어 계획은 보통 2회다. 인사/사용법은 분석 1회, 외부 Tool 0회다.
 
@@ -75,7 +77,7 @@ flowchart LR
 
 공통 이벤트: `run_id`, `session_id`, `kind`, `stage`, `timestamp`, `payload`.
 
-종류: `stage_enter`, `stage_exit`, `decision`, `tool_request`, `tool_response`, `tool_cached`, `replan`, `replan_limit`, `run_completed`, `run_failed`.
+종류: `stage_enter`, `stage_exit`, `decision`, `tool_request`, `tool_response`, `tool_cached`, `replan`, `replan_limit`, `run_completed`, `run_failed`, `agent_message`, `worker_decision`.
 
 Tool 요청은 검증된 인자·입력 출처를, 응답은 원본 공통 응답·관찰 요약·소요 시간을 포함한다. 로깅 Agent는 보안상 키를 제거한 이벤트를 그대로 저장한다. 큰 전송 응답을 매 polling마다 보내지 않도록 조회 API는 요약과 `response_url`을 제공하며 원본은 `/api/runs/{id}/outputs/{tool}`에서 확인한다. 데이터 자체를 LLM 요약으로 바꾸지는 않는다.
 
@@ -90,7 +92,11 @@ EventBus는 구독자 예외를 격리한다. 로깅 Agent를 해제하거나 �
 | events | 실행 순서별 이벤트·Tool 응답 |
 | plans | 대상·시간·주기·풀·관찰 기준·생성/수정 시각 |
 | snapshots | 대상·풀·조회 시각별 유동성·거래량 |
+| evaluations | 원본 로그의 규칙 평가·근거·별도 진단. 추가만 하며 수정 API 없음 |
+| calendar_events | 로컬 캘린더의 독립 일정. 등록 당시 저장된 계획 제목·시각 사용 |
 
 SQLite WAL과 매 작업의 트랜잭션을 사용한다. 로그 삭제는 해당 실행의 이벤트를 함께 삭제한다. 관찰 계획은 독립적으로 남는다. 계획 중복은 반개구간의 시간 겹침으로 검사하며 저장을 막지 않는다.
 
 감소율은 같은 토큰·풀의 스냅샷만 비교한다. 목표 시점보다 이전이며 목표와의 차이가 요청 기간의 5%·최대 1시간 이내인 최신 자료를 선택한다. 예를 들어 1시간 비교는 1시간~1시간 3분 전 자료만 허용한다. 결과에는 목표 시각, 허용 오차, 과거 조회 시각, 실제 비교 간격을 기록한다. 미래·오래된·다른 풀의 자료는 판정에 사용하지 않는다. `volume_h24`는 각 조회 시점의 24시간 이동 합계여서 짧은 비교 간격에서는 집계 구간이 겹친다.
+
+전체 역할 분담·LLM 정책·Worker 재시도 상한·구조 전환 비교는 [심화 설계](ADVANCED.md)에 정리했다. `AGENT_ARCHITECTURE=baseline`은 비교용 기존 실행 경로이며 execute 다음 verify를 건너뛴다. 기본값은 planner_worker다.

@@ -8,6 +8,10 @@ from app.storage import Store
 from app.tools.etherscan import EtherscanClient
 from app.tools.market import MarketClient
 from app.tools.registry import ToolRegistry
+from app.agent.llm import LLMGateway
+from app.agent.audit import ExecutionEvaluator
+from app.tools.calendar import CalendarService, CalendarWindow, RegisterPlan
+from app.tools.knowledge import KnowledgeService, SearchDocuments
 
 
 class SessionBusy(Exception):
@@ -18,13 +22,21 @@ class Runtime:
     def __init__(self, settings=None, *, store=None, registry=None, llm=None):
         settings = settings or get_settings()
         self.store = store or Store(settings.database_path)
+        self.settings=settings
+        gateway=llm or LLMGateway()
         self.bus = EventBus()
-        self.logger = LoggingAgent(self.store)
+        self.logger = LoggingAgent(self.store,ExecutionEvaluator(self.store,gateway,settings.audit_replan_threshold))
         self.bus.subscribe(lambda event: self.logger(self.redact(event)))
         self.etherscan = EtherscanClient(settings)
         self.market = MarketClient(settings.timeout_seconds)
         self.registry = registry or ToolRegistry(self.etherscan, self.market)
-        self.agent = ObservationAgent(self.store, self.bus, self.registry, llm, settings.max_replans)
+        self.calendar=CalendarService(self.store,settings)
+        self.knowledge=KnowledgeService(settings)
+        if registry is None:
+            self.registry.register_local("search_documents",SearchDocuments,self.knowledge.search,"프록시·민팅·전송 규격처럼 실시간 API로 답할 수 없는 개념이나 문서 근거가 필요할 때 사용한다. 현재 토큰 상태를 추정하지 않는다.","Chroma","knowledge")
+            self.registry.register_local("get_calendar_events",CalendarWindow,self.calendar.get_events,"사용자가 지정한 관찰 기간과 겹치는 기존 일정을 확인하거나 일정 충돌을 판단할 때 사용한다.","Calendar","calendar")
+            self.registry.register_local("register_calendar_plan",RegisterPlan,self.calendar.register_plan,"사용자가 저장된 계획을 캘린더에 등록하라고 명시한 경우에만 사용한다. 입력은 계획 식별자뿐이며 제목·시각은 저장소에서 읽는다.","Calendar","calendar")
+        self.agent = ObservationAgent(self.store, self.bus, self.registry, gateway, settings.max_replans,settings=settings,logger=self.logger)
         self.executor = ThreadPoolExecutor(max_workers=4, thread_name_prefix="observation")
         self._busy = set()
         self._lock = Lock()

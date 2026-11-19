@@ -1,0 +1,134 @@
+{
+  "verified_at": "2026-11-19T03:56:47.758946+00:00",
+  "all_requirements_satisfied": false,
+  "requirements": {
+    "F3001": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "F3002": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "F3003": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "F3004": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "F3005": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "F3006": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "F3007": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "F3008": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "F3009": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "F3010": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "F3011": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "F3012": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "F3013": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "F3014": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "F3015": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "F3016": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "F3017": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "F3018": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "F3019": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "F3020": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "F3021": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "F3022": {
+      "status": "partial",
+      "verified": "Chroma search and real GMS grounded answer",
+      "missing": "course-2 index/model/collection and migration verification"
+    },
+    "F3023": {
+      "status": "partial",
+      "verified": "real local calendar and mock Google adapter",
+      "missing": "Google OAuth connection and real Google verification"
+    },
+    "NF3001": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "NF3002": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "NF3003": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "NF3004": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "NF3005": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "NF3006": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    },
+    "NF3007": {
+      "status": "verified",
+      "evidence": "docs/VERIFICATION.md"
+    }
+  },
+  "official_self_checklist": "not_provided",
+  "pending_user_inputs": [
+    "course-2 project/vector database path",
+    "Google OAuth desktop client JSON path and account consent",
+    "official day-3 self checklist"
+  ]
+}

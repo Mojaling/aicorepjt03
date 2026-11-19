@@ -16,6 +16,8 @@ from app.domain import ChatRequest, Conditions, PlanDraft, PlanUpdate
 from app.reporting import build_report
 from app.runtime import Runtime, SessionBusy
 from app.schemas import AnalysisData, AnalyzeRequest, ContractData, Failure, Success, TokenAddress, TransferData, failure
+from app.tools.calendar import CalendarWindow, RegisterPlan
+from app.tools.knowledge import SearchDocuments
 
 app = FastAPI(title="CHAINNOTE · 이더리움 관찰 플래너", version="1.0.0",
               description="공개 데이터 기반 관찰 계획, 제약 판단·재계획, 실행 로그. 투자 조언이나 범죄 판단을 하지 않습니다.")
@@ -44,9 +46,9 @@ def tool_response(result):
     status = 502
     if code in {"INVALID_ARGUMENT", "VALIDATION_ERROR"}:
         status = 422
-    elif code in {"MISSING_API_KEY", "INVALID_API_KEY", "PLAN_REQUIRED", "RATE_LIMITED"}:
+    elif code in {"MISSING_API_KEY", "INVALID_API_KEY", "PLAN_REQUIRED", "RATE_LIMITED","CALENDAR_NOT_CONFIGURED","CALENDAR_AUTH_ERROR","EMBEDDING_MISMATCH"}:
         status = 503
-    elif code in {"NO_POOLS", "NO_SECURITY_DATA", "NOT_FOUND"}:
+    elif code in {"NO_POOLS", "NO_SECURITY_DATA", "NOT_FOUND","NO_INDEX","NO_RESULT"}:
         status = 404
     elif code == "UPSTREAM_TIMEOUT":
         status = 504
@@ -124,7 +126,9 @@ def security(token_address: TokenAddress, service: Service):
 def analyze(request: AnalyzeRequest, service: Service):
     conditions = Conditions(token_address=request.token_address,
                             criteria={"large_transfer_amount": request.large_transfer_min_amount})
-    results = {name: service.registry.call(name, {"token_address": request.token_address}).model_dump(mode="json") for name in service.registry.tools}
+    results = {name: service.registry.call(name, {"token_address": request.token_address}).model_dump(mode="json") for name in (
+        "find_token_pools","get_token_security","get_token_transfers","get_contract_source",
+    )}
     pool_data = results.get("find_token_pools", {})
     pool = pool_data["data"]["pools"][0] if pool_data.get("ok") else None
     now = datetime.now(timezone.utc)
@@ -175,8 +179,8 @@ def delete_run(run_id: str, service: Service):
 
 
 @app.get("/api/runs/{run_id}/outputs/{tool_name}")
-def tool_output(run_id: str, tool_name: str, service: Service):
-    response = service.store.get_tool_response(run_id, tool_name)
+def tool_output(run_id: str, tool_name: str, service: Service, event_id: int | None = Query(default=None,ge=1)):
+    response = service.store.get_tool_response(run_id, tool_name, event_id)
     if response is None:
         return api_error(404, "NOT_FOUND", "저장된 도구 응답을 찾을 수 없습니다.")
     return Success(data={"run_id": run_id, "tool": tool_name, "response": response})
@@ -239,6 +243,37 @@ def check_plan(plan_id: str, service: Service):
         token_address=plan["token_address"], preferred_pool=plan["pool_address"], criteria=plan["criteria"], require_volume=plan["require_volume"],
     ))
     return Success(data=service.submit(request))
+
+
+@app.get("/api/integrations")
+def integrations(service: Service):
+    return Success(data={"architecture":service.settings.agent_architecture,"worker_llm_enabled":service.settings.worker_llm_enabled,
+                         "worker_max_retries":service.settings.worker_max_retries,"calendar":service.calendar.status(),"knowledge":service.knowledge.status()})
+
+
+@app.get("/api/runs/{run_id}/audit")
+def execution_audit(run_id: str,service: Service):
+    if not service.store.get_run(run_id): return api_error(404,"NOT_FOUND","실행 기록을 찾을 수 없습니다.")
+    return Success(data=service.store.latest_evaluation(run_id) or {"status":"판정 불가","findings":[],"diagnosis":None,"llm_calls":0})
+
+
+@app.post("/api/knowledge/search")
+def knowledge_search(request: SearchDocuments,service: Service):
+    return tool_response(service.knowledge.search(**request.model_dump()))
+
+
+@app.get("/api/calendar/events")
+def calendar_events(service: Service,starts_at: datetime,ends_at: datetime):
+    try:
+        window=CalendarWindow(starts_at=starts_at,ends_at=ends_at)
+    except ValueError:
+        return api_error(422,"INVALID_ARGUMENT","시간대가 있는 31일 이하의 조회 기간을 입력하세요.")
+    return tool_response(service.calendar.get_events(**window.model_dump()))
+
+
+@app.post("/api/calendar/registrations",status_code=201)
+def register_calendar(request: RegisterPlan,service: Service):
+    return tool_response(service.calendar.register_plan(request.plan_id))
 
 
 app.mount("/", StaticFiles(directory=Path(__file__).resolve().parent.parent / "frontend", html=True), name="frontend")

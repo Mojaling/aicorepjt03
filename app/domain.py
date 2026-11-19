@@ -30,6 +30,8 @@ class Conditions(StrictModel):
     preferred_pool: TokenAddress | None = None
     require_volume: bool = True
     criteria: Criteria = Field(default_factory=Criteria)
+    check_calendar: bool = False
+    saved_plan_id: str | None = Field(default=None, pattern=r"^[a-zA-Z0-9_-]{1,64}$")
 
     @model_validator(mode="after")
     def check_intervals(self):
@@ -42,7 +44,7 @@ class ChatRequest(StrictModel):
     message: str = Field(default="", max_length=4000)
     session_id: str | None = Field(default=None, pattern=r"^[a-zA-Z0-9_-]{1,64}$")
     mode: Literal["agent", "structured"] = "agent"
-    intent: Literal["plan", "inspect", "help"] = "plan"
+    intent: Literal["plan", "inspect", "help", "knowledge", "calendar_list", "calendar_register"] = "plan"
     conditions: Conditions | None = None
 
     @model_validator(mode="after")
@@ -53,7 +55,7 @@ class ChatRequest(StrictModel):
 
 
 class IntentResult(StrictModel):
-    intent: Literal["plan", "inspect", "help"]
+    intent: Literal["plan", "inspect", "help", "knowledge", "calendar_list", "calendar_register"]
     updates: Conditions
     reason: str = Field(max_length=300)
 

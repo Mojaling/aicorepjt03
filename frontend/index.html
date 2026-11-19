@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="공개 온체인 데이터로 만드는 이더리움 토큰 관찰 계획. 출처와 한계를 함께 기록합니다.">
   <title>CHAINNOTE · 이더리움 관찰 플래너</title>
-  <link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css"><script src="app.js" defer></script><script src="features.js" defer></script>
 </head>
 <body>
   <aside class="sidebar">
@@ -15,6 +15,7 @@
       <button class="nav-item active" data-page="planner"><span class="nav-icon">✧</span>관찰 플래너</button>
       <button class="nav-item" data-page="plans"><span class="nav-icon">▤</span>저장한 계획<span id="plan-count" class="count">0</span></button>
       <button class="nav-item" data-page="logs"><span class="nav-icon">≋</span>실행 기록</button>
+      <button class="nav-item" data-page="resources"><span class="nav-icon">▦</span>문서·일정</button>
     </nav>
     <div class="sidebar-note"><span class="tiny-dot"></span><strong>판단에는 근거가 필요하니까.</strong><p>조회한 사실과 확인하지 못한 정보를 함께 남깁니다.</p><span class="note-line"></span><small>관찰 계획 · 공개 데이터 · 실행 기록</small></div>
     <div class="sidebar-bottom"><span class="avatar">CN</span><div>Local workspace<small>API 키는 서버에서 관리됩니다</small></div></div>
@@ -31,6 +32,7 @@
             <div class="mode-switch" role="tablist" aria-label="입력 방식"><button id="structured-tab" role="tab" aria-selected="true" class="selected">조건 입력</button><button id="agent-tab" role="tab" aria-selected="false">자연어 Agent <span>AI</span></button></div>
             <form id="observation-form"><label class="field">토큰 컨트랙트 주소 <span class="field-tip">Ethereum ERC-20</span><input name="token" id="token-input" placeholder="0x로 시작하는 토큰 주소를 입력하세요" required pattern="0x[a-fA-F0-9]{40}" autocomplete="off" spellcheck="false"></label><div class="form-grid"><label class="field">관찰 시작 <span class="field-tip">KST</span><input name="starts" type="datetime-local"></label><label class="field">관찰 종료 <span class="field-tip">KST</span><input name="ends" type="datetime-local"></label><label class="field">희망 점검 주기 <span class="field-tip">분</span><input name="interval" type="number" min="1" max="1440" value="5" required></label><label class="field">유동성 조회 상한 <span class="field-tip">회</span><input name="budget" type="number" min="1" max="10000" value="20"></label></div><label class="field">허용하는 대안 주기 <span class="field-tip">분 · 쉼표로 구분</span><input name="alternatives" placeholder="예: 10, 15" value="10"></label>
               <details class="criteria"><summary>관찰 기준 설정 <span>선택 사항</span><b>+</b></summary><p>직접 정한 관찰 기준입니다. 검증된 위험 임계값을 의미하지 않습니다.</p><div class="form-grid"><label class="field">상위 10개 주소 집중도 (%)<input name="top10" type="number" min="0" max="100" step="any" placeholder="미입력 시 판정 불가"></label><label class="field">대량 전송 수량 (토큰)<input name="large" type="number" min="0" step="any" placeholder="미입력 시 판정 불가"></label><label class="field">유동성 감소율 (%)<input name="liquidity" type="number" min="0" max="100" step="any" placeholder="미입력 시 판정 불가"></label><label class="field">거래량 감소율 (%)<input name="volume" type="number" min="0" max="100" step="any" placeholder="미입력 시 판정 불가"></label><label class="field">과거 비교 기간 (시간)<input name="comparison" type="number" min="1" max="168" value="24"></label></div></details>
+              <label class="checkbox-field"><input name="calendar" type="checkbox">기존 캘린더 일정과 충돌 확인</label>
               <div class="form-foot"><span><span class="tiny-dot"></span>유동성과 거래량이 확인되는 풀을 찾습니다</span><div><button type="button" id="inspect-button" class="secondary-button">지금 상태 조회</button><button type="submit" class="primary-button" id="plan-button">관찰 계획 만들기 </button></div></div>
             </form>
             <form id="chat-form" hidden><label class="field" for="chat-message">관찰하고 싶은 조건을 편하게 적어주세요</label><textarea id="chat-message" rows="6" placeholder="토큰 주소, 관찰 시작·종료 시각, 희망 주기를 알려주세요. 이전 요청에서 바꾸고 싶은 조건만 말해도 됩니다." required maxlength="4000"></textarea><div class="chat-context"><span class="tiny-dot"></span><span id="memory-state">새 대화 · 입력한 조건을 이어서 기억합니다</span><button type="button" id="reset-session" class="text-button">새 대화</button></div><div class="form-foot"><span>Tool 선택과 조건 추출에 LLM을 사용합니다</span><button type="submit" class="primary-button">Agent에게 요청하기</button></div></form>
@@ -41,6 +43,14 @@
       </section>
       <section id="page-plans" class="page" hidden><div class="page-heading"><div class="section-kicker">SAVED OBSERVATIONS</div><h1>저장한 관찰 계획</h1><p>계획을 수정하거나, 지금 상태를 점검해 스냅샷을 남기세요.</p></div><div class="info-box">저장한 일정이 자동 감시를 시작하지는 않습니다. ‘지금 점검’으로 공개 데이터를 조회하고 비교 기록을 쌓을 수 있습니다.</div><div id="plans-list" class="plans-list"></div></section>
       <section id="page-logs" class="page" hidden><div class="page-heading"><div class="section-kicker">RUN HISTORY</div><h1>실행 기록</h1><p>대화별 실행 순서와 도구 선택, 재계획 지점을 확인합니다.</p></div><div id="log-sessions" class="log-sessions"></div><div class="panel log-table-wrap"><table class="log-table"><thead><tr><th>실행</th><th>상태</th><th>시각 (KST)</th><th>상세</th></tr></thead><tbody id="log-table-body"></tbody></table></div><section id="log-detail" class="panel log-detail" hidden></section></section>
+      <section id="page-resources" class="page" hidden>
+        <div class="page-heading"><div class="section-kicker">DOCUMENTS & CALENDAR</div><h1>근거 문서와 일정</h1><p>개념은 문서에서 확인하고, 관찰 시간은 기존 일정과 비교하세요.</p></div>
+        <div id="integration-status" class="info-box">연동 상태 확인 중</div>
+        <div class="resource-grid">
+          <section class="panel resource-panel"><h2>참고 문서 검색</h2><p class="muted-copy">문서는 현재 토큰 상태를 증명하지 않습니다. 검색 근거와 출처를 함께 확인하세요.</p><form id="knowledge-form"><label class="field">궁금한 개념<input name="query" required minlength="2" maxlength="1000" placeholder="예: 프록시 관리자 권한과 민팅"></label><button class="primary-button" type="submit">근거 검색</button><button class="secondary-button" type="button" id="knowledge-agent">Agent에게 설명 요청</button></form><div id="knowledge-results" aria-live="polite"></div></section>
+          <section class="panel resource-panel"><h2>캘린더 일정</h2><p id="calendar-destination" class="muted-copy">등록 대상 확인 중</p><form id="calendar-form"><div class="form-grid"><label class="field">조회 시작 (KST)<input name="starts" type="datetime-local" required></label><label class="field">조회 종료 (KST)<input name="ends" type="datetime-local" required></label></div><button class="primary-button" type="submit">일정 조회</button></form><div id="calendar-results" aria-live="polite"></div><p class="muted-copy">등록은 ‘저장한 계획’에서 실행합니다. 제목과 시각은 저장된 계획을 사용합니다.</p></section>
+        </div>
+      </section>
       <footer class="page-footer"><span>CHAINNOTE <span class="footer-dot">/</span> PUBLIC DATA, CLEAR LIMITS.</span><span>이 결과는 투자 조언이나 범죄·사기 판단이 아닌 참고 정보입니다.</span></footer>
     </main>
   </div>

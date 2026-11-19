@@ -93,3 +93,19 @@ Base URL: `http://127.0.0.1:8000`. 요청/응답은 JSON. Swagger `/docs`, 기�
 - 504: 온체인 제공자 시간 초과
 
 Agent 실행 중 개별 Tool 실패는 실행 기록·보고서의 `tool_failures`와 데이터 한계에 기록한다. 로그·실행에 PUT/PATCH API는 없다.
+
+## 심화 API
+
+| 메서드 | 경로 | 요청·응답 |
+|---|---|---|
+| GET | `/api/integrations` | 구조·Worker 설정, 문서 색인 여부, 캘린더 구현체·설정 여부. 키·파일 내용 반환 안 함 |
+| GET | `/api/runs/{id}/audit` | 최신 규칙 판정·근거 이벤트·별도 진단. 평가 없음은 판정 불가. 수정 API 없음 |
+| POST | `/api/knowledge/search` | `{ "query":"프록시 관리자 권한", "limit":3 }`, 문서 구절과 출처 |
+| GET | `/api/calendar/events?starts_at=...&ends_at=...` | 시간대가 있는 31일 이하 범위. provider/events/complete |
+| POST | `/api/calendar/registrations` | `{ "plan_id":"저장된_ID" }`만 허용. 201, provider/event |
+
+대화 의도에 `knowledge`, `calendar_list`, `calendar_register`를 추가했다. 구조화 `knowledge`는 메시지를 검색어로 사용하며 LLM 설명 없이 구절을 반환한다. 자연어 모드는 검색 문서 안에서만 GMS 설명을 생성하고 근거 id를 검증한다. 캘린더 등록 자연어 요청도 저장된 계획 ID를 명시해야 한다. `conditions.check_calendar=true`면 해당 관찰 기간의 일정 조회를 계획에 포함하고, 충돌이나 조회 실패를 계획 미충족으로 반영한다.
+
+실행 결과 추가 필드: `architecture`, `agent_llm_calls`, `execution_audit`, `excluded_candidates`, `worker_requests`, 문서의 `citations`, 일정의 `calendar`. 역할별 호출 수는 실패한 호출 시도도 포함한다. 토큰 보고서의 관찰 상태와 실행 로그의 규칙 판정은 별개다.
+
+원본 응답 조회에 `?event_id=N`을 주면 해당 이벤트의 응답을 반환한다. 생략하면 도구의 마지막 응답이다. 재시도 전후의 원본이 각각 보존된다. 로그 삭제는 해당 실행의 평가 기록도 함께 삭제한다.

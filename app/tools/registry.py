@@ -25,7 +25,10 @@ class ToolRegistry:
         return [{"type": "function", "function": {"name": name, "description": info[2], "parameters": info[0].model_json_schema()}} for name, info in self.tools.items()]
 
     def catalogue(self):
-        return [{"name": name, "description": info[2], "input_schema": info[0].model_json_schema(), "provider": info[3], "role": info[4], "type": "external_api", "success": {"ok": True, "data": {}}, "failure": {"ok": False, "error": {"code": "CODE", "message": "설명"}}} for name, info in self.tools.items()]
+        return [{"name": name, "description": info[2], "input_schema": info[0].model_json_schema(), "provider": info[3], "role": info[4], "type": info[5] if len(info)>5 else "external_api", "success": {"ok": True, "data": {}}, "failure": {"ok": False, "error": {"code": "CODE", "message": "설명"}}} for name, info in self.tools.items()]
+
+    def register_local(self, name, schema, function, description, provider, role):
+        self.tools[name]=(schema,function,description,provider,role,"local_server_api")
 
     def call(self, name: str, arguments: dict):
         if name not in self.tools:

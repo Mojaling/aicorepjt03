@@ -12,7 +12,19 @@
 {"ok":false,"error":{"code":"NO_POOLS","message":"관찰 후보를 확인하지 못했습니다."}}
 ```
 
-모든 도구는 `external_api`다. 모델의 판단이 필요 없는 저장·조회 횟수 계산·캐시 처리는 Tool로 등록하지 않는다. 등록은 `ToolRegistry.tools`에 입력 모델, 호출 함수, 언제 사용하는지, 제공자, 역할을 추가하는 방식이다. 프로젝트 내 저장 API를 Tool로 감싼 로컬 Tool은 심화 범위이므로 현재 등록하지 않았다.
+기본 네 도구는 `external_api`, 아래 심화 세 도구는 `local_server_api`다. 모델의 판단이 필요 없는 계획 저장·조회 횟수 계산·캐시는 Tool로 등록하지 않는다. 외부 도구는 `ToolRegistry.tools`에 입력 모델·함수·사용 시점·제공자·역할을 추가하며, 로컬 도구는 `register_local(name,schema,function,description,provider,role)`로 등록한다. 추가한 함수는 `Success` 또는 `Failure`를 반환해야 하고 입력 모델은 추가 필드를 금지한다. 예외는 레지스트리에서 공통 실패 응답으로 바뀐다.
+
+## 심화 로컬 도구
+
+| Tool | 사용 시점·입력 | 출력·실패 |
+|---|---|---|
+| `search_documents` | 개념·문서 근거 설명. `query` 2~1000자, `limit` 1~5(기본 3) | passages: id/text/title/document/source/distance. `NO_INDEX`, `NO_RESULT`, `EMBEDDING_MISMATCH`, `RAG_UNAVAILABLE` |
+| `get_calendar_events` | 기존 일정·충돌 조회. 시간대 포함 `starts_at`,`ends_at`, 31일 이하 | provider, starts_at, ends_at, events, complete. 인증 실패·미설정·불완전 수집은 실패이며 빈 일정으로 바꾸지 않음 |
+| `register_calendar_plan` | 사용자가 저장한 계획의 등록을 명시했을 때. **`plan_id`만 입력** | provider, event. 제목·시간은 저장소에서 읽음. 없는 계획 `NOT_FOUND`, 수정된 기존 등록 `CALENDAR_PLAN_CHANGED` |
+
+캘린더 event 공통 필드: id, plan_id, title, starts_at, ends_at, all_day, blocking, link. 로컬·Google 어댑터 모두 같은 형식이다. Google 등록은 결정적 event ID로 중복을 방지하고 참석자 이메일·초대 발송을 추가하지 않는다. 소스 코드가 같은 규격으로 동작하는지 모의 Google 클라이언트로 검증했으며 실제 인증 완료 여부와 구분한다.
+
+Worker는 recoverable 오류에서만 LLM을 사용할 수 있다. 기본 두 번까지 같은 Tool로만 재시도하고 Planner의 token_address·hours·일정 기간·plan_id는 고정한다. 필수 인자 누락, AMBIGUOUS, 인증·한도·시간 초과·NO_INDEX는 모델 복구 대상이 아니다. 정상 경로는 Worker LLM 0회다.
 
 ## find_token_pools
 

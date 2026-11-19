@@ -1,0 +1,23 @@
+{
+  "run_id": "59f447820db040fb9f3eafafd1dd4756",
+  "status": "completed",
+  "tools": [
+    "search_documents"
+  ],
+  "llm_calls": 3,
+  "agent_llm_calls": {
+    "Planner": 3,
+    "Worker": 0,
+    "LoggingAgent": 0
+  },
+  "citation_count": 1,
+  "execution_audit": "이상 없음",
+  "calendar": {
+    "backend": "local",
+    "checked": true,
+    "idempotent_registration": true,
+    "event_count": 1
+  },
+  "course2_index_verified": false,
+  "google_live_verified": false
+}

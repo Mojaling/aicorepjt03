@@ -1414,3 +1414,19 @@ input::placeholder, textarea::placeholder {
 }
 /* Keep the connection label visible after removing the decorative arrow. */
 .connection-check>#llm-state { display:inline; }
+
+.resource-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
+.resource-panel {padding:25px;min-width:0;}
+.resource-panel h2 {font-size:20px;}
+.citation,.calendar-entry {border-top:1px solid var(--line);padding:18px 0;overflow-wrap:anywhere;}
+.citation h3 {font-size:16px;margin:0 0 8px;}
+.citation p,.calendar-entry p {font-size:14px;line-height:1.8;}
+.citation small,.calendar-entry a {font-size:12px;}
+.citation a,.calendar-entry a {text-decoration:underline;}
+.audit-box {margin-top:20px;font-size:14px;}
+.audit-box small {font-size:12px;color:#63705f;}
+.plan-actions {flex-wrap:wrap;}
+.checkbox-field {display:flex;align-items:center;gap:9px;font-size:14px;margin:20px 0;}
+.checkbox-field input {width:18px;height:18px;flex:none;margin:0;}
+@media(max-width:1050px){.resource-grid{grid-template-columns:minmax(0,1fr);}}
+@media(max-width:480px){.sidebar nav{display:grid;grid-template-columns:1fr 1fr;}.nav-item{border-radius:7px;margin:0;justify-content:flex-start;padding:10px;}.resource-panel{padding:20px;}}

@@ -1,0 +1,5365 @@
+{
+  "data_kind": "mock APIs and LLM; actual graph/storage; timings exclude network",
+  "runs": [
+    {
+      "summary": {
+        "scenario": "normal_replan",
+        "architecture": "baseline",
+        "worker_llm_enabled": false,
+        "status": "completed",
+        "replans": 1,
+        "llm_calls": 2,
+        "agent_llm_calls": {
+          "Planner": 2,
+          "Worker": 0,
+          "LoggingAgent": 0
+        },
+        "duration_ms": 205.093,
+        "tool_requests": 3,
+        "cache_hits": 3,
+        "worker_recovered": false,
+        "stage_path": [
+          "analyze",
+          "plan",
+          "execute",
+          "evaluate",
+          "replan",
+          "plan",
+          "execute",
+          "evaluate",
+          "respond"
+        ]
+      },
+      "run": {
+        "id": "69fa28cf6e694f239c0bc577a50ad232",
+        "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+        "status": "completed",
+        "request": {
+          "message": "구조 비교 테스트 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "session_id": null,
+          "mode": "agent",
+          "intent": "plan",
+          "conditions": null
+        },
+        "result": {
+          "agent_mode": "agent",
+          "intent": "plan",
+          "conditions": {
+            "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "starts_at": "2026-11-19T14:00:00+09:00",
+            "ends_at": "2026-11-19T16:00:00+09:00",
+            "interval_minutes": 5,
+            "allowed_intervals": [
+              10
+            ],
+            "max_liquidity_calls": 20,
+            "preferred_pool": null,
+            "require_volume": true,
+            "criteria": {
+              "top10_percent": null,
+              "large_transfer_amount": null,
+              "liquidity_drop_percent": null,
+              "volume_drop_percent": null,
+              "comparison_hours": 24
+            },
+            "check_calendar": false,
+            "saved_plan_id": null
+          },
+          "replans": 1,
+          "llm_calls": 2,
+          "checks": [
+            {
+              "name": "풀 데이터",
+              "passed": true,
+              "actual": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "reason": "유동성과 요청한 거래량 정보의 존재 여부. 값 0과 누락을 구분합니다."
+            },
+            {
+              "name": "유동성 조회 횟수",
+              "passed": true,
+              "actual": 13,
+              "maximum": 20,
+              "interval_minutes": 10,
+              "minimum_interval_minutes": 7,
+              "reason": "floor((종료-시작)/주기)+1. 상한 N회에 필요한 정수 분 주기는 floor(관찰 초/(60*N))+1 이상입니다."
+            }
+          ],
+          "tools": [
+            "find_token_pools",
+            "get_token_security",
+            "get_token_transfers"
+          ],
+          "plan_draft": {
+            "title": "TEST 관찰 계획",
+            "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "token_symbol": "TEST",
+            "starts_at": "2026-11-19T14:00:00+09:00",
+            "ends_at": "2026-11-19T16:00:00+09:00",
+            "interval_minutes": 10,
+            "max_liquidity_calls": 20,
+            "pool_address": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "pool_name": "test-dex · TEST/ETH",
+            "criteria": {
+              "top10_percent": null,
+              "large_transfer_amount": null,
+              "liquidity_drop_percent": null,
+              "volume_drop_percent": null,
+              "comparison_hours": 24
+            },
+            "require_volume": true,
+            "source_run_id": "69fa28cf6e694f239c0bc577a50ad232",
+            "sample_count": 13
+          },
+          "report": {
+            "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "chain_id": 1,
+            "as_of": "2026-11-19T03:55:53.773673Z",
+            "status": "판정 불가",
+            "observed_signals": [],
+            "rationale": [
+              {
+                "name": "상위 보유자 집중도",
+                "status": "판정 불가",
+                "value": {
+                  "observed_percent": "10.00",
+                  "holders": [
+                    {
+                      "address": "0x0000000000000000000000000000000000000000",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000001",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000002",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000003",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000004",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000005",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000006",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000007",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000008",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000009",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    }
+                  ],
+                  "complete": true,
+                  "source": "GoPlus",
+                  "queried_at": "2026-11-18T03:00:00+00:00"
+                },
+                "criterion": "관찰 기준 미지정",
+                "limitations": [
+                  "상위 주소 집중도의 사용자 지정 관찰 기준이 없습니다.",
+                  "LP·거래소·소각 주소를 임의로 제외하지 않은 원본 주소 기준입니다. 주소 수는 실제 운영 주체 수가 아닙니다."
+                ]
+              },
+              {
+                "name": "최근 24시간 대량 전송",
+                "status": "판정 불가",
+                "value": {
+                  "window_start": "2026-11-17T03:00:00+00:00",
+                  "window_end": "2026-11-18T03:00:00+00:00",
+                  "complete": true,
+                  "observed_transfer_event_count": 0,
+                  "observed_transaction_count": 0,
+                  "observed_total_amount": "0",
+                  "large_transfer_min_amount": null,
+                  "observed_large_transfer_event_count": null,
+                  "observed_large_transfer_transaction_count": null,
+                  "observed_large_transfer_total_amount": null,
+                  "sample_transfers": []
+                },
+                "criterion": "대량 전송의 토큰 수량 기준이 지정되지 않아 대량 여부를 평가할 수 없습니다.",
+                "limitations": [
+                  "large_transfer_min_amount가 지정되지 않았습니다."
+                ]
+              },
+              {
+                "name": "거래량 또는 유동성 급감",
+                "status": "판정 불가",
+                "value": {
+                  "pool_address": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                  "source": "DEX Screener",
+                  "current_liquidity_usd": "500",
+                  "current_volume_h24": "1000",
+                  "baseline": null,
+                  "comparison_hours": 24,
+                  "baseline_target_at": "2026-11-18T03:55:53.773673+00:00",
+                  "baseline_tolerance_seconds": 3600,
+                  "actual_comparison_seconds": null,
+                  "liquidity_drop_percent": null,
+                  "volume_drop_percent": null
+                },
+                "criterion": "24시간 전 동일 풀과 비교. 관찰 기준 미지정.",
+                "limitations": [
+                  "선택한 한 풀의 관찰 값이며 토큰의 전체 DEX 유동성을 의미하지 않습니다.",
+                  "동일 토큰·풀의 24시간 전 비교 시점부터 이전 3600초 이내 자료가 없습니다. 급감을 확정하지 않습니다.",
+                  "비교 시점 오차는 요청 기간의 5%, 최대 1시간입니다. 실제 비교 간격과 과거 조회 시각을 근거 값에 기록합니다.",
+                  "거래량은 두 조회 시점의 최근 24시간 이동 합계 비교입니다. 조회 간격이 24시간 미만이면 집계 구간이 겹칩니다.",
+                  "달러 표시 유동성 감소는 가격 변동의 영향도 받으므로 실제 인출로 단정하지 않습니다.",
+                  "거래량·유동성 감소의 사용자 지정 관찰 기준이 없습니다."
+                ]
+              },
+              {
+                "name": "컨트랙트 권한 집중",
+                "status": "판정 불가",
+                "value": {
+                  "provider": "GoPlus",
+                  "owner_address": null,
+                  "owner_address_known": false,
+                  "provider_flags": {
+                    "is_mintable": null,
+                    "is_proxy": true
+                  },
+                  "goplus_queried_at": "2026-11-18T03:00:00+00:00"
+                },
+                "criterion": "실제 관리·민팅·일시정지·업그레이드 권한과 권한 보유 주소 확인 필요. 소스 검증만으로 확정 불가.",
+                "limitations": [
+                  "GoPlus의 owner·기능 정보와 Etherscan 소스 메타데이터를 확인한 범위입니다.",
+                  "실제 역할 보유자·멀티시그·프록시 구현체 전체 권한을 검증하지 않아 권한 집중은 판정 불가입니다.",
+                  "GoPlus 누락 항목: is_mintable"
+                ]
+              }
+            ],
+            "data_limitations": [
+              "상위 주소 집중도의 사용자 지정 관찰 기준이 없습니다.",
+              "LP·거래소·소각 주소를 임의로 제외하지 않은 원본 주소 기준입니다. 주소 수는 실제 운영 주체 수가 아닙니다.",
+              "large_transfer_min_amount가 지정되지 않았습니다.",
+              "선택한 한 풀의 관찰 값이며 토큰의 전체 DEX 유동성을 의미하지 않습니다.",
+              "동일 토큰·풀의 24시간 전 비교 시점부터 이전 3600초 이내 자료가 없습니다. 급감을 확정하지 않습니다.",
+              "비교 시점 오차는 요청 기간의 5%, 최대 1시간입니다. 실제 비교 간격과 과거 조회 시각을 근거 값에 기록합니다.",
+              "거래량은 두 조회 시점의 최근 24시간 이동 합계 비교입니다. 조회 간격이 24시간 미만이면 집계 구간이 겹칩니다.",
+              "달러 표시 유동성 감소는 가격 변동의 영향도 받으므로 실제 인출로 단정하지 않습니다.",
+              "거래량·유동성 감소의 사용자 지정 관찰 기준이 없습니다.",
+              "GoPlus의 owner·기능 정보와 Etherscan 소스 메타데이터를 확인한 범위입니다.",
+              "실제 역할 보유자·멀티시그·프록시 구현체 전체 권한을 검증하지 않아 권한 집중은 판정 불가입니다.",
+              "GoPlus 누락 항목: is_mintable",
+              "출처별 조회·인덱싱 시점이 다르며 동일 블록의 스냅샷이 아닙니다.",
+              "현재 풀·권한 정보와 최근 24시간 전송 조회 결과입니다. 계획에 지정한 미래 날짜의 상태를 이미 확인한 결과가 아닙니다."
+            ],
+            "notice": "이 결과는 투자 조언이나 범죄·사기 판단이 아닌 공개 데이터 기반 참고 정보입니다.",
+            "source": "Etherscan · GoPlus · DEX Screener"
+          },
+          "notice": "공개 데이터 기반 참고 정보이며 투자 조언이나 범죄·사기 판단이 아닙니다.",
+          "architecture": "baseline",
+          "excluded_candidates": [],
+          "worker_requests": [],
+          "answer": "관찰 계획의 데이터·조회 횟수 조건을 충족했습니다. 10분 간격으로 13회 점검하는 계획입니다. 재계획 1회. 토큰 관찰 상태는 '판정 불가'입니다. 계획을 저장하면 직접 점검을 실행할 수 있습니다.",
+          "execution_scope": "저장된 계획은 수동 점검용입니다. 자동 감시·알림이 실행 중이라는 의미가 아닙니다.",
+          "tool_failures": [],
+          "execution_audit": {
+            "status": "이상 없음",
+            "findings": [],
+            "replan_count": 1,
+            "replan_threshold": 3,
+            "evidence_event_ids": [
+              5,
+              8,
+              10,
+              12,
+              22
+            ],
+            "diagnosis": null,
+            "diagnosis_error": null,
+            "llm_calls": 0,
+            "checked_at": "2026-11-19T03:55:53.795941+00:00"
+          },
+          "agent_llm_calls": {
+            "Planner": 2,
+            "Worker": 0,
+            "LoggingAgent": 0
+          }
+        },
+        "created_at": "2026-11-19T03:55:53.595615+00:00",
+        "updated_at": "2026-11-19T03:55:53.801295+00:00"
+      },
+      "events": [
+        {
+          "id": 1,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "stage_enter",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:53.606126+00:00",
+          "payload": {}
+        },
+        {
+          "id": 2,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "decision",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:53.613024+00:00",
+          "payload": {
+            "intent": "plan",
+            "reason": "모의 구조 비교 요청",
+            "conditions": {
+              "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "starts_at": "2026-11-19T14:00:00+09:00",
+              "ends_at": "2026-11-19T16:00:00+09:00",
+              "interval_minutes": 5,
+              "allowed_intervals": [
+                10
+              ],
+              "max_liquidity_calls": 20,
+              "preferred_pool": null,
+              "require_volume": true,
+              "criteria": {
+                "top10_percent": null,
+                "large_transfer_amount": null,
+                "liquidity_drop_percent": null,
+                "volume_drop_percent": null,
+                "comparison_hours": 24
+              },
+              "check_calendar": false,
+              "saved_plan_id": null
+            },
+            "llm_used": true
+          }
+        },
+        {
+          "id": 3,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "stage_exit",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:53.619097+00:00",
+          "payload": {
+            "duration_ms": 7
+          }
+        },
+        {
+          "id": 4,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "stage_enter",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:53.624138+00:00",
+          "payload": {}
+        },
+        {
+          "id": 5,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "decision",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:53.629761+00:00",
+          "payload": {
+            "reason": "요청에 필요한 도구와 호출 순서를 확정했습니다.",
+            "tools": [
+              "find_token_pools",
+              "get_token_security",
+              "get_token_transfers"
+            ],
+            "llm_used": true
+          }
+        },
+        {
+          "id": 6,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "stage_exit",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:53.635767+00:00",
+          "payload": {
+            "duration_ms": 7
+          }
+        },
+        {
+          "id": 7,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "stage_enter",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:53.640901+00:00",
+          "payload": {}
+        },
+        {
+          "id": 8,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "tool_request",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:53.645984+00:00",
+          "payload": {
+            "tool": "find_token_pools",
+            "arguments": {
+              "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "argument_source": "user_conditions",
+            "task_id": "r0-t0",
+            "attempt": 0
+          }
+        },
+        {
+          "id": 9,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "tool_response",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:53.650011+00:00",
+          "payload": {
+            "tool": "find_token_pools",
+            "task_id": "r0-t0",
+            "attempt": 0,
+            "duration_ms": 0,
+            "summary": {
+              "provider": "DEX Screener",
+              "ok": true,
+              "pools_count": 1
+            },
+            "response_url": "/api/runs/69fa28cf6e694f239c0bc577a50ad232/outputs/find_token_pools?event_id=9"
+          }
+        },
+        {
+          "id": 10,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "tool_request",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:53.656011+00:00",
+          "payload": {
+            "tool": "get_token_security",
+            "arguments": {
+              "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "argument_source": "find_token_pools.data.token_address",
+            "task_id": "r0-t1",
+            "attempt": 0
+          }
+        },
+        {
+          "id": 11,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "tool_response",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:53.661035+00:00",
+          "payload": {
+            "tool": "get_token_security",
+            "task_id": "r0-t1",
+            "attempt": 0,
+            "duration_ms": 0,
+            "summary": {
+              "provider": "GoPlus",
+              "ok": true,
+              "holders_count": 10,
+              "holders_complete": true
+            },
+            "response_url": "/api/runs/69fa28cf6e694f239c0bc577a50ad232/outputs/get_token_security?event_id=11"
+          }
+        },
+        {
+          "id": 12,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "tool_request",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:53.666021+00:00",
+          "payload": {
+            "tool": "get_token_transfers",
+            "arguments": {
+              "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "hours": 24
+            },
+            "argument_source": "find_token_pools.data.token_address",
+            "task_id": "r0-t2",
+            "attempt": 0
+          }
+        },
+        {
+          "id": 13,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "tool_response",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:53.671205+00:00",
+          "payload": {
+            "tool": "get_token_transfers",
+            "task_id": "r0-t2",
+            "attempt": 0,
+            "duration_ms": 0,
+            "summary": {
+              "provider": "Etherscan",
+              "ok": true,
+              "transfers_count": 0,
+              "complete": true
+            },
+            "response_url": "/api/runs/69fa28cf6e694f239c0bc577a50ad232/outputs/get_token_transfers?event_id=13"
+          }
+        },
+        {
+          "id": 14,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "stage_exit",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:53.675203+00:00",
+          "payload": {
+            "duration_ms": 30
+          }
+        },
+        {
+          "id": 15,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "stage_enter",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:53.680861+00:00",
+          "payload": {}
+        },
+        {
+          "id": 16,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "decision",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:53.685965+00:00",
+          "payload": {
+            "checks": [
+              {
+                "name": "풀 데이터",
+                "passed": true,
+                "actual": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "reason": "유동성과 요청한 거래량 정보의 존재 여부. 값 0과 누락을 구분합니다."
+              },
+              {
+                "name": "유동성 조회 횟수",
+                "passed": false,
+                "actual": 25,
+                "maximum": 20,
+                "interval_minutes": 5,
+                "minimum_interval_minutes": 7,
+                "reason": "floor((종료-시작)/주기)+1. 상한 N회에 필요한 정수 분 주기는 floor(관찰 초/(60*N))+1 이상입니다."
+              }
+            ],
+            "reason": "사용자가 허용한 대안을 검토합니다."
+          }
+        },
+        {
+          "id": 17,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "stage_exit",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:53.690985+00:00",
+          "payload": {
+            "duration_ms": 5
+          }
+        },
+        {
+          "id": 18,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "stage_enter",
+          "stage": "replan",
+          "timestamp": "2026-11-19T03:55:53.694983+00:00",
+          "payload": {}
+        },
+        {
+          "id": 19,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "replan",
+          "stage": "replan",
+          "timestamp": "2026-11-19T03:55:53.700351+00:00",
+          "payload": {
+            "attempt": 1,
+            "changes": {
+              "interval": 10
+            },
+            "reason": "명시적으로 허용한 주기 또는 동일 토큰의 다른 풀로 관찰 계획을 다시 구성합니다."
+          }
+        },
+        {
+          "id": 20,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "stage_exit",
+          "stage": "replan",
+          "timestamp": "2026-11-19T03:55:53.705351+00:00",
+          "payload": {
+            "duration_ms": 5
+          }
+        },
+        {
+          "id": 21,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "stage_enter",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:53.710866+00:00",
+          "payload": {}
+        },
+        {
+          "id": 22,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "decision",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:53.715857+00:00",
+          "payload": {
+            "reason": "재계획에서는 이미 확보한 Tool 결과를 재사용합니다.",
+            "tools": [
+              "find_token_pools",
+              "get_token_security",
+              "get_token_transfers"
+            ]
+          }
+        },
+        {
+          "id": 23,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "stage_exit",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:53.721866+00:00",
+          "payload": {
+            "duration_ms": 6
+          }
+        },
+        {
+          "id": 24,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "stage_enter",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:53.726906+00:00",
+          "payload": {}
+        },
+        {
+          "id": 25,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "tool_cached",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:53.731356+00:00",
+          "payload": {
+            "tool": "find_token_pools",
+            "reason": "동일 입력의 기존 결과 재사용"
+          }
+        },
+        {
+          "id": 26,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "tool_cached",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:53.736357+00:00",
+          "payload": {
+            "tool": "get_token_security",
+            "reason": "동일 입력의 기존 결과 재사용"
+          }
+        },
+        {
+          "id": 27,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "tool_cached",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:53.742220+00:00",
+          "payload": {
+            "tool": "get_token_transfers",
+            "reason": "동일 입력의 기존 결과 재사용"
+          }
+        },
+        {
+          "id": 28,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "stage_exit",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:53.747558+00:00",
+          "payload": {
+            "duration_ms": 16
+          }
+        },
+        {
+          "id": 29,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "stage_enter",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:53.753077+00:00",
+          "payload": {}
+        },
+        {
+          "id": 30,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "decision",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:53.758585+00:00",
+          "payload": {
+            "checks": [
+              {
+                "name": "풀 데이터",
+                "passed": true,
+                "actual": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "reason": "유동성과 요청한 거래량 정보의 존재 여부. 값 0과 누락을 구분합니다."
+              },
+              {
+                "name": "유동성 조회 횟수",
+                "passed": true,
+                "actual": 13,
+                "maximum": 20,
+                "interval_minutes": 10,
+                "minimum_interval_minutes": 7,
+                "reason": "floor((종료-시작)/주기)+1. 상한 N회에 필요한 정수 분 주기는 floor(관찰 초/(60*N))+1 이상입니다."
+              }
+            ],
+            "reason": "관찰 계획의 데이터·횟수 조건을 충족했습니다."
+          }
+        },
+        {
+          "id": 31,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "stage_exit",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:53.762687+00:00",
+          "payload": {
+            "duration_ms": 5
+          }
+        },
+        {
+          "id": 32,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "stage_enter",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:53.767696+00:00",
+          "payload": {}
+        },
+        {
+          "id": 33,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "run_completed",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:53.784026+00:00",
+          "payload": {
+            "status": "completed",
+            "replans": 1,
+            "llm_calls": 2
+          }
+        },
+        {
+          "id": 34,
+          "run_id": "69fa28cf6e694f239c0bc577a50ad232",
+          "session_id": "e775ce28d69b4cc78296dc9e1f6e5b7d",
+          "kind": "stage_exit",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:53.789941+00:00",
+          "payload": {
+            "duration_ms": 16
+          }
+        }
+      ]
+    },
+    {
+      "summary": {
+        "scenario": "normal_replan",
+        "architecture": "planner_worker",
+        "worker_llm_enabled": false,
+        "status": "completed",
+        "replans": 1,
+        "llm_calls": 2,
+        "agent_llm_calls": {
+          "Planner": 2,
+          "Worker": 0,
+          "LoggingAgent": 0
+        },
+        "duration_ms": 289.759,
+        "tool_requests": 3,
+        "cache_hits": 3,
+        "worker_recovered": false,
+        "stage_path": [
+          "analyze",
+          "plan",
+          "execute",
+          "verify",
+          "evaluate",
+          "replan",
+          "plan",
+          "execute",
+          "verify",
+          "evaluate",
+          "respond"
+        ]
+      },
+      "run": {
+        "id": "e6b46081aea64385a8923ad7b57d55b2",
+        "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+        "status": "completed",
+        "request": {
+          "message": "구조 비교 테스트 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "session_id": null,
+          "mode": "agent",
+          "intent": "plan",
+          "conditions": null
+        },
+        "result": {
+          "agent_mode": "agent",
+          "intent": "plan",
+          "conditions": {
+            "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "starts_at": "2026-11-19T14:00:00+09:00",
+            "ends_at": "2026-11-19T16:00:00+09:00",
+            "interval_minutes": 5,
+            "allowed_intervals": [
+              10
+            ],
+            "max_liquidity_calls": 20,
+            "preferred_pool": null,
+            "require_volume": true,
+            "criteria": {
+              "top10_percent": null,
+              "large_transfer_amount": null,
+              "liquidity_drop_percent": null,
+              "volume_drop_percent": null,
+              "comparison_hours": 24
+            },
+            "check_calendar": false,
+            "saved_plan_id": null
+          },
+          "replans": 1,
+          "llm_calls": 2,
+          "checks": [
+            {
+              "name": "풀 데이터",
+              "passed": true,
+              "actual": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "reason": "유동성과 요청한 거래량 정보의 존재 여부. 값 0과 누락을 구분합니다."
+            },
+            {
+              "name": "유동성 조회 횟수",
+              "passed": true,
+              "actual": 13,
+              "maximum": 20,
+              "interval_minutes": 10,
+              "minimum_interval_minutes": 7,
+              "reason": "floor((종료-시작)/주기)+1. 상한 N회에 필요한 정수 분 주기는 floor(관찰 초/(60*N))+1 이상입니다."
+            }
+          ],
+          "tools": [
+            "find_token_pools",
+            "get_token_security",
+            "get_token_transfers"
+          ],
+          "plan_draft": {
+            "title": "TEST 관찰 계획",
+            "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "token_symbol": "TEST",
+            "starts_at": "2026-11-19T14:00:00+09:00",
+            "ends_at": "2026-11-19T16:00:00+09:00",
+            "interval_minutes": 10,
+            "max_liquidity_calls": 20,
+            "pool_address": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "pool_name": "test-dex · TEST/ETH",
+            "criteria": {
+              "top10_percent": null,
+              "large_transfer_amount": null,
+              "liquidity_drop_percent": null,
+              "volume_drop_percent": null,
+              "comparison_hours": 24
+            },
+            "require_volume": true,
+            "source_run_id": "e6b46081aea64385a8923ad7b57d55b2",
+            "sample_count": 13
+          },
+          "report": {
+            "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "chain_id": 1,
+            "as_of": "2026-11-19T03:55:54.102461Z",
+            "status": "판정 불가",
+            "observed_signals": [],
+            "rationale": [
+              {
+                "name": "상위 보유자 집중도",
+                "status": "판정 불가",
+                "value": {
+                  "observed_percent": "10.00",
+                  "holders": [
+                    {
+                      "address": "0x0000000000000000000000000000000000000000",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000001",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000002",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000003",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000004",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000005",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000006",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000007",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000008",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000009",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    }
+                  ],
+                  "complete": true,
+                  "source": "GoPlus",
+                  "queried_at": "2026-11-18T03:00:00+00:00"
+                },
+                "criterion": "관찰 기준 미지정",
+                "limitations": [
+                  "상위 주소 집중도의 사용자 지정 관찰 기준이 없습니다.",
+                  "LP·거래소·소각 주소를 임의로 제외하지 않은 원본 주소 기준입니다. 주소 수는 실제 운영 주체 수가 아닙니다."
+                ]
+              },
+              {
+                "name": "최근 24시간 대량 전송",
+                "status": "판정 불가",
+                "value": {
+                  "window_start": "2026-11-17T03:00:00+00:00",
+                  "window_end": "2026-11-18T03:00:00+00:00",
+                  "complete": true,
+                  "observed_transfer_event_count": 0,
+                  "observed_transaction_count": 0,
+                  "observed_total_amount": "0",
+                  "large_transfer_min_amount": null,
+                  "observed_large_transfer_event_count": null,
+                  "observed_large_transfer_transaction_count": null,
+                  "observed_large_transfer_total_amount": null,
+                  "sample_transfers": []
+                },
+                "criterion": "대량 전송의 토큰 수량 기준이 지정되지 않아 대량 여부를 평가할 수 없습니다.",
+                "limitations": [
+                  "large_transfer_min_amount가 지정되지 않았습니다."
+                ]
+              },
+              {
+                "name": "거래량 또는 유동성 급감",
+                "status": "판정 불가",
+                "value": {
+                  "pool_address": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                  "source": "DEX Screener",
+                  "current_liquidity_usd": "500",
+                  "current_volume_h24": "1000",
+                  "baseline": null,
+                  "comparison_hours": 24,
+                  "baseline_target_at": "2026-11-18T03:55:54.102461+00:00",
+                  "baseline_tolerance_seconds": 3600,
+                  "actual_comparison_seconds": null,
+                  "liquidity_drop_percent": null,
+                  "volume_drop_percent": null
+                },
+                "criterion": "24시간 전 동일 풀과 비교. 관찰 기준 미지정.",
+                "limitations": [
+                  "선택한 한 풀의 관찰 값이며 토큰의 전체 DEX 유동성을 의미하지 않습니다.",
+                  "동일 토큰·풀의 24시간 전 비교 시점부터 이전 3600초 이내 자료가 없습니다. 급감을 확정하지 않습니다.",
+                  "비교 시점 오차는 요청 기간의 5%, 최대 1시간입니다. 실제 비교 간격과 과거 조회 시각을 근거 값에 기록합니다.",
+                  "거래량은 두 조회 시점의 최근 24시간 이동 합계 비교입니다. 조회 간격이 24시간 미만이면 집계 구간이 겹칩니다.",
+                  "달러 표시 유동성 감소는 가격 변동의 영향도 받으므로 실제 인출로 단정하지 않습니다.",
+                  "거래량·유동성 감소의 사용자 지정 관찰 기준이 없습니다."
+                ]
+              },
+              {
+                "name": "컨트랙트 권한 집중",
+                "status": "판정 불가",
+                "value": {
+                  "provider": "GoPlus",
+                  "owner_address": null,
+                  "owner_address_known": false,
+                  "provider_flags": {
+                    "is_mintable": null,
+                    "is_proxy": true
+                  },
+                  "goplus_queried_at": "2026-11-18T03:00:00+00:00"
+                },
+                "criterion": "실제 관리·민팅·일시정지·업그레이드 권한과 권한 보유 주소 확인 필요. 소스 검증만으로 확정 불가.",
+                "limitations": [
+                  "GoPlus의 owner·기능 정보와 Etherscan 소스 메타데이터를 확인한 범위입니다.",
+                  "실제 역할 보유자·멀티시그·프록시 구현체 전체 권한을 검증하지 않아 권한 집중은 판정 불가입니다.",
+                  "GoPlus 누락 항목: is_mintable"
+                ]
+              }
+            ],
+            "data_limitations": [
+              "상위 주소 집중도의 사용자 지정 관찰 기준이 없습니다.",
+              "LP·거래소·소각 주소를 임의로 제외하지 않은 원본 주소 기준입니다. 주소 수는 실제 운영 주체 수가 아닙니다.",
+              "large_transfer_min_amount가 지정되지 않았습니다.",
+              "선택한 한 풀의 관찰 값이며 토큰의 전체 DEX 유동성을 의미하지 않습니다.",
+              "동일 토큰·풀의 24시간 전 비교 시점부터 이전 3600초 이내 자료가 없습니다. 급감을 확정하지 않습니다.",
+              "비교 시점 오차는 요청 기간의 5%, 최대 1시간입니다. 실제 비교 간격과 과거 조회 시각을 근거 값에 기록합니다.",
+              "거래량은 두 조회 시점의 최근 24시간 이동 합계 비교입니다. 조회 간격이 24시간 미만이면 집계 구간이 겹칩니다.",
+              "달러 표시 유동성 감소는 가격 변동의 영향도 받으므로 실제 인출로 단정하지 않습니다.",
+              "거래량·유동성 감소의 사용자 지정 관찰 기준이 없습니다.",
+              "GoPlus의 owner·기능 정보와 Etherscan 소스 메타데이터를 확인한 범위입니다.",
+              "실제 역할 보유자·멀티시그·프록시 구현체 전체 권한을 검증하지 않아 권한 집중은 판정 불가입니다.",
+              "GoPlus 누락 항목: is_mintable",
+              "출처별 조회·인덱싱 시점이 다르며 동일 블록의 스냅샷이 아닙니다.",
+              "현재 풀·권한 정보와 최근 24시간 전송 조회 결과입니다. 계획에 지정한 미래 날짜의 상태를 이미 확인한 결과가 아닙니다."
+            ],
+            "notice": "이 결과는 투자 조언이나 범죄·사기 판단이 아닌 공개 데이터 기반 참고 정보입니다.",
+            "source": "Etherscan · GoPlus · DEX Screener"
+          },
+          "notice": "공개 데이터 기반 참고 정보이며 투자 조언이나 범죄·사기 판단이 아닙니다.",
+          "architecture": "planner_worker",
+          "excluded_candidates": [],
+          "worker_requests": [],
+          "answer": "관찰 계획의 데이터·조회 횟수 조건을 충족했습니다. 10분 간격으로 13회 점검하는 계획입니다. 재계획 1회. 토큰 관찰 상태는 '판정 불가'입니다. 계획을 저장하면 직접 점검을 실행할 수 있습니다.",
+          "execution_scope": "저장된 계획은 수동 점검용입니다. 자동 감시·알림이 실행 중이라는 의미가 아닙니다.",
+          "tool_failures": [],
+          "execution_audit": {
+            "status": "이상 없음",
+            "findings": [],
+            "replan_count": 1,
+            "replan_threshold": 3,
+            "evidence_event_ids": [
+              5,
+              6,
+              9,
+              12,
+              15,
+              29,
+              30
+            ],
+            "diagnosis": null,
+            "diagnosis_error": null,
+            "llm_calls": 0,
+            "checked_at": "2026-11-19T03:55:54.126656+00:00"
+          },
+          "agent_llm_calls": {
+            "Planner": 2,
+            "Worker": 0,
+            "LoggingAgent": 0
+          }
+        },
+        "created_at": "2026-11-19T03:55:53.841265+00:00",
+        "updated_at": "2026-11-19T03:55:54.131486+00:00"
+      },
+      "events": [
+        {
+          "id": 1,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "stage_enter",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:53.851772+00:00",
+          "payload": {}
+        },
+        {
+          "id": 2,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "decision",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:53.858678+00:00",
+          "payload": {
+            "intent": "plan",
+            "reason": "모의 구조 비교 요청",
+            "conditions": {
+              "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "starts_at": "2026-11-19T14:00:00+09:00",
+              "ends_at": "2026-11-19T16:00:00+09:00",
+              "interval_minutes": 5,
+              "allowed_intervals": [
+                10
+              ],
+              "max_liquidity_calls": 20,
+              "preferred_pool": null,
+              "require_volume": true,
+              "criteria": {
+                "top10_percent": null,
+                "large_transfer_amount": null,
+                "liquidity_drop_percent": null,
+                "volume_drop_percent": null,
+                "comparison_hours": 24
+              },
+              "check_calendar": false,
+              "saved_plan_id": null
+            },
+            "llm_used": true
+          }
+        },
+        {
+          "id": 3,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "stage_exit",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:53.864002+00:00",
+          "payload": {
+            "duration_ms": 6
+          }
+        },
+        {
+          "id": 4,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "stage_enter",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:53.869207+00:00",
+          "payload": {}
+        },
+        {
+          "id": 5,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "decision",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:53.874210+00:00",
+          "payload": {
+            "reason": "요청에 필요한 도구와 호출 순서를 확정했습니다.",
+            "tools": [
+              "find_token_pools",
+              "get_token_security",
+              "get_token_transfers"
+            ],
+            "llm_used": true
+          }
+        },
+        {
+          "id": 6,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "agent_message",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:53.879419+00:00",
+          "payload": {
+            "sender": "Planner",
+            "recipient": "Worker",
+            "message_type": "task_list",
+            "message": {
+              "revision": 0,
+              "tasks": [
+                {
+                  "id": "r0-t0",
+                  "tool": "find_token_pools",
+                  "arguments": {
+                    "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  "fixed_arguments": {
+                    "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  "depends_on": []
+                },
+                {
+                  "id": "r0-t1",
+                  "tool": "get_token_security",
+                  "arguments": {
+                    "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  "fixed_arguments": {
+                    "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  "depends_on": [
+                    "r0-t0"
+                  ]
+                },
+                {
+                  "id": "r0-t2",
+                  "tool": "get_token_transfers",
+                  "arguments": {
+                    "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "hours": 24
+                  },
+                  "fixed_arguments": {
+                    "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "hours": 24
+                  },
+                  "depends_on": [
+                    "r0-t0"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": 7,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "stage_exit",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:53.884519+00:00",
+          "payload": {
+            "duration_ms": 10
+          }
+        },
+        {
+          "id": 8,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "stage_enter",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:53.890023+00:00",
+          "payload": {}
+        },
+        {
+          "id": 9,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "tool_request",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:53.894027+00:00",
+          "payload": {
+            "tool": "find_token_pools",
+            "arguments": {
+              "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "argument_source": "user_conditions",
+            "task_id": "r0-t0",
+            "attempt": 0
+          }
+        },
+        {
+          "id": 10,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "tool_response",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:53.899055+00:00",
+          "payload": {
+            "tool": "find_token_pools",
+            "task_id": "r0-t0",
+            "attempt": 0,
+            "duration_ms": 0,
+            "summary": {
+              "provider": "DEX Screener",
+              "ok": true,
+              "pools_count": 1
+            },
+            "response_url": "/api/runs/e6b46081aea64385a8923ad7b57d55b2/outputs/find_token_pools?event_id=10"
+          }
+        },
+        {
+          "id": 11,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "agent_message",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:53.904094+00:00",
+          "payload": {
+            "sender": "Worker",
+            "recipient": "Planner",
+            "message_type": "work_result",
+            "message": {
+              "task_id": "r0-t0",
+              "tool": "find_token_pools",
+              "response": {
+                "ok": true,
+                "error": null
+              },
+              "arguments": {
+                "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "attempts": 1,
+              "llm_calls": 0,
+              "request_replan": false,
+              "reason": ""
+            }
+          }
+        },
+        {
+          "id": 12,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "tool_request",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:53.909623+00:00",
+          "payload": {
+            "tool": "get_token_security",
+            "arguments": {
+              "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "argument_source": "find_token_pools.data.token_address",
+            "task_id": "r0-t1",
+            "attempt": 0
+          }
+        },
+        {
+          "id": 13,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "tool_response",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:53.914619+00:00",
+          "payload": {
+            "tool": "get_token_security",
+            "task_id": "r0-t1",
+            "attempt": 0,
+            "duration_ms": 0,
+            "summary": {
+              "provider": "GoPlus",
+              "ok": true,
+              "holders_count": 10,
+              "holders_complete": true
+            },
+            "response_url": "/api/runs/e6b46081aea64385a8923ad7b57d55b2/outputs/get_token_security?event_id=13"
+          }
+        },
+        {
+          "id": 14,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "agent_message",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:53.919765+00:00",
+          "payload": {
+            "sender": "Worker",
+            "recipient": "Planner",
+            "message_type": "work_result",
+            "message": {
+              "task_id": "r0-t1",
+              "tool": "get_token_security",
+              "response": {
+                "ok": true,
+                "error": null
+              },
+              "arguments": {
+                "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "attempts": 1,
+              "llm_calls": 0,
+              "request_replan": false,
+              "reason": ""
+            }
+          }
+        },
+        {
+          "id": 15,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "tool_request",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:53.925272+00:00",
+          "payload": {
+            "tool": "get_token_transfers",
+            "arguments": {
+              "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "hours": 24
+            },
+            "argument_source": "find_token_pools.data.token_address",
+            "task_id": "r0-t2",
+            "attempt": 0
+          }
+        },
+        {
+          "id": 16,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "tool_response",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:53.929794+00:00",
+          "payload": {
+            "tool": "get_token_transfers",
+            "task_id": "r0-t2",
+            "attempt": 0,
+            "duration_ms": 0,
+            "summary": {
+              "provider": "Etherscan",
+              "ok": true,
+              "transfers_count": 0,
+              "complete": true
+            },
+            "response_url": "/api/runs/e6b46081aea64385a8923ad7b57d55b2/outputs/get_token_transfers?event_id=16"
+          }
+        },
+        {
+          "id": 17,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "agent_message",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:53.934793+00:00",
+          "payload": {
+            "sender": "Worker",
+            "recipient": "Planner",
+            "message_type": "work_result",
+            "message": {
+              "task_id": "r0-t2",
+              "tool": "get_token_transfers",
+              "response": {
+                "ok": true,
+                "error": null
+              },
+              "arguments": {
+                "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "hours": 24
+              },
+              "attempts": 1,
+              "llm_calls": 0,
+              "request_replan": false,
+              "reason": ""
+            }
+          }
+        },
+        {
+          "id": 18,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "stage_exit",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:53.940145+00:00",
+          "payload": {
+            "duration_ms": 46
+          }
+        },
+        {
+          "id": 19,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "stage_enter",
+          "stage": "verify",
+          "timestamp": "2026-11-19T03:55:53.945143+00:00",
+          "payload": {}
+        },
+        {
+          "id": 20,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "agent_message",
+          "stage": "verify",
+          "timestamp": "2026-11-19T03:55:53.958159+00:00",
+          "payload": {
+            "sender": "LoggingAgent",
+            "recipient": "Planner",
+            "message_type": "verification",
+            "message": {
+              "status": "이상 없음",
+              "findings": [],
+              "replan_count": 0,
+              "replan_threshold": 3,
+              "evidence_event_ids": [
+                5,
+                6,
+                9,
+                12,
+                15
+              ],
+              "diagnosis": null,
+              "diagnosis_error": null,
+              "llm_calls": 0,
+              "checked_at": "2026-11-19T03:55:53.953661+00:00"
+            }
+          }
+        },
+        {
+          "id": 21,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "stage_exit",
+          "stage": "verify",
+          "timestamp": "2026-11-19T03:55:53.962160+00:00",
+          "payload": {
+            "duration_ms": 11
+          }
+        },
+        {
+          "id": 22,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "stage_enter",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:53.967671+00:00",
+          "payload": {}
+        },
+        {
+          "id": 23,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "decision",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:53.972676+00:00",
+          "payload": {
+            "checks": [
+              {
+                "name": "풀 데이터",
+                "passed": true,
+                "actual": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "reason": "유동성과 요청한 거래량 정보의 존재 여부. 값 0과 누락을 구분합니다."
+              },
+              {
+                "name": "유동성 조회 횟수",
+                "passed": false,
+                "actual": 25,
+                "maximum": 20,
+                "interval_minutes": 5,
+                "minimum_interval_minutes": 7,
+                "reason": "floor((종료-시작)/주기)+1. 상한 N회에 필요한 정수 분 주기는 floor(관찰 초/(60*N))+1 이상입니다."
+              }
+            ],
+            "reason": "사용자가 허용한 대안을 검토합니다."
+          }
+        },
+        {
+          "id": 24,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "stage_exit",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:53.977736+00:00",
+          "payload": {
+            "duration_ms": 5
+          }
+        },
+        {
+          "id": 25,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "stage_enter",
+          "stage": "replan",
+          "timestamp": "2026-11-19T03:55:53.982739+00:00",
+          "payload": {}
+        },
+        {
+          "id": 26,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "replan",
+          "stage": "replan",
+          "timestamp": "2026-11-19T03:55:53.987739+00:00",
+          "payload": {
+            "attempt": 1,
+            "changes": {
+              "interval": 10
+            },
+            "reason": "명시적으로 허용한 주기 또는 동일 토큰의 다른 풀로 관찰 계획을 다시 구성합니다."
+          }
+        },
+        {
+          "id": 27,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "stage_exit",
+          "stage": "replan",
+          "timestamp": "2026-11-19T03:55:53.993170+00:00",
+          "payload": {
+            "duration_ms": 5
+          }
+        },
+        {
+          "id": 28,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "stage_enter",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:53.997677+00:00",
+          "payload": {}
+        },
+        {
+          "id": 29,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "decision",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:54.003683+00:00",
+          "payload": {
+            "reason": "재계획에서는 이미 확보한 Tool 결과를 재사용합니다.",
+            "tools": [
+              "find_token_pools",
+              "get_token_security",
+              "get_token_transfers"
+            ]
+          }
+        },
+        {
+          "id": 30,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "agent_message",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:54.008712+00:00",
+          "payload": {
+            "sender": "Planner",
+            "recipient": "Worker",
+            "message_type": "task_list",
+            "message": {
+              "revision": 1,
+              "tasks": [
+                {
+                  "id": "r1-t0",
+                  "tool": "find_token_pools",
+                  "arguments": {
+                    "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  "fixed_arguments": {
+                    "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  "depends_on": []
+                },
+                {
+                  "id": "r1-t1",
+                  "tool": "get_token_security",
+                  "arguments": {
+                    "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  "fixed_arguments": {
+                    "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  "depends_on": [
+                    "r1-t0"
+                  ]
+                },
+                {
+                  "id": "r1-t2",
+                  "tool": "get_token_transfers",
+                  "arguments": {
+                    "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "hours": 24
+                  },
+                  "fixed_arguments": {
+                    "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "hours": 24
+                  },
+                  "depends_on": [
+                    "r1-t0"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": 31,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "stage_exit",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:54.013187+00:00",
+          "payload": {
+            "duration_ms": 9
+          }
+        },
+        {
+          "id": 32,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "stage_enter",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.019047+00:00",
+          "payload": {}
+        },
+        {
+          "id": 33,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "tool_cached",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.024049+00:00",
+          "payload": {
+            "tool": "find_token_pools",
+            "reason": "동일 입력의 기존 결과 재사용"
+          }
+        },
+        {
+          "id": 34,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "tool_cached",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.029081+00:00",
+          "payload": {
+            "tool": "get_token_security",
+            "reason": "동일 입력의 기존 결과 재사용"
+          }
+        },
+        {
+          "id": 35,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "tool_cached",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.034695+00:00",
+          "payload": {
+            "tool": "get_token_transfers",
+            "reason": "동일 입력의 기존 결과 재사용"
+          }
+        },
+        {
+          "id": 36,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "stage_exit",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.039649+00:00",
+          "payload": {
+            "duration_ms": 15
+          }
+        },
+        {
+          "id": 37,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "stage_enter",
+          "stage": "verify",
+          "timestamp": "2026-11-19T03:55:54.044649+00:00",
+          "payload": {}
+        },
+        {
+          "id": 38,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "agent_message",
+          "stage": "verify",
+          "timestamp": "2026-11-19T03:55:54.055960+00:00",
+          "payload": {
+            "sender": "LoggingAgent",
+            "recipient": "Planner",
+            "message_type": "verification",
+            "message": {
+              "status": "이상 없음",
+              "findings": [],
+              "replan_count": 1,
+              "replan_threshold": 3,
+              "evidence_event_ids": [
+                5,
+                6,
+                9,
+                12,
+                15,
+                29,
+                30
+              ],
+              "diagnosis": null,
+              "diagnosis_error": null,
+              "llm_calls": 0,
+              "checked_at": "2026-11-19T03:55:54.050960+00:00"
+            }
+          }
+        },
+        {
+          "id": 39,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "stage_exit",
+          "stage": "verify",
+          "timestamp": "2026-11-19T03:55:54.060136+00:00",
+          "payload": {
+            "duration_ms": 11
+          }
+        },
+        {
+          "id": 40,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "stage_enter",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:54.076249+00:00",
+          "payload": {}
+        },
+        {
+          "id": 41,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "decision",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:54.086755+00:00",
+          "payload": {
+            "checks": [
+              {
+                "name": "풀 데이터",
+                "passed": true,
+                "actual": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "reason": "유동성과 요청한 거래량 정보의 존재 여부. 값 0과 누락을 구분합니다."
+              },
+              {
+                "name": "유동성 조회 횟수",
+                "passed": true,
+                "actual": 13,
+                "maximum": 20,
+                "interval_minutes": 10,
+                "minimum_interval_minutes": 7,
+                "reason": "floor((종료-시작)/주기)+1. 상한 N회에 필요한 정수 분 주기는 floor(관찰 초/(60*N))+1 이상입니다."
+              }
+            ],
+            "reason": "관찰 계획의 데이터·횟수 조건을 충족했습니다."
+          }
+        },
+        {
+          "id": 42,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "stage_exit",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:54.091945+00:00",
+          "payload": {
+            "duration_ms": 5
+          }
+        },
+        {
+          "id": 43,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "stage_enter",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:54.096946+00:00",
+          "payload": {}
+        },
+        {
+          "id": 44,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "run_completed",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:54.114134+00:00",
+          "payload": {
+            "status": "completed",
+            "replans": 1,
+            "llm_calls": 2
+          }
+        },
+        {
+          "id": 45,
+          "run_id": "e6b46081aea64385a8923ad7b57d55b2",
+          "session_id": "8fc8b6d819e44ac7bf5d3ac3c889cbb6",
+          "kind": "stage_exit",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:54.119661+00:00",
+          "payload": {
+            "duration_ms": 17
+          }
+        }
+      ]
+    },
+    {
+      "summary": {
+        "scenario": "normal_replan",
+        "architecture": "planner_worker",
+        "worker_llm_enabled": true,
+        "status": "completed",
+        "replans": 1,
+        "llm_calls": 2,
+        "agent_llm_calls": {
+          "Planner": 2,
+          "Worker": 0,
+          "LoggingAgent": 0
+        },
+        "duration_ms": 295.105,
+        "tool_requests": 3,
+        "cache_hits": 3,
+        "worker_recovered": false,
+        "stage_path": [
+          "analyze",
+          "plan",
+          "execute",
+          "verify",
+          "evaluate",
+          "replan",
+          "plan",
+          "execute",
+          "verify",
+          "evaluate",
+          "respond"
+        ]
+      },
+      "run": {
+        "id": "ef57d456fb894fdc9078bd3b19b34c4f",
+        "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+        "status": "completed",
+        "request": {
+          "message": "구조 비교 테스트 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "session_id": null,
+          "mode": "agent",
+          "intent": "plan",
+          "conditions": null
+        },
+        "result": {
+          "agent_mode": "agent",
+          "intent": "plan",
+          "conditions": {
+            "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "starts_at": "2026-11-19T14:00:00+09:00",
+            "ends_at": "2026-11-19T16:00:00+09:00",
+            "interval_minutes": 5,
+            "allowed_intervals": [
+              10
+            ],
+            "max_liquidity_calls": 20,
+            "preferred_pool": null,
+            "require_volume": true,
+            "criteria": {
+              "top10_percent": null,
+              "large_transfer_amount": null,
+              "liquidity_drop_percent": null,
+              "volume_drop_percent": null,
+              "comparison_hours": 24
+            },
+            "check_calendar": false,
+            "saved_plan_id": null
+          },
+          "replans": 1,
+          "llm_calls": 2,
+          "checks": [
+            {
+              "name": "풀 데이터",
+              "passed": true,
+              "actual": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "reason": "유동성과 요청한 거래량 정보의 존재 여부. 값 0과 누락을 구분합니다."
+            },
+            {
+              "name": "유동성 조회 횟수",
+              "passed": true,
+              "actual": 13,
+              "maximum": 20,
+              "interval_minutes": 10,
+              "minimum_interval_minutes": 7,
+              "reason": "floor((종료-시작)/주기)+1. 상한 N회에 필요한 정수 분 주기는 floor(관찰 초/(60*N))+1 이상입니다."
+            }
+          ],
+          "tools": [
+            "find_token_pools",
+            "get_token_security",
+            "get_token_transfers"
+          ],
+          "plan_draft": {
+            "title": "TEST 관찰 계획",
+            "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "token_symbol": "TEST",
+            "starts_at": "2026-11-19T14:00:00+09:00",
+            "ends_at": "2026-11-19T16:00:00+09:00",
+            "interval_minutes": 10,
+            "max_liquidity_calls": 20,
+            "pool_address": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "pool_name": "test-dex · TEST/ETH",
+            "criteria": {
+              "top10_percent": null,
+              "large_transfer_amount": null,
+              "liquidity_drop_percent": null,
+              "volume_drop_percent": null,
+              "comparison_hours": 24
+            },
+            "require_volume": true,
+            "source_run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+            "sample_count": 13
+          },
+          "report": {
+            "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "chain_id": 1,
+            "as_of": "2026-11-19T03:55:54.429601Z",
+            "status": "판정 불가",
+            "observed_signals": [],
+            "rationale": [
+              {
+                "name": "상위 보유자 집중도",
+                "status": "판정 불가",
+                "value": {
+                  "observed_percent": "10.00",
+                  "holders": [
+                    {
+                      "address": "0x0000000000000000000000000000000000000000",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000001",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000002",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000003",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000004",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000005",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000006",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000007",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000008",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    },
+                    {
+                      "address": "0x0000000000000000000000000000000000000009",
+                      "share": "0.01",
+                      "balance": "1",
+                      "tag": "",
+                      "is_contract": false
+                    }
+                  ],
+                  "complete": true,
+                  "source": "GoPlus",
+                  "queried_at": "2026-11-18T03:00:00+00:00"
+                },
+                "criterion": "관찰 기준 미지정",
+                "limitations": [
+                  "상위 주소 집중도의 사용자 지정 관찰 기준이 없습니다.",
+                  "LP·거래소·소각 주소를 임의로 제외하지 않은 원본 주소 기준입니다. 주소 수는 실제 운영 주체 수가 아닙니다."
+                ]
+              },
+              {
+                "name": "최근 24시간 대량 전송",
+                "status": "판정 불가",
+                "value": {
+                  "window_start": "2026-11-17T03:00:00+00:00",
+                  "window_end": "2026-11-18T03:00:00+00:00",
+                  "complete": true,
+                  "observed_transfer_event_count": 0,
+                  "observed_transaction_count": 0,
+                  "observed_total_amount": "0",
+                  "large_transfer_min_amount": null,
+                  "observed_large_transfer_event_count": null,
+                  "observed_large_transfer_transaction_count": null,
+                  "observed_large_transfer_total_amount": null,
+                  "sample_transfers": []
+                },
+                "criterion": "대량 전송의 토큰 수량 기준이 지정되지 않아 대량 여부를 평가할 수 없습니다.",
+                "limitations": [
+                  "large_transfer_min_amount가 지정되지 않았습니다."
+                ]
+              },
+              {
+                "name": "거래량 또는 유동성 급감",
+                "status": "판정 불가",
+                "value": {
+                  "pool_address": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                  "source": "DEX Screener",
+                  "current_liquidity_usd": "500",
+                  "current_volume_h24": "1000",
+                  "baseline": null,
+                  "comparison_hours": 24,
+                  "baseline_target_at": "2026-11-18T03:55:54.429601+00:00",
+                  "baseline_tolerance_seconds": 3600,
+                  "actual_comparison_seconds": null,
+                  "liquidity_drop_percent": null,
+                  "volume_drop_percent": null
+                },
+                "criterion": "24시간 전 동일 풀과 비교. 관찰 기준 미지정.",
+                "limitations": [
+                  "선택한 한 풀의 관찰 값이며 토큰의 전체 DEX 유동성을 의미하지 않습니다.",
+                  "동일 토큰·풀의 24시간 전 비교 시점부터 이전 3600초 이내 자료가 없습니다. 급감을 확정하지 않습니다.",
+                  "비교 시점 오차는 요청 기간의 5%, 최대 1시간입니다. 실제 비교 간격과 과거 조회 시각을 근거 값에 기록합니다.",
+                  "거래량은 두 조회 시점의 최근 24시간 이동 합계 비교입니다. 조회 간격이 24시간 미만이면 집계 구간이 겹칩니다.",
+                  "달러 표시 유동성 감소는 가격 변동의 영향도 받으므로 실제 인출로 단정하지 않습니다.",
+                  "거래량·유동성 감소의 사용자 지정 관찰 기준이 없습니다."
+                ]
+              },
+              {
+                "name": "컨트랙트 권한 집중",
+                "status": "판정 불가",
+                "value": {
+                  "provider": "GoPlus",
+                  "owner_address": null,
+                  "owner_address_known": false,
+                  "provider_flags": {
+                    "is_mintable": null,
+                    "is_proxy": true
+                  },
+                  "goplus_queried_at": "2026-11-18T03:00:00+00:00"
+                },
+                "criterion": "실제 관리·민팅·일시정지·업그레이드 권한과 권한 보유 주소 확인 필요. 소스 검증만으로 확정 불가.",
+                "limitations": [
+                  "GoPlus의 owner·기능 정보와 Etherscan 소스 메타데이터를 확인한 범위입니다.",
+                  "실제 역할 보유자·멀티시그·프록시 구현체 전체 권한을 검증하지 않아 권한 집중은 판정 불가입니다.",
+                  "GoPlus 누락 항목: is_mintable"
+                ]
+              }
+            ],
+            "data_limitations": [
+              "상위 주소 집중도의 사용자 지정 관찰 기준이 없습니다.",
+              "LP·거래소·소각 주소를 임의로 제외하지 않은 원본 주소 기준입니다. 주소 수는 실제 운영 주체 수가 아닙니다.",
+              "large_transfer_min_amount가 지정되지 않았습니다.",
+              "선택한 한 풀의 관찰 값이며 토큰의 전체 DEX 유동성을 의미하지 않습니다.",
+              "동일 토큰·풀의 24시간 전 비교 시점부터 이전 3600초 이내 자료가 없습니다. 급감을 확정하지 않습니다.",
+              "비교 시점 오차는 요청 기간의 5%, 최대 1시간입니다. 실제 비교 간격과 과거 조회 시각을 근거 값에 기록합니다.",
+              "거래량은 두 조회 시점의 최근 24시간 이동 합계 비교입니다. 조회 간격이 24시간 미만이면 집계 구간이 겹칩니다.",
+              "달러 표시 유동성 감소는 가격 변동의 영향도 받으므로 실제 인출로 단정하지 않습니다.",
+              "거래량·유동성 감소의 사용자 지정 관찰 기준이 없습니다.",
+              "GoPlus의 owner·기능 정보와 Etherscan 소스 메타데이터를 확인한 범위입니다.",
+              "실제 역할 보유자·멀티시그·프록시 구현체 전체 권한을 검증하지 않아 권한 집중은 판정 불가입니다.",
+              "GoPlus 누락 항목: is_mintable",
+              "출처별 조회·인덱싱 시점이 다르며 동일 블록의 스냅샷이 아닙니다.",
+              "현재 풀·권한 정보와 최근 24시간 전송 조회 결과입니다. 계획에 지정한 미래 날짜의 상태를 이미 확인한 결과가 아닙니다."
+            ],
+            "notice": "이 결과는 투자 조언이나 범죄·사기 판단이 아닌 공개 데이터 기반 참고 정보입니다.",
+            "source": "Etherscan · GoPlus · DEX Screener"
+          },
+          "notice": "공개 데이터 기반 참고 정보이며 투자 조언이나 범죄·사기 판단이 아닙니다.",
+          "architecture": "planner_worker",
+          "excluded_candidates": [],
+          "worker_requests": [],
+          "answer": "관찰 계획의 데이터·조회 횟수 조건을 충족했습니다. 10분 간격으로 13회 점검하는 계획입니다. 재계획 1회. 토큰 관찰 상태는 '판정 불가'입니다. 계획을 저장하면 직접 점검을 실행할 수 있습니다.",
+          "execution_scope": "저장된 계획은 수동 점검용입니다. 자동 감시·알림이 실행 중이라는 의미가 아닙니다.",
+          "tool_failures": [],
+          "execution_audit": {
+            "status": "이상 없음",
+            "findings": [],
+            "replan_count": 1,
+            "replan_threshold": 3,
+            "evidence_event_ids": [
+              5,
+              6,
+              9,
+              12,
+              15,
+              29,
+              30
+            ],
+            "diagnosis": null,
+            "diagnosis_error": null,
+            "llm_calls": 0,
+            "checked_at": "2026-11-19T03:55:54.453876+00:00"
+          },
+          "agent_llm_calls": {
+            "Planner": 2,
+            "Worker": 0,
+            "LoggingAgent": 0
+          }
+        },
+        "created_at": "2026-11-19T03:55:54.162201+00:00",
+        "updated_at": "2026-11-19T03:55:54.458774+00:00"
+      },
+      "events": [
+        {
+          "id": 1,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "stage_enter",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:54.172713+00:00",
+          "payload": {}
+        },
+        {
+          "id": 2,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "decision",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:54.180733+00:00",
+          "payload": {
+            "intent": "plan",
+            "reason": "모의 구조 비교 요청",
+            "conditions": {
+              "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "starts_at": "2026-11-19T14:00:00+09:00",
+              "ends_at": "2026-11-19T16:00:00+09:00",
+              "interval_minutes": 5,
+              "allowed_intervals": [
+                10
+              ],
+              "max_liquidity_calls": 20,
+              "preferred_pool": null,
+              "require_volume": true,
+              "criteria": {
+                "top10_percent": null,
+                "large_transfer_amount": null,
+                "liquidity_drop_percent": null,
+                "volume_drop_percent": null,
+                "comparison_hours": 24
+              },
+              "check_calendar": false,
+              "saved_plan_id": null
+            },
+            "llm_used": true
+          }
+        },
+        {
+          "id": 3,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "stage_exit",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:54.186888+00:00",
+          "payload": {
+            "duration_ms": 8
+          }
+        },
+        {
+          "id": 4,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "stage_enter",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:54.192401+00:00",
+          "payload": {}
+        },
+        {
+          "id": 5,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "decision",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:54.197910+00:00",
+          "payload": {
+            "reason": "요청에 필요한 도구와 호출 순서를 확정했습니다.",
+            "tools": [
+              "find_token_pools",
+              "get_token_security",
+              "get_token_transfers"
+            ],
+            "llm_used": true
+          }
+        },
+        {
+          "id": 6,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "agent_message",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:54.202923+00:00",
+          "payload": {
+            "sender": "Planner",
+            "recipient": "Worker",
+            "message_type": "task_list",
+            "message": {
+              "revision": 0,
+              "tasks": [
+                {
+                  "id": "r0-t0",
+                  "tool": "find_token_pools",
+                  "arguments": {
+                    "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  "fixed_arguments": {
+                    "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  "depends_on": []
+                },
+                {
+                  "id": "r0-t1",
+                  "tool": "get_token_security",
+                  "arguments": {
+                    "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  "fixed_arguments": {
+                    "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  "depends_on": [
+                    "r0-t0"
+                  ]
+                },
+                {
+                  "id": "r0-t2",
+                  "tool": "get_token_transfers",
+                  "arguments": {
+                    "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "hours": 24
+                  },
+                  "fixed_arguments": {
+                    "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "hours": 24
+                  },
+                  "depends_on": [
+                    "r0-t0"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": 7,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "stage_exit",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:54.207915+00:00",
+          "payload": {
+            "duration_ms": 11
+          }
+        },
+        {
+          "id": 8,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "stage_enter",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.213366+00:00",
+          "payload": {}
+        },
+        {
+          "id": 9,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "tool_request",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.217864+00:00",
+          "payload": {
+            "tool": "find_token_pools",
+            "arguments": {
+              "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "argument_source": "user_conditions",
+            "task_id": "r0-t0",
+            "attempt": 0
+          }
+        },
+        {
+          "id": 10,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "tool_response",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.223960+00:00",
+          "payload": {
+            "tool": "find_token_pools",
+            "task_id": "r0-t0",
+            "attempt": 0,
+            "duration_ms": 0,
+            "summary": {
+              "provider": "DEX Screener",
+              "ok": true,
+              "pools_count": 1
+            },
+            "response_url": "/api/runs/ef57d456fb894fdc9078bd3b19b34c4f/outputs/find_token_pools?event_id=10"
+          }
+        },
+        {
+          "id": 11,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "agent_message",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.227973+00:00",
+          "payload": {
+            "sender": "Worker",
+            "recipient": "Planner",
+            "message_type": "work_result",
+            "message": {
+              "task_id": "r0-t0",
+              "tool": "find_token_pools",
+              "response": {
+                "ok": true,
+                "error": null
+              },
+              "arguments": {
+                "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "attempts": 1,
+              "llm_calls": 0,
+              "request_replan": false,
+              "reason": ""
+            }
+          }
+        },
+        {
+          "id": 12,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "tool_request",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.233012+00:00",
+          "payload": {
+            "tool": "get_token_security",
+            "arguments": {
+              "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "argument_source": "find_token_pools.data.token_address",
+            "task_id": "r0-t1",
+            "attempt": 0
+          }
+        },
+        {
+          "id": 13,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "tool_response",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.237829+00:00",
+          "payload": {
+            "tool": "get_token_security",
+            "task_id": "r0-t1",
+            "attempt": 0,
+            "duration_ms": 0,
+            "summary": {
+              "provider": "GoPlus",
+              "ok": true,
+              "holders_count": 10,
+              "holders_complete": true
+            },
+            "response_url": "/api/runs/ef57d456fb894fdc9078bd3b19b34c4f/outputs/get_token_security?event_id=13"
+          }
+        },
+        {
+          "id": 14,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "agent_message",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.242835+00:00",
+          "payload": {
+            "sender": "Worker",
+            "recipient": "Planner",
+            "message_type": "work_result",
+            "message": {
+              "task_id": "r0-t1",
+              "tool": "get_token_security",
+              "response": {
+                "ok": true,
+                "error": null
+              },
+              "arguments": {
+                "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "attempts": 1,
+              "llm_calls": 0,
+              "request_replan": false,
+              "reason": ""
+            }
+          }
+        },
+        {
+          "id": 15,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "tool_request",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.247673+00:00",
+          "payload": {
+            "tool": "get_token_transfers",
+            "arguments": {
+              "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "hours": 24
+            },
+            "argument_source": "find_token_pools.data.token_address",
+            "task_id": "r0-t2",
+            "attempt": 0
+          }
+        },
+        {
+          "id": 16,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "tool_response",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.252988+00:00",
+          "payload": {
+            "tool": "get_token_transfers",
+            "task_id": "r0-t2",
+            "attempt": 0,
+            "duration_ms": 0,
+            "summary": {
+              "provider": "Etherscan",
+              "ok": true,
+              "transfers_count": 0,
+              "complete": true
+            },
+            "response_url": "/api/runs/ef57d456fb894fdc9078bd3b19b34c4f/outputs/get_token_transfers?event_id=16"
+          }
+        },
+        {
+          "id": 17,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "agent_message",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.257987+00:00",
+          "payload": {
+            "sender": "Worker",
+            "recipient": "Planner",
+            "message_type": "work_result",
+            "message": {
+              "task_id": "r0-t2",
+              "tool": "get_token_transfers",
+              "response": {
+                "ok": true,
+                "error": null
+              },
+              "arguments": {
+                "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "hours": 24
+              },
+              "attempts": 1,
+              "llm_calls": 0,
+              "request_replan": false,
+              "reason": ""
+            }
+          }
+        },
+        {
+          "id": 18,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "stage_exit",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.263238+00:00",
+          "payload": {
+            "duration_ms": 45
+          }
+        },
+        {
+          "id": 19,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "stage_enter",
+          "stage": "verify",
+          "timestamp": "2026-11-19T03:55:54.268749+00:00",
+          "payload": {}
+        },
+        {
+          "id": 20,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "agent_message",
+          "stage": "verify",
+          "timestamp": "2026-11-19T03:55:54.279996+00:00",
+          "payload": {
+            "sender": "LoggingAgent",
+            "recipient": "Planner",
+            "message_type": "verification",
+            "message": {
+              "status": "이상 없음",
+              "findings": [],
+              "replan_count": 0,
+              "replan_threshold": 3,
+              "evidence_event_ids": [
+                5,
+                6,
+                9,
+                12,
+                15
+              ],
+              "diagnosis": null,
+              "diagnosis_error": null,
+              "llm_calls": 0,
+              "checked_at": "2026-11-19T03:55:54.275760+00:00"
+            }
+          }
+        },
+        {
+          "id": 21,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "stage_exit",
+          "stage": "verify",
+          "timestamp": "2026-11-19T03:55:54.284998+00:00",
+          "payload": {
+            "duration_ms": 11
+          }
+        },
+        {
+          "id": 22,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "stage_enter",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:54.291339+00:00",
+          "payload": {}
+        },
+        {
+          "id": 23,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "decision",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:54.296339+00:00",
+          "payload": {
+            "checks": [
+              {
+                "name": "풀 데이터",
+                "passed": true,
+                "actual": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "reason": "유동성과 요청한 거래량 정보의 존재 여부. 값 0과 누락을 구분합니다."
+              },
+              {
+                "name": "유동성 조회 횟수",
+                "passed": false,
+                "actual": 25,
+                "maximum": 20,
+                "interval_minutes": 5,
+                "minimum_interval_minutes": 7,
+                "reason": "floor((종료-시작)/주기)+1. 상한 N회에 필요한 정수 분 주기는 floor(관찰 초/(60*N))+1 이상입니다."
+              }
+            ],
+            "reason": "사용자가 허용한 대안을 검토합니다."
+          }
+        },
+        {
+          "id": 24,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "stage_exit",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:54.300850+00:00",
+          "payload": {
+            "duration_ms": 5
+          }
+        },
+        {
+          "id": 25,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "stage_enter",
+          "stage": "replan",
+          "timestamp": "2026-11-19T03:55:54.306854+00:00",
+          "payload": {}
+        },
+        {
+          "id": 26,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "replan",
+          "stage": "replan",
+          "timestamp": "2026-11-19T03:55:54.310930+00:00",
+          "payload": {
+            "attempt": 1,
+            "changes": {
+              "interval": 10
+            },
+            "reason": "명시적으로 허용한 주기 또는 동일 토큰의 다른 풀로 관찰 계획을 다시 구성합니다."
+          }
+        },
+        {
+          "id": 27,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "stage_exit",
+          "stage": "replan",
+          "timestamp": "2026-11-19T03:55:54.315930+00:00",
+          "payload": {
+            "duration_ms": 5
+          }
+        },
+        {
+          "id": 28,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "stage_enter",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:54.322127+00:00",
+          "payload": {}
+        },
+        {
+          "id": 29,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "decision",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:54.326438+00:00",
+          "payload": {
+            "reason": "재계획에서는 이미 확보한 Tool 결과를 재사용합니다.",
+            "tools": [
+              "find_token_pools",
+              "get_token_security",
+              "get_token_transfers"
+            ]
+          }
+        },
+        {
+          "id": 30,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "agent_message",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:54.331963+00:00",
+          "payload": {
+            "sender": "Planner",
+            "recipient": "Worker",
+            "message_type": "task_list",
+            "message": {
+              "revision": 1,
+              "tasks": [
+                {
+                  "id": "r1-t0",
+                  "tool": "find_token_pools",
+                  "arguments": {
+                    "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  "fixed_arguments": {
+                    "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  "depends_on": []
+                },
+                {
+                  "id": "r1-t1",
+                  "tool": "get_token_security",
+                  "arguments": {
+                    "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  "fixed_arguments": {
+                    "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  "depends_on": [
+                    "r1-t0"
+                  ]
+                },
+                {
+                  "id": "r1-t2",
+                  "tool": "get_token_transfers",
+                  "arguments": {
+                    "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "hours": 24
+                  },
+                  "fixed_arguments": {
+                    "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "hours": 24
+                  },
+                  "depends_on": [
+                    "r1-t0"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": 31,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "stage_exit",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:54.337955+00:00",
+          "payload": {
+            "duration_ms": 11
+          }
+        },
+        {
+          "id": 32,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "stage_enter",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.344086+00:00",
+          "payload": {}
+        },
+        {
+          "id": 33,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "tool_cached",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.347854+00:00",
+          "payload": {
+            "tool": "find_token_pools",
+            "reason": "동일 입력의 기존 결과 재사용"
+          }
+        },
+        {
+          "id": 34,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "tool_cached",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.352881+00:00",
+          "payload": {
+            "tool": "get_token_security",
+            "reason": "동일 입력의 기존 결과 재사용"
+          }
+        },
+        {
+          "id": 35,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "tool_cached",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.358901+00:00",
+          "payload": {
+            "tool": "get_token_transfers",
+            "reason": "동일 입력의 기존 결과 재사용"
+          }
+        },
+        {
+          "id": 36,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "stage_exit",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.363649+00:00",
+          "payload": {
+            "duration_ms": 15
+          }
+        },
+        {
+          "id": 37,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "stage_enter",
+          "stage": "verify",
+          "timestamp": "2026-11-19T03:55:54.369674+00:00",
+          "payload": {}
+        },
+        {
+          "id": 38,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "agent_message",
+          "stage": "verify",
+          "timestamp": "2026-11-19T03:55:54.380866+00:00",
+          "payload": {
+            "sender": "LoggingAgent",
+            "recipient": "Planner",
+            "message_type": "verification",
+            "message": {
+              "status": "이상 없음",
+              "findings": [],
+              "replan_count": 1,
+              "replan_threshold": 3,
+              "evidence_event_ids": [
+                5,
+                6,
+                9,
+                12,
+                15,
+                29,
+                30
+              ],
+              "diagnosis": null,
+              "diagnosis_error": null,
+              "llm_calls": 0,
+              "checked_at": "2026-11-19T03:55:54.376674+00:00"
+            }
+          }
+        },
+        {
+          "id": 39,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "stage_exit",
+          "stage": "verify",
+          "timestamp": "2026-11-19T03:55:54.387924+00:00",
+          "payload": {
+            "duration_ms": 14
+          }
+        },
+        {
+          "id": 40,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "stage_enter",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:54.395934+00:00",
+          "payload": {}
+        },
+        {
+          "id": 41,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "decision",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:54.410959+00:00",
+          "payload": {
+            "checks": [
+              {
+                "name": "풀 데이터",
+                "passed": true,
+                "actual": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "reason": "유동성과 요청한 거래량 정보의 존재 여부. 값 0과 누락을 구분합니다."
+              },
+              {
+                "name": "유동성 조회 횟수",
+                "passed": true,
+                "actual": 13,
+                "maximum": 20,
+                "interval_minutes": 10,
+                "minimum_interval_minutes": 7,
+                "reason": "floor((종료-시작)/주기)+1. 상한 N회에 필요한 정수 분 주기는 floor(관찰 초/(60*N))+1 이상입니다."
+              }
+            ],
+            "reason": "관찰 계획의 데이터·횟수 조건을 충족했습니다."
+          }
+        },
+        {
+          "id": 42,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "stage_exit",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:54.416510+00:00",
+          "payload": {
+            "duration_ms": 6
+          }
+        },
+        {
+          "id": 43,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "stage_enter",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:54.424096+00:00",
+          "payload": {}
+        },
+        {
+          "id": 44,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "run_completed",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:54.441698+00:00",
+          "payload": {
+            "status": "completed",
+            "replans": 1,
+            "llm_calls": 2
+          }
+        },
+        {
+          "id": 45,
+          "run_id": "ef57d456fb894fdc9078bd3b19b34c4f",
+          "session_id": "c3d65a3180f84a629ffd5ba9f2e3bc92",
+          "kind": "stage_exit",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:54.445690+00:00",
+          "payload": {
+            "duration_ms": 17
+          }
+        }
+      ]
+    },
+    {
+      "summary": {
+        "scenario": "document_recovery",
+        "architecture": "baseline",
+        "worker_llm_enabled": false,
+        "status": "completed",
+        "replans": 0,
+        "llm_calls": 2,
+        "agent_llm_calls": {
+          "Planner": 2,
+          "Worker": 0,
+          "LoggingAgent": 0
+        },
+        "duration_ms": 97.969,
+        "tool_requests": 1,
+        "cache_hits": 0,
+        "worker_recovered": false,
+        "stage_path": [
+          "analyze",
+          "plan",
+          "execute",
+          "evaluate",
+          "respond"
+        ]
+      },
+      "run": {
+        "id": "c90322d145c44412a440fa049f8d72fb",
+        "session_id": "ed943c533df1400ba1c28fef83b79a14",
+        "status": "completed",
+        "request": {
+          "message": "구조 비교 테스트 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "session_id": null,
+          "mode": "agent",
+          "intent": "plan",
+          "conditions": null
+        },
+        "result": {
+          "agent_mode": "agent",
+          "intent": "knowledge",
+          "conditions": {
+            "token_address": null,
+            "starts_at": null,
+            "ends_at": null,
+            "interval_minutes": null,
+            "allowed_intervals": [],
+            "max_liquidity_calls": null,
+            "preferred_pool": null,
+            "require_volume": true,
+            "criteria": {
+              "top10_percent": null,
+              "large_transfer_amount": null,
+              "liquidity_drop_percent": null,
+              "volume_drop_percent": null,
+              "comparison_hours": 24
+            },
+            "check_calendar": false,
+            "saved_plan_id": null
+          },
+          "replans": 0,
+          "llm_calls": 2,
+          "checks": [],
+          "tools": [
+            "search_documents"
+          ],
+          "plan_draft": null,
+          "report": null,
+          "notice": "공개 데이터 기반 참고 정보이며 투자 조언이나 범죄·사기 판단이 아닙니다.",
+          "architecture": "baseline",
+          "excluded_candidates": [],
+          "worker_requests": [],
+          "answer": "판정 불가: 검색 결과 없음",
+          "tool_failures": [
+            {
+              "tool": "search_documents",
+              "code": "NO_RESULT",
+              "message": "검색 결과 없음"
+            }
+          ],
+          "execution_audit": {
+            "status": "이상 없음",
+            "findings": [],
+            "replan_count": 0,
+            "replan_threshold": 3,
+            "evidence_event_ids": [
+              5,
+              8
+            ],
+            "diagnosis": null,
+            "diagnosis_error": null,
+            "llm_calls": 0,
+            "checked_at": "2026-11-19T03:55:54.582557+00:00"
+          },
+          "agent_llm_calls": {
+            "Planner": 2,
+            "Worker": 0,
+            "LoggingAgent": 0
+          }
+        },
+        "created_at": "2026-11-19T03:55:54.488789+00:00",
+        "updated_at": "2026-11-19T03:55:54.587549+00:00"
+      },
+      "events": [
+        {
+          "id": 1,
+          "run_id": "c90322d145c44412a440fa049f8d72fb",
+          "session_id": "ed943c533df1400ba1c28fef83b79a14",
+          "kind": "stage_enter",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:54.498295+00:00",
+          "payload": {}
+        },
+        {
+          "id": 2,
+          "run_id": "c90322d145c44412a440fa049f8d72fb",
+          "session_id": "ed943c533df1400ba1c28fef83b79a14",
+          "kind": "decision",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:54.504753+00:00",
+          "payload": {
+            "intent": "knowledge",
+            "reason": "모의 구조 비교 요청",
+            "conditions": {
+              "token_address": null,
+              "starts_at": null,
+              "ends_at": null,
+              "interval_minutes": null,
+              "allowed_intervals": [],
+              "max_liquidity_calls": null,
+              "preferred_pool": null,
+              "require_volume": true,
+              "criteria": {
+                "top10_percent": null,
+                "large_transfer_amount": null,
+                "liquidity_drop_percent": null,
+                "volume_drop_percent": null,
+                "comparison_hours": 24
+              },
+              "check_calendar": false,
+              "saved_plan_id": null
+            },
+            "llm_used": true
+          }
+        },
+        {
+          "id": 3,
+          "run_id": "c90322d145c44412a440fa049f8d72fb",
+          "session_id": "ed943c533df1400ba1c28fef83b79a14",
+          "kind": "stage_exit",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:54.508780+00:00",
+          "payload": {
+            "duration_ms": 6
+          }
+        },
+        {
+          "id": 4,
+          "run_id": "c90322d145c44412a440fa049f8d72fb",
+          "session_id": "ed943c533df1400ba1c28fef83b79a14",
+          "kind": "stage_enter",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:54.514780+00:00",
+          "payload": {}
+        },
+        {
+          "id": 5,
+          "run_id": "c90322d145c44412a440fa049f8d72fb",
+          "session_id": "ed943c533df1400ba1c28fef83b79a14",
+          "kind": "decision",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:54.519829+00:00",
+          "payload": {
+            "reason": "요청에 필요한 도구와 호출 순서를 확정했습니다.",
+            "tools": [
+              "search_documents"
+            ],
+            "llm_used": true
+          }
+        },
+        {
+          "id": 6,
+          "run_id": "c90322d145c44412a440fa049f8d72fb",
+          "session_id": "ed943c533df1400ba1c28fef83b79a14",
+          "kind": "stage_exit",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:54.524426+00:00",
+          "payload": {
+            "duration_ms": 6
+          }
+        },
+        {
+          "id": 7,
+          "run_id": "c90322d145c44412a440fa049f8d72fb",
+          "session_id": "ed943c533df1400ba1c28fef83b79a14",
+          "kind": "stage_enter",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.529835+00:00",
+          "payload": {}
+        },
+        {
+          "id": 8,
+          "run_id": "c90322d145c44412a440fa049f8d72fb",
+          "session_id": "ed943c533df1400ba1c28fef83b79a14",
+          "kind": "tool_request",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.534835+00:00",
+          "payload": {
+            "tool": "search_documents",
+            "arguments": {
+              "query": "최초 용어",
+              "limit": 3
+            },
+            "argument_source": "user_conditions",
+            "task_id": "r0-t0",
+            "attempt": 0
+          }
+        },
+        {
+          "id": 9,
+          "run_id": "c90322d145c44412a440fa049f8d72fb",
+          "session_id": "ed943c533df1400ba1c28fef83b79a14",
+          "kind": "tool_response",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.539267+00:00",
+          "payload": {
+            "tool": "search_documents",
+            "task_id": "r0-t0",
+            "attempt": 0,
+            "duration_ms": 0,
+            "summary": {
+              "provider": "Chroma",
+              "ok": false,
+              "error": {
+                "code": "NO_RESULT",
+                "message": "검색 결과 없음"
+              }
+            },
+            "response_url": "/api/runs/c90322d145c44412a440fa049f8d72fb/outputs/search_documents?event_id=9"
+          }
+        },
+        {
+          "id": 10,
+          "run_id": "c90322d145c44412a440fa049f8d72fb",
+          "session_id": "ed943c533df1400ba1c28fef83b79a14",
+          "kind": "stage_exit",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.544272+00:00",
+          "payload": {
+            "duration_ms": 10
+          }
+        },
+        {
+          "id": 11,
+          "run_id": "c90322d145c44412a440fa049f8d72fb",
+          "session_id": "ed943c533df1400ba1c28fef83b79a14",
+          "kind": "stage_enter",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:54.550152+00:00",
+          "payload": {}
+        },
+        {
+          "id": 12,
+          "run_id": "c90322d145c44412a440fa049f8d72fb",
+          "session_id": "ed943c533df1400ba1c28fef83b79a14",
+          "kind": "stage_exit",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:54.555163+00:00",
+          "payload": {
+            "duration_ms": 0
+          }
+        },
+        {
+          "id": 13,
+          "run_id": "c90322d145c44412a440fa049f8d72fb",
+          "session_id": "ed943c533df1400ba1c28fef83b79a14",
+          "kind": "stage_enter",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:54.560197+00:00",
+          "payload": {}
+        },
+        {
+          "id": 14,
+          "run_id": "c90322d145c44412a440fa049f8d72fb",
+          "session_id": "ed943c533df1400ba1c28fef83b79a14",
+          "kind": "run_completed",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:54.570702+00:00",
+          "payload": {
+            "status": "completed",
+            "replans": 0,
+            "llm_calls": 2
+          }
+        },
+        {
+          "id": 15,
+          "run_id": "c90322d145c44412a440fa049f8d72fb",
+          "session_id": "ed943c533df1400ba1c28fef83b79a14",
+          "kind": "stage_exit",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:54.576033+00:00",
+          "payload": {
+            "duration_ms": 10
+          }
+        }
+      ]
+    },
+    {
+      "summary": {
+        "scenario": "document_recovery",
+        "architecture": "planner_worker",
+        "worker_llm_enabled": false,
+        "status": "completed",
+        "replans": 0,
+        "llm_calls": 2,
+        "agent_llm_calls": {
+          "Planner": 2,
+          "Worker": 0,
+          "LoggingAgent": 0
+        },
+        "duration_ms": 134.098,
+        "tool_requests": 1,
+        "cache_hits": 0,
+        "worker_recovered": false,
+        "stage_path": [
+          "analyze",
+          "plan",
+          "execute",
+          "verify",
+          "evaluate",
+          "respond"
+        ]
+      },
+      "run": {
+        "id": "8de16afeeece47b29cc28efb569eabbb",
+        "session_id": "26237dfda94445df897b3439c132aae8",
+        "status": "completed",
+        "request": {
+          "message": "구조 비교 테스트 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "session_id": null,
+          "mode": "agent",
+          "intent": "plan",
+          "conditions": null
+        },
+        "result": {
+          "agent_mode": "agent",
+          "intent": "knowledge",
+          "conditions": {
+            "token_address": null,
+            "starts_at": null,
+            "ends_at": null,
+            "interval_minutes": null,
+            "allowed_intervals": [],
+            "max_liquidity_calls": null,
+            "preferred_pool": null,
+            "require_volume": true,
+            "criteria": {
+              "top10_percent": null,
+              "large_transfer_amount": null,
+              "liquidity_drop_percent": null,
+              "volume_drop_percent": null,
+              "comparison_hours": 24
+            },
+            "check_calendar": false,
+            "saved_plan_id": null
+          },
+          "replans": 0,
+          "llm_calls": 2,
+          "checks": [],
+          "tools": [
+            "search_documents"
+          ],
+          "plan_draft": null,
+          "report": null,
+          "notice": "공개 데이터 기반 참고 정보이며 투자 조언이나 범죄·사기 판단이 아닙니다.",
+          "architecture": "planner_worker",
+          "excluded_candidates": [],
+          "worker_requests": [],
+          "answer": "판정 불가: 검색 결과 없음",
+          "tool_failures": [
+            {
+              "tool": "search_documents",
+              "code": "NO_RESULT",
+              "message": "검색 결과 없음"
+            }
+          ],
+          "execution_audit": {
+            "status": "이상 없음",
+            "findings": [],
+            "replan_count": 0,
+            "replan_threshold": 3,
+            "evidence_event_ids": [
+              5,
+              6,
+              9
+            ],
+            "diagnosis": null,
+            "diagnosis_error": null,
+            "llm_calls": 0,
+            "checked_at": "2026-11-19T03:55:54.746551+00:00"
+          },
+          "agent_llm_calls": {
+            "Planner": 2,
+            "Worker": 0,
+            "LoggingAgent": 0
+          }
+        },
+        "created_at": "2026-11-19T03:55:54.616795+00:00",
+        "updated_at": "2026-11-19T03:55:54.750997+00:00"
+      },
+      "events": [
+        {
+          "id": 1,
+          "run_id": "8de16afeeece47b29cc28efb569eabbb",
+          "session_id": "26237dfda94445df897b3439c132aae8",
+          "kind": "stage_enter",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:54.625948+00:00",
+          "payload": {}
+        },
+        {
+          "id": 2,
+          "run_id": "8de16afeeece47b29cc28efb569eabbb",
+          "session_id": "26237dfda94445df897b3439c132aae8",
+          "kind": "decision",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:54.632077+00:00",
+          "payload": {
+            "intent": "knowledge",
+            "reason": "모의 구조 비교 요청",
+            "conditions": {
+              "token_address": null,
+              "starts_at": null,
+              "ends_at": null,
+              "interval_minutes": null,
+              "allowed_intervals": [],
+              "max_liquidity_calls": null,
+              "preferred_pool": null,
+              "require_volume": true,
+              "criteria": {
+                "top10_percent": null,
+                "large_transfer_amount": null,
+                "liquidity_drop_percent": null,
+                "volume_drop_percent": null,
+                "comparison_hours": 24
+              },
+              "check_calendar": false,
+              "saved_plan_id": null
+            },
+            "llm_used": true
+          }
+        },
+        {
+          "id": 3,
+          "run_id": "8de16afeeece47b29cc28efb569eabbb",
+          "session_id": "26237dfda94445df897b3439c132aae8",
+          "kind": "stage_exit",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:54.637582+00:00",
+          "payload": {
+            "duration_ms": 7
+          }
+        },
+        {
+          "id": 4,
+          "run_id": "8de16afeeece47b29cc28efb569eabbb",
+          "session_id": "26237dfda94445df897b3439c132aae8",
+          "kind": "stage_enter",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:54.642550+00:00",
+          "payload": {}
+        },
+        {
+          "id": 5,
+          "run_id": "8de16afeeece47b29cc28efb569eabbb",
+          "session_id": "26237dfda94445df897b3439c132aae8",
+          "kind": "decision",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:54.648052+00:00",
+          "payload": {
+            "reason": "요청에 필요한 도구와 호출 순서를 확정했습니다.",
+            "tools": [
+              "search_documents"
+            ],
+            "llm_used": true
+          }
+        },
+        {
+          "id": 6,
+          "run_id": "8de16afeeece47b29cc28efb569eabbb",
+          "session_id": "26237dfda94445df897b3439c132aae8",
+          "kind": "agent_message",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:54.653056+00:00",
+          "payload": {
+            "sender": "Planner",
+            "recipient": "Worker",
+            "message_type": "task_list",
+            "message": {
+              "revision": 0,
+              "tasks": [
+                {
+                  "id": "r0-t0",
+                  "tool": "search_documents",
+                  "arguments": {
+                    "query": "최초 용어",
+                    "limit": 3
+                  },
+                  "fixed_arguments": {},
+                  "depends_on": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": 7,
+          "run_id": "8de16afeeece47b29cc28efb569eabbb",
+          "session_id": "26237dfda94445df897b3439c132aae8",
+          "kind": "stage_exit",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:54.657723+00:00",
+          "payload": {
+            "duration_ms": 11
+          }
+        },
+        {
+          "id": 8,
+          "run_id": "8de16afeeece47b29cc28efb569eabbb",
+          "session_id": "26237dfda94445df897b3439c132aae8",
+          "kind": "stage_enter",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.662521+00:00",
+          "payload": {}
+        },
+        {
+          "id": 9,
+          "run_id": "8de16afeeece47b29cc28efb569eabbb",
+          "session_id": "26237dfda94445df897b3439c132aae8",
+          "kind": "tool_request",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.667518+00:00",
+          "payload": {
+            "tool": "search_documents",
+            "arguments": {
+              "query": "최초 용어",
+              "limit": 3
+            },
+            "argument_source": "user_conditions",
+            "task_id": "r0-t0",
+            "attempt": 0
+          }
+        },
+        {
+          "id": 10,
+          "run_id": "8de16afeeece47b29cc28efb569eabbb",
+          "session_id": "26237dfda94445df897b3439c132aae8",
+          "kind": "tool_response",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.672798+00:00",
+          "payload": {
+            "tool": "search_documents",
+            "task_id": "r0-t0",
+            "attempt": 0,
+            "duration_ms": 0,
+            "summary": {
+              "provider": "Chroma",
+              "ok": false,
+              "error": {
+                "code": "NO_RESULT",
+                "message": "검색 결과 없음"
+              }
+            },
+            "response_url": "/api/runs/8de16afeeece47b29cc28efb569eabbb/outputs/search_documents?event_id=10"
+          }
+        },
+        {
+          "id": 11,
+          "run_id": "8de16afeeece47b29cc28efb569eabbb",
+          "session_id": "26237dfda94445df897b3439c132aae8",
+          "kind": "agent_message",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.677926+00:00",
+          "payload": {
+            "sender": "Worker",
+            "recipient": "Planner",
+            "message_type": "work_result",
+            "message": {
+              "task_id": "r0-t0",
+              "tool": "search_documents",
+              "response": {
+                "ok": false,
+                "error": {
+                  "code": "NO_RESULT",
+                  "message": "검색 결과 없음"
+                }
+              },
+              "arguments": {
+                "query": "최초 용어",
+                "limit": 3
+              },
+              "attempts": 1,
+              "llm_calls": 0,
+              "request_replan": false,
+              "reason": "검색 결과 없음"
+            }
+          }
+        },
+        {
+          "id": 12,
+          "run_id": "8de16afeeece47b29cc28efb569eabbb",
+          "session_id": "26237dfda94445df897b3439c132aae8",
+          "kind": "stage_exit",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.682936+00:00",
+          "payload": {
+            "duration_ms": 15
+          }
+        },
+        {
+          "id": 13,
+          "run_id": "8de16afeeece47b29cc28efb569eabbb",
+          "session_id": "26237dfda94445df897b3439c132aae8",
+          "kind": "stage_enter",
+          "stage": "verify",
+          "timestamp": "2026-11-19T03:55:54.688623+00:00",
+          "payload": {}
+        },
+        {
+          "id": 14,
+          "run_id": "8de16afeeece47b29cc28efb569eabbb",
+          "session_id": "26237dfda94445df897b3439c132aae8",
+          "kind": "agent_message",
+          "stage": "verify",
+          "timestamp": "2026-11-19T03:55:54.698748+00:00",
+          "payload": {
+            "sender": "LoggingAgent",
+            "recipient": "Planner",
+            "message_type": "verification",
+            "message": {
+              "status": "이상 없음",
+              "findings": [],
+              "replan_count": 0,
+              "replan_threshold": 3,
+              "evidence_event_ids": [
+                5,
+                6,
+                9
+              ],
+              "diagnosis": null,
+              "diagnosis_error": null,
+              "llm_calls": 0,
+              "checked_at": "2026-11-19T03:55:54.695192+00:00"
+            }
+          }
+        },
+        {
+          "id": 15,
+          "run_id": "8de16afeeece47b29cc28efb569eabbb",
+          "session_id": "26237dfda94445df897b3439c132aae8",
+          "kind": "stage_exit",
+          "stage": "verify",
+          "timestamp": "2026-11-19T03:55:54.703745+00:00",
+          "payload": {
+            "duration_ms": 11
+          }
+        },
+        {
+          "id": 16,
+          "run_id": "8de16afeeece47b29cc28efb569eabbb",
+          "session_id": "26237dfda94445df897b3439c132aae8",
+          "kind": "stage_enter",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:54.709942+00:00",
+          "payload": {}
+        },
+        {
+          "id": 17,
+          "run_id": "8de16afeeece47b29cc28efb569eabbb",
+          "session_id": "26237dfda94445df897b3439c132aae8",
+          "kind": "stage_exit",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:54.716942+00:00",
+          "payload": {
+            "duration_ms": 0
+          }
+        },
+        {
+          "id": 18,
+          "run_id": "8de16afeeece47b29cc28efb569eabbb",
+          "session_id": "26237dfda94445df897b3439c132aae8",
+          "kind": "stage_enter",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:54.723001+00:00",
+          "payload": {}
+        },
+        {
+          "id": 19,
+          "run_id": "8de16afeeece47b29cc28efb569eabbb",
+          "session_id": "26237dfda94445df897b3439c132aae8",
+          "kind": "run_completed",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:54.733523+00:00",
+          "payload": {
+            "status": "completed",
+            "replans": 0,
+            "llm_calls": 2
+          }
+        },
+        {
+          "id": 20,
+          "run_id": "8de16afeeece47b29cc28efb569eabbb",
+          "session_id": "26237dfda94445df897b3439c132aae8",
+          "kind": "stage_exit",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:54.739813+00:00",
+          "payload": {
+            "duration_ms": 11
+          }
+        }
+      ]
+    },
+    {
+      "summary": {
+        "scenario": "document_recovery",
+        "architecture": "planner_worker",
+        "worker_llm_enabled": true,
+        "status": "completed",
+        "replans": 0,
+        "llm_calls": 4,
+        "agent_llm_calls": {
+          "Planner": 3,
+          "Worker": 1,
+          "LoggingAgent": 0
+        },
+        "duration_ms": 147.91,
+        "tool_requests": 2,
+        "cache_hits": 0,
+        "worker_recovered": true,
+        "stage_path": [
+          "analyze",
+          "plan",
+          "execute",
+          "verify",
+          "evaluate",
+          "respond"
+        ]
+      },
+      "run": {
+        "id": "32d6406673c843e5adc83511a3a1fcba",
+        "session_id": "04be66b883f3445ba77496f6772a21d5",
+        "status": "completed",
+        "request": {
+          "message": "구조 비교 테스트 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "session_id": null,
+          "mode": "agent",
+          "intent": "plan",
+          "conditions": null
+        },
+        "result": {
+          "agent_mode": "agent",
+          "intent": "knowledge",
+          "conditions": {
+            "token_address": null,
+            "starts_at": null,
+            "ends_at": null,
+            "interval_minutes": null,
+            "allowed_intervals": [],
+            "max_liquidity_calls": null,
+            "preferred_pool": null,
+            "require_volume": true,
+            "criteria": {
+              "top10_percent": null,
+              "large_transfer_amount": null,
+              "liquidity_drop_percent": null,
+              "volume_drop_percent": null,
+              "comparison_hours": 24
+            },
+            "check_calendar": false,
+            "saved_plan_id": null
+          },
+          "replans": 0,
+          "llm_calls": 4,
+          "checks": [],
+          "tools": [
+            "search_documents"
+          ],
+          "plan_draft": null,
+          "report": null,
+          "notice": "공개 데이터 기반 참고 정보이며 투자 조언이나 범죄·사기 판단이 아닙니다.",
+          "architecture": "planner_worker",
+          "excluded_candidates": [],
+          "worker_requests": [],
+          "answer": "모의 문서 근거 설명",
+          "citations": [
+            {
+              "id": "doc1",
+              "text": "프록시 개념 근거",
+              "title": "프록시",
+              "document": "test.md",
+              "source": "https://docs.openzeppelin.com/"
+            }
+          ],
+          "knowledge_notice": "테스트 문서",
+          "tool_failures": [],
+          "execution_audit": {
+            "status": "이상 없음",
+            "findings": [],
+            "replan_count": 0,
+            "replan_threshold": 3,
+            "evidence_event_ids": [
+              5,
+              6,
+              9,
+              12
+            ],
+            "diagnosis": null,
+            "diagnosis_error": null,
+            "llm_calls": 0,
+            "checked_at": "2026-11-19T03:55:54.925531+00:00"
+          },
+          "agent_llm_calls": {
+            "Planner": 3,
+            "Worker": 1,
+            "LoggingAgent": 0
+          }
+        },
+        "created_at": "2026-11-19T03:55:54.780834+00:00",
+        "updated_at": "2026-11-19T03:55:54.929705+00:00"
+      },
+      "events": [
+        {
+          "id": 1,
+          "run_id": "32d6406673c843e5adc83511a3a1fcba",
+          "session_id": "04be66b883f3445ba77496f6772a21d5",
+          "kind": "stage_enter",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:54.790847+00:00",
+          "payload": {}
+        },
+        {
+          "id": 2,
+          "run_id": "32d6406673c843e5adc83511a3a1fcba",
+          "session_id": "04be66b883f3445ba77496f6772a21d5",
+          "kind": "decision",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:54.796839+00:00",
+          "payload": {
+            "intent": "knowledge",
+            "reason": "모의 구조 비교 요청",
+            "conditions": {
+              "token_address": null,
+              "starts_at": null,
+              "ends_at": null,
+              "interval_minutes": null,
+              "allowed_intervals": [],
+              "max_liquidity_calls": null,
+              "preferred_pool": null,
+              "require_volume": true,
+              "criteria": {
+                "top10_percent": null,
+                "large_transfer_amount": null,
+                "liquidity_drop_percent": null,
+                "volume_drop_percent": null,
+                "comparison_hours": 24
+              },
+              "check_calendar": false,
+              "saved_plan_id": null
+            },
+            "llm_used": true
+          }
+        },
+        {
+          "id": 3,
+          "run_id": "32d6406673c843e5adc83511a3a1fcba",
+          "session_id": "04be66b883f3445ba77496f6772a21d5",
+          "kind": "stage_exit",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:54.802345+00:00",
+          "payload": {
+            "duration_ms": 7
+          }
+        },
+        {
+          "id": 4,
+          "run_id": "32d6406673c843e5adc83511a3a1fcba",
+          "session_id": "04be66b883f3445ba77496f6772a21d5",
+          "kind": "stage_enter",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:54.806634+00:00",
+          "payload": {}
+        },
+        {
+          "id": 5,
+          "run_id": "32d6406673c843e5adc83511a3a1fcba",
+          "session_id": "04be66b883f3445ba77496f6772a21d5",
+          "kind": "decision",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:54.813154+00:00",
+          "payload": {
+            "reason": "요청에 필요한 도구와 호출 순서를 확정했습니다.",
+            "tools": [
+              "search_documents"
+            ],
+            "llm_used": true
+          }
+        },
+        {
+          "id": 6,
+          "run_id": "32d6406673c843e5adc83511a3a1fcba",
+          "session_id": "04be66b883f3445ba77496f6772a21d5",
+          "kind": "agent_message",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:54.818662+00:00",
+          "payload": {
+            "sender": "Planner",
+            "recipient": "Worker",
+            "message_type": "task_list",
+            "message": {
+              "revision": 0,
+              "tasks": [
+                {
+                  "id": "r0-t0",
+                  "tool": "search_documents",
+                  "arguments": {
+                    "query": "최초 용어",
+                    "limit": 3
+                  },
+                  "fixed_arguments": {},
+                  "depends_on": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": 7,
+          "run_id": "32d6406673c843e5adc83511a3a1fcba",
+          "session_id": "04be66b883f3445ba77496f6772a21d5",
+          "kind": "stage_exit",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:54.823667+00:00",
+          "payload": {
+            "duration_ms": 12
+          }
+        },
+        {
+          "id": 8,
+          "run_id": "32d6406673c843e5adc83511a3a1fcba",
+          "session_id": "04be66b883f3445ba77496f6772a21d5",
+          "kind": "stage_enter",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.828721+00:00",
+          "payload": {}
+        },
+        {
+          "id": 9,
+          "run_id": "32d6406673c843e5adc83511a3a1fcba",
+          "session_id": "04be66b883f3445ba77496f6772a21d5",
+          "kind": "tool_request",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.835726+00:00",
+          "payload": {
+            "tool": "search_documents",
+            "arguments": {
+              "query": "최초 용어",
+              "limit": 3
+            },
+            "argument_source": "user_conditions",
+            "task_id": "r0-t0",
+            "attempt": 0
+          }
+        },
+        {
+          "id": 10,
+          "run_id": "32d6406673c843e5adc83511a3a1fcba",
+          "session_id": "04be66b883f3445ba77496f6772a21d5",
+          "kind": "tool_response",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.840829+00:00",
+          "payload": {
+            "tool": "search_documents",
+            "task_id": "r0-t0",
+            "attempt": 0,
+            "duration_ms": 0,
+            "summary": {
+              "provider": "Chroma",
+              "ok": false,
+              "error": {
+                "code": "NO_RESULT",
+                "message": "검색 결과 없음"
+              }
+            },
+            "response_url": "/api/runs/32d6406673c843e5adc83511a3a1fcba/outputs/search_documents?event_id=10"
+          }
+        },
+        {
+          "id": 11,
+          "run_id": "32d6406673c843e5adc83511a3a1fcba",
+          "session_id": "04be66b883f3445ba77496f6772a21d5",
+          "kind": "worker_decision",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.845828+00:00",
+          "payload": {
+            "task_id": "r0-t0",
+            "tool": "search_documents",
+            "action": "retry",
+            "arguments": {
+              "query": "프록시 권한"
+            },
+            "reason": "고정 인자 없이 검색 용어만 확장",
+            "llm_used": true
+          }
+        },
+        {
+          "id": 12,
+          "run_id": "32d6406673c843e5adc83511a3a1fcba",
+          "session_id": "04be66b883f3445ba77496f6772a21d5",
+          "kind": "tool_request",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.851069+00:00",
+          "payload": {
+            "tool": "search_documents",
+            "arguments": {
+              "query": "프록시 권한",
+              "limit": 3
+            },
+            "argument_source": "user_conditions",
+            "task_id": "r0-t0",
+            "attempt": 1
+          }
+        },
+        {
+          "id": 13,
+          "run_id": "32d6406673c843e5adc83511a3a1fcba",
+          "session_id": "04be66b883f3445ba77496f6772a21d5",
+          "kind": "tool_response",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.856240+00:00",
+          "payload": {
+            "tool": "search_documents",
+            "task_id": "r0-t0",
+            "attempt": 1,
+            "duration_ms": 0,
+            "summary": {
+              "provider": "Chroma",
+              "ok": true,
+              "passages_count": 1
+            },
+            "response_url": "/api/runs/32d6406673c843e5adc83511a3a1fcba/outputs/search_documents?event_id=13"
+          }
+        },
+        {
+          "id": 14,
+          "run_id": "32d6406673c843e5adc83511a3a1fcba",
+          "session_id": "04be66b883f3445ba77496f6772a21d5",
+          "kind": "agent_message",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.860761+00:00",
+          "payload": {
+            "sender": "Worker",
+            "recipient": "Planner",
+            "message_type": "work_result",
+            "message": {
+              "task_id": "r0-t0",
+              "tool": "search_documents",
+              "response": {
+                "ok": true,
+                "error": null
+              },
+              "arguments": {
+                "query": "프록시 권한",
+                "limit": 3
+              },
+              "attempts": 2,
+              "llm_calls": 1,
+              "request_replan": false,
+              "reason": ""
+            }
+          }
+        },
+        {
+          "id": 15,
+          "run_id": "32d6406673c843e5adc83511a3a1fcba",
+          "session_id": "04be66b883f3445ba77496f6772a21d5",
+          "kind": "stage_exit",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:54.864758+00:00",
+          "payload": {
+            "duration_ms": 30
+          }
+        },
+        {
+          "id": 16,
+          "run_id": "32d6406673c843e5adc83511a3a1fcba",
+          "session_id": "04be66b883f3445ba77496f6772a21d5",
+          "kind": "stage_enter",
+          "stage": "verify",
+          "timestamp": "2026-11-19T03:55:54.871089+00:00",
+          "payload": {}
+        },
+        {
+          "id": 17,
+          "run_id": "32d6406673c843e5adc83511a3a1fcba",
+          "session_id": "04be66b883f3445ba77496f6772a21d5",
+          "kind": "agent_message",
+          "stage": "verify",
+          "timestamp": "2026-11-19T03:55:54.882648+00:00",
+          "payload": {
+            "sender": "LoggingAgent",
+            "recipient": "Planner",
+            "message_type": "verification",
+            "message": {
+              "status": "이상 없음",
+              "findings": [],
+              "replan_count": 0,
+              "replan_threshold": 3,
+              "evidence_event_ids": [
+                5,
+                6,
+                9,
+                12
+              ],
+              "diagnosis": null,
+              "diagnosis_error": null,
+              "llm_calls": 0,
+              "checked_at": "2026-11-19T03:55:54.878645+00:00"
+            }
+          }
+        },
+        {
+          "id": 18,
+          "run_id": "32d6406673c843e5adc83511a3a1fcba",
+          "session_id": "04be66b883f3445ba77496f6772a21d5",
+          "kind": "stage_exit",
+          "stage": "verify",
+          "timestamp": "2026-11-19T03:55:54.888150+00:00",
+          "payload": {
+            "duration_ms": 11
+          }
+        },
+        {
+          "id": 19,
+          "run_id": "32d6406673c843e5adc83511a3a1fcba",
+          "session_id": "04be66b883f3445ba77496f6772a21d5",
+          "kind": "stage_enter",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:54.892498+00:00",
+          "payload": {}
+        },
+        {
+          "id": 20,
+          "run_id": "32d6406673c843e5adc83511a3a1fcba",
+          "session_id": "04be66b883f3445ba77496f6772a21d5",
+          "kind": "stage_exit",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:54.898001+00:00",
+          "payload": {
+            "duration_ms": 0
+          }
+        },
+        {
+          "id": 21,
+          "run_id": "32d6406673c843e5adc83511a3a1fcba",
+          "session_id": "04be66b883f3445ba77496f6772a21d5",
+          "kind": "stage_enter",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:54.903003+00:00",
+          "payload": {}
+        },
+        {
+          "id": 22,
+          "run_id": "32d6406673c843e5adc83511a3a1fcba",
+          "session_id": "04be66b883f3445ba77496f6772a21d5",
+          "kind": "run_completed",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:54.914018+00:00",
+          "payload": {
+            "status": "completed",
+            "replans": 0,
+            "llm_calls": 4
+          }
+        },
+        {
+          "id": 23,
+          "run_id": "32d6406673c843e5adc83511a3a1fcba",
+          "session_id": "04be66b883f3445ba77496f6772a21d5",
+          "kind": "stage_exit",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:54.918525+00:00",
+          "payload": {
+            "duration_ms": 10
+          }
+        }
+      ]
+    },
+    {
+      "summary": {
+        "scenario": "fatal_failure",
+        "architecture": "baseline",
+        "worker_llm_enabled": false,
+        "status": "completed",
+        "replans": 0,
+        "llm_calls": 2,
+        "agent_llm_calls": {
+          "Planner": 2,
+          "Worker": 0,
+          "LoggingAgent": 0
+        },
+        "duration_ms": 103.649,
+        "tool_requests": 1,
+        "cache_hits": 0,
+        "worker_recovered": false,
+        "stage_path": [
+          "analyze",
+          "plan",
+          "execute",
+          "evaluate",
+          "respond"
+        ]
+      },
+      "run": {
+        "id": "a1fb5339600841608191e936acb98c9d",
+        "session_id": "0f1b6cc9c96e4b40bbea7cf6495f91a4",
+        "status": "completed",
+        "request": {
+          "message": "구조 비교 테스트 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "session_id": null,
+          "mode": "agent",
+          "intent": "plan",
+          "conditions": null
+        },
+        "result": {
+          "agent_mode": "agent",
+          "intent": "knowledge",
+          "conditions": {
+            "token_address": null,
+            "starts_at": null,
+            "ends_at": null,
+            "interval_minutes": null,
+            "allowed_intervals": [],
+            "max_liquidity_calls": null,
+            "preferred_pool": null,
+            "require_volume": true,
+            "criteria": {
+              "top10_percent": null,
+              "large_transfer_amount": null,
+              "liquidity_drop_percent": null,
+              "volume_drop_percent": null,
+              "comparison_hours": 24
+            },
+            "check_calendar": false,
+            "saved_plan_id": null
+          },
+          "replans": 0,
+          "llm_calls": 2,
+          "checks": [],
+          "tools": [
+            "search_documents"
+          ],
+          "plan_draft": null,
+          "report": null,
+          "notice": "공개 데이터 기반 참고 정보이며 투자 조언이나 범죄·사기 판단이 아닙니다.",
+          "architecture": "baseline",
+          "excluded_candidates": [],
+          "worker_requests": [],
+          "answer": "판정 불가: 색인 없음",
+          "tool_failures": [
+            {
+              "tool": "search_documents",
+              "code": "NO_INDEX",
+              "message": "색인 없음"
+            }
+          ],
+          "execution_audit": {
+            "status": "이상 없음",
+            "findings": [],
+            "replan_count": 0,
+            "replan_threshold": 3,
+            "evidence_event_ids": [
+              5,
+              8
+            ],
+            "diagnosis": null,
+            "diagnosis_error": null,
+            "llm_calls": 0,
+            "checked_at": "2026-11-19T03:55:55.060877+00:00"
+          },
+          "agent_llm_calls": {
+            "Planner": 2,
+            "Worker": 0,
+            "LoggingAgent": 0
+          }
+        },
+        "created_at": "2026-11-19T03:55:54.961272+00:00",
+        "updated_at": "2026-11-19T03:55:55.065357+00:00"
+      },
+      "events": [
+        {
+          "id": 1,
+          "run_id": "a1fb5339600841608191e936acb98c9d",
+          "session_id": "0f1b6cc9c96e4b40bbea7cf6495f91a4",
+          "kind": "stage_enter",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:54.970735+00:00",
+          "payload": {}
+        },
+        {
+          "id": 2,
+          "run_id": "a1fb5339600841608191e936acb98c9d",
+          "session_id": "0f1b6cc9c96e4b40bbea7cf6495f91a4",
+          "kind": "decision",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:54.976736+00:00",
+          "payload": {
+            "intent": "knowledge",
+            "reason": "모의 구조 비교 요청",
+            "conditions": {
+              "token_address": null,
+              "starts_at": null,
+              "ends_at": null,
+              "interval_minutes": null,
+              "allowed_intervals": [],
+              "max_liquidity_calls": null,
+              "preferred_pool": null,
+              "require_volume": true,
+              "criteria": {
+                "top10_percent": null,
+                "large_transfer_amount": null,
+                "liquidity_drop_percent": null,
+                "volume_drop_percent": null,
+                "comparison_hours": 24
+              },
+              "check_calendar": false,
+              "saved_plan_id": null
+            },
+            "llm_used": true
+          }
+        },
+        {
+          "id": 3,
+          "run_id": "a1fb5339600841608191e936acb98c9d",
+          "session_id": "0f1b6cc9c96e4b40bbea7cf6495f91a4",
+          "kind": "stage_exit",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:54.981255+00:00",
+          "payload": {
+            "duration_ms": 6
+          }
+        },
+        {
+          "id": 4,
+          "run_id": "a1fb5339600841608191e936acb98c9d",
+          "session_id": "0f1b6cc9c96e4b40bbea7cf6495f91a4",
+          "kind": "stage_enter",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:54.991733+00:00",
+          "payload": {}
+        },
+        {
+          "id": 5,
+          "run_id": "a1fb5339600841608191e936acb98c9d",
+          "session_id": "0f1b6cc9c96e4b40bbea7cf6495f91a4",
+          "kind": "decision",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:54.997733+00:00",
+          "payload": {
+            "reason": "요청에 필요한 도구와 호출 순서를 확정했습니다.",
+            "tools": [
+              "search_documents"
+            ],
+            "llm_used": true
+          }
+        },
+        {
+          "id": 6,
+          "run_id": "a1fb5339600841608191e936acb98c9d",
+          "session_id": "0f1b6cc9c96e4b40bbea7cf6495f91a4",
+          "kind": "stage_exit",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:55.002788+00:00",
+          "payload": {
+            "duration_ms": 5
+          }
+        },
+        {
+          "id": 7,
+          "run_id": "a1fb5339600841608191e936acb98c9d",
+          "session_id": "0f1b6cc9c96e4b40bbea7cf6495f91a4",
+          "kind": "stage_enter",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:55.007794+00:00",
+          "payload": {}
+        },
+        {
+          "id": 8,
+          "run_id": "a1fb5339600841608191e936acb98c9d",
+          "session_id": "0f1b6cc9c96e4b40bbea7cf6495f91a4",
+          "kind": "tool_request",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:55.012300+00:00",
+          "payload": {
+            "tool": "search_documents",
+            "arguments": {
+              "query": "최초 용어",
+              "limit": 3
+            },
+            "argument_source": "user_conditions",
+            "task_id": "r0-t0",
+            "attempt": 0
+          }
+        },
+        {
+          "id": 9,
+          "run_id": "a1fb5339600841608191e936acb98c9d",
+          "session_id": "0f1b6cc9c96e4b40bbea7cf6495f91a4",
+          "kind": "tool_response",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:55.016300+00:00",
+          "payload": {
+            "tool": "search_documents",
+            "task_id": "r0-t0",
+            "attempt": 0,
+            "duration_ms": 0,
+            "summary": {
+              "provider": "Chroma",
+              "ok": false,
+              "error": {
+                "code": "NO_INDEX",
+                "message": "색인 없음"
+              }
+            },
+            "response_url": "/api/runs/a1fb5339600841608191e936acb98c9d/outputs/search_documents?event_id=9"
+          }
+        },
+        {
+          "id": 10,
+          "run_id": "a1fb5339600841608191e936acb98c9d",
+          "session_id": "0f1b6cc9c96e4b40bbea7cf6495f91a4",
+          "kind": "stage_exit",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:55.021862+00:00",
+          "payload": {
+            "duration_ms": 10
+          }
+        },
+        {
+          "id": 11,
+          "run_id": "a1fb5339600841608191e936acb98c9d",
+          "session_id": "0f1b6cc9c96e4b40bbea7cf6495f91a4",
+          "kind": "stage_enter",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:55.027869+00:00",
+          "payload": {}
+        },
+        {
+          "id": 12,
+          "run_id": "a1fb5339600841608191e936acb98c9d",
+          "session_id": "0f1b6cc9c96e4b40bbea7cf6495f91a4",
+          "kind": "stage_exit",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:55.033145+00:00",
+          "payload": {
+            "duration_ms": 0
+          }
+        },
+        {
+          "id": 13,
+          "run_id": "a1fb5339600841608191e936acb98c9d",
+          "session_id": "0f1b6cc9c96e4b40bbea7cf6495f91a4",
+          "kind": "stage_enter",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:55.038649+00:00",
+          "payload": {}
+        },
+        {
+          "id": 14,
+          "run_id": "a1fb5339600841608191e936acb98c9d",
+          "session_id": "0f1b6cc9c96e4b40bbea7cf6495f91a4",
+          "kind": "run_completed",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:55.048942+00:00",
+          "payload": {
+            "status": "completed",
+            "replans": 0,
+            "llm_calls": 2
+          }
+        },
+        {
+          "id": 15,
+          "run_id": "a1fb5339600841608191e936acb98c9d",
+          "session_id": "0f1b6cc9c96e4b40bbea7cf6495f91a4",
+          "kind": "stage_exit",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:55.054369+00:00",
+          "payload": {
+            "duration_ms": 11
+          }
+        }
+      ]
+    },
+    {
+      "summary": {
+        "scenario": "fatal_failure",
+        "architecture": "planner_worker",
+        "worker_llm_enabled": false,
+        "status": "completed",
+        "replans": 0,
+        "llm_calls": 2,
+        "agent_llm_calls": {
+          "Planner": 2,
+          "Worker": 0,
+          "LoggingAgent": 0
+        },
+        "duration_ms": 136.785,
+        "tool_requests": 1,
+        "cache_hits": 0,
+        "worker_recovered": false,
+        "stage_path": [
+          "analyze",
+          "plan",
+          "execute",
+          "verify",
+          "evaluate",
+          "respond"
+        ]
+      },
+      "run": {
+        "id": "cb1eeb3d91e84610abb72883c3ad8764",
+        "session_id": "1e6cb7889a9f48988e0ed9b568a38519",
+        "status": "completed",
+        "request": {
+          "message": "구조 비교 테스트 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "session_id": null,
+          "mode": "agent",
+          "intent": "plan",
+          "conditions": null
+        },
+        "result": {
+          "agent_mode": "agent",
+          "intent": "knowledge",
+          "conditions": {
+            "token_address": null,
+            "starts_at": null,
+            "ends_at": null,
+            "interval_minutes": null,
+            "allowed_intervals": [],
+            "max_liquidity_calls": null,
+            "preferred_pool": null,
+            "require_volume": true,
+            "criteria": {
+              "top10_percent": null,
+              "large_transfer_amount": null,
+              "liquidity_drop_percent": null,
+              "volume_drop_percent": null,
+              "comparison_hours": 24
+            },
+            "check_calendar": false,
+            "saved_plan_id": null
+          },
+          "replans": 0,
+          "llm_calls": 2,
+          "checks": [],
+          "tools": [
+            "search_documents"
+          ],
+          "plan_draft": null,
+          "report": null,
+          "notice": "공개 데이터 기반 참고 정보이며 투자 조언이나 범죄·사기 판단이 아닙니다.",
+          "architecture": "planner_worker",
+          "excluded_candidates": [],
+          "worker_requests": [],
+          "answer": "판정 불가: 색인 없음",
+          "tool_failures": [
+            {
+              "tool": "search_documents",
+              "code": "NO_INDEX",
+              "message": "색인 없음"
+            }
+          ],
+          "execution_audit": {
+            "status": "이상 없음",
+            "findings": [],
+            "replan_count": 0,
+            "replan_threshold": 3,
+            "evidence_event_ids": [
+              5,
+              6,
+              9
+            ],
+            "diagnosis": null,
+            "diagnosis_error": null,
+            "llm_calls": 0,
+            "checked_at": "2026-11-19T03:55:55.227804+00:00"
+          },
+          "agent_llm_calls": {
+            "Planner": 2,
+            "Worker": 0,
+            "LoggingAgent": 0
+          }
+        },
+        "created_at": "2026-11-19T03:55:55.095643+00:00",
+        "updated_at": "2026-11-19T03:55:55.232888+00:00"
+      },
+      "events": [
+        {
+          "id": 1,
+          "run_id": "cb1eeb3d91e84610abb72883c3ad8764",
+          "session_id": "1e6cb7889a9f48988e0ed9b568a38519",
+          "kind": "stage_enter",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:55.105190+00:00",
+          "payload": {}
+        },
+        {
+          "id": 2,
+          "run_id": "cb1eeb3d91e84610abb72883c3ad8764",
+          "session_id": "1e6cb7889a9f48988e0ed9b568a38519",
+          "kind": "decision",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:55.111704+00:00",
+          "payload": {
+            "intent": "knowledge",
+            "reason": "모의 구조 비교 요청",
+            "conditions": {
+              "token_address": null,
+              "starts_at": null,
+              "ends_at": null,
+              "interval_minutes": null,
+              "allowed_intervals": [],
+              "max_liquidity_calls": null,
+              "preferred_pool": null,
+              "require_volume": true,
+              "criteria": {
+                "top10_percent": null,
+                "large_transfer_amount": null,
+                "liquidity_drop_percent": null,
+                "volume_drop_percent": null,
+                "comparison_hours": 24
+              },
+              "check_calendar": false,
+              "saved_plan_id": null
+            },
+            "llm_used": true
+          }
+        },
+        {
+          "id": 3,
+          "run_id": "cb1eeb3d91e84610abb72883c3ad8764",
+          "session_id": "1e6cb7889a9f48988e0ed9b568a38519",
+          "kind": "stage_exit",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:55.116696+00:00",
+          "payload": {
+            "duration_ms": 7
+          }
+        },
+        {
+          "id": 4,
+          "run_id": "cb1eeb3d91e84610abb72883c3ad8764",
+          "session_id": "1e6cb7889a9f48988e0ed9b568a38519",
+          "kind": "stage_enter",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:55.123005+00:00",
+          "payload": {}
+        },
+        {
+          "id": 5,
+          "run_id": "cb1eeb3d91e84610abb72883c3ad8764",
+          "session_id": "1e6cb7889a9f48988e0ed9b568a38519",
+          "kind": "decision",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:55.128530+00:00",
+          "payload": {
+            "reason": "요청에 필요한 도구와 호출 순서를 확정했습니다.",
+            "tools": [
+              "search_documents"
+            ],
+            "llm_used": true
+          }
+        },
+        {
+          "id": 6,
+          "run_id": "cb1eeb3d91e84610abb72883c3ad8764",
+          "session_id": "1e6cb7889a9f48988e0ed9b568a38519",
+          "kind": "agent_message",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:55.133526+00:00",
+          "payload": {
+            "sender": "Planner",
+            "recipient": "Worker",
+            "message_type": "task_list",
+            "message": {
+              "revision": 0,
+              "tasks": [
+                {
+                  "id": "r0-t0",
+                  "tool": "search_documents",
+                  "arguments": {
+                    "query": "최초 용어",
+                    "limit": 3
+                  },
+                  "fixed_arguments": {},
+                  "depends_on": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": 7,
+          "run_id": "cb1eeb3d91e84610abb72883c3ad8764",
+          "session_id": "1e6cb7889a9f48988e0ed9b568a38519",
+          "kind": "stage_exit",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:55.138027+00:00",
+          "payload": {
+            "duration_ms": 11
+          }
+        },
+        {
+          "id": 8,
+          "run_id": "cb1eeb3d91e84610abb72883c3ad8764",
+          "session_id": "1e6cb7889a9f48988e0ed9b568a38519",
+          "kind": "stage_enter",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:55.145035+00:00",
+          "payload": {}
+        },
+        {
+          "id": 9,
+          "run_id": "cb1eeb3d91e84610abb72883c3ad8764",
+          "session_id": "1e6cb7889a9f48988e0ed9b568a38519",
+          "kind": "tool_request",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:55.150092+00:00",
+          "payload": {
+            "tool": "search_documents",
+            "arguments": {
+              "query": "최초 용어",
+              "limit": 3
+            },
+            "argument_source": "user_conditions",
+            "task_id": "r0-t0",
+            "attempt": 0
+          }
+        },
+        {
+          "id": 10,
+          "run_id": "cb1eeb3d91e84610abb72883c3ad8764",
+          "session_id": "1e6cb7889a9f48988e0ed9b568a38519",
+          "kind": "tool_response",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:55.155120+00:00",
+          "payload": {
+            "tool": "search_documents",
+            "task_id": "r0-t0",
+            "attempt": 0,
+            "duration_ms": 0,
+            "summary": {
+              "provider": "Chroma",
+              "ok": false,
+              "error": {
+                "code": "NO_INDEX",
+                "message": "색인 없음"
+              }
+            },
+            "response_url": "/api/runs/cb1eeb3d91e84610abb72883c3ad8764/outputs/search_documents?event_id=10"
+          }
+        },
+        {
+          "id": 11,
+          "run_id": "cb1eeb3d91e84610abb72883c3ad8764",
+          "session_id": "1e6cb7889a9f48988e0ed9b568a38519",
+          "kind": "agent_message",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:55.160652+00:00",
+          "payload": {
+            "sender": "Worker",
+            "recipient": "Planner",
+            "message_type": "work_result",
+            "message": {
+              "task_id": "r0-t0",
+              "tool": "search_documents",
+              "response": {
+                "ok": false,
+                "error": {
+                  "code": "NO_INDEX",
+                  "message": "색인 없음"
+                }
+              },
+              "arguments": {
+                "query": "최초 용어",
+                "limit": 3
+              },
+              "attempts": 1,
+              "llm_calls": 0,
+              "request_replan": false,
+              "reason": "색인 없음"
+            }
+          }
+        },
+        {
+          "id": 12,
+          "run_id": "cb1eeb3d91e84610abb72883c3ad8764",
+          "session_id": "1e6cb7889a9f48988e0ed9b568a38519",
+          "kind": "stage_exit",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:55.164961+00:00",
+          "payload": {
+            "duration_ms": 16
+          }
+        },
+        {
+          "id": 13,
+          "run_id": "cb1eeb3d91e84610abb72883c3ad8764",
+          "session_id": "1e6cb7889a9f48988e0ed9b568a38519",
+          "kind": "stage_enter",
+          "stage": "verify",
+          "timestamp": "2026-11-19T03:55:55.171353+00:00",
+          "payload": {}
+        },
+        {
+          "id": 14,
+          "run_id": "cb1eeb3d91e84610abb72883c3ad8764",
+          "session_id": "1e6cb7889a9f48988e0ed9b568a38519",
+          "kind": "agent_message",
+          "stage": "verify",
+          "timestamp": "2026-11-19T03:55:55.182145+00:00",
+          "payload": {
+            "sender": "LoggingAgent",
+            "recipient": "Planner",
+            "message_type": "verification",
+            "message": {
+              "status": "이상 없음",
+              "findings": [],
+              "replan_count": 0,
+              "replan_threshold": 3,
+              "evidence_event_ids": [
+                5,
+                6,
+                9
+              ],
+              "diagnosis": null,
+              "diagnosis_error": null,
+              "llm_calls": 0,
+              "checked_at": "2026-11-19T03:55:55.177855+00:00"
+            }
+          }
+        },
+        {
+          "id": 15,
+          "run_id": "cb1eeb3d91e84610abb72883c3ad8764",
+          "session_id": "1e6cb7889a9f48988e0ed9b568a38519",
+          "kind": "stage_exit",
+          "stage": "verify",
+          "timestamp": "2026-11-19T03:55:55.187653+00:00",
+          "payload": {
+            "duration_ms": 12
+          }
+        },
+        {
+          "id": 16,
+          "run_id": "cb1eeb3d91e84610abb72883c3ad8764",
+          "session_id": "1e6cb7889a9f48988e0ed9b568a38519",
+          "kind": "stage_enter",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:55.193918+00:00",
+          "payload": {}
+        },
+        {
+          "id": 17,
+          "run_id": "cb1eeb3d91e84610abb72883c3ad8764",
+          "session_id": "1e6cb7889a9f48988e0ed9b568a38519",
+          "kind": "stage_exit",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:55.198975+00:00",
+          "payload": {
+            "duration_ms": 0
+          }
+        },
+        {
+          "id": 18,
+          "run_id": "cb1eeb3d91e84610abb72883c3ad8764",
+          "session_id": "1e6cb7889a9f48988e0ed9b568a38519",
+          "kind": "stage_enter",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:55.204979+00:00",
+          "payload": {}
+        },
+        {
+          "id": 19,
+          "run_id": "cb1eeb3d91e84610abb72883c3ad8764",
+          "session_id": "1e6cb7889a9f48988e0ed9b568a38519",
+          "kind": "run_completed",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:55.215499+00:00",
+          "payload": {
+            "status": "completed",
+            "replans": 0,
+            "llm_calls": 2
+          }
+        },
+        {
+          "id": 20,
+          "run_id": "cb1eeb3d91e84610abb72883c3ad8764",
+          "session_id": "1e6cb7889a9f48988e0ed9b568a38519",
+          "kind": "stage_exit",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:55.220687+00:00",
+          "payload": {
+            "duration_ms": 11
+          }
+        }
+      ]
+    },
+    {
+      "summary": {
+        "scenario": "fatal_failure",
+        "architecture": "planner_worker",
+        "worker_llm_enabled": true,
+        "status": "completed",
+        "replans": 0,
+        "llm_calls": 2,
+        "agent_llm_calls": {
+          "Planner": 2,
+          "Worker": 0,
+          "LoggingAgent": 0
+        },
+        "duration_ms": 138.91,
+        "tool_requests": 1,
+        "cache_hits": 0,
+        "worker_recovered": false,
+        "stage_path": [
+          "analyze",
+          "plan",
+          "execute",
+          "verify",
+          "evaluate",
+          "respond"
+        ]
+      },
+      "run": {
+        "id": "39e1392131e0489c8c5b6aa35d96b306",
+        "session_id": "61eb06a229da496b8fecdbf0c7e14612",
+        "status": "completed",
+        "request": {
+          "message": "구조 비교 테스트 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "session_id": null,
+          "mode": "agent",
+          "intent": "plan",
+          "conditions": null
+        },
+        "result": {
+          "agent_mode": "agent",
+          "intent": "knowledge",
+          "conditions": {
+            "token_address": null,
+            "starts_at": null,
+            "ends_at": null,
+            "interval_minutes": null,
+            "allowed_intervals": [],
+            "max_liquidity_calls": null,
+            "preferred_pool": null,
+            "require_volume": true,
+            "criteria": {
+              "top10_percent": null,
+              "large_transfer_amount": null,
+              "liquidity_drop_percent": null,
+              "volume_drop_percent": null,
+              "comparison_hours": 24
+            },
+            "check_calendar": false,
+            "saved_plan_id": null
+          },
+          "replans": 0,
+          "llm_calls": 2,
+          "checks": [],
+          "tools": [
+            "search_documents"
+          ],
+          "plan_draft": null,
+          "report": null,
+          "notice": "공개 데이터 기반 참고 정보이며 투자 조언이나 범죄·사기 판단이 아닙니다.",
+          "architecture": "planner_worker",
+          "excluded_candidates": [],
+          "worker_requests": [],
+          "answer": "판정 불가: 색인 없음",
+          "tool_failures": [
+            {
+              "tool": "search_documents",
+              "code": "NO_INDEX",
+              "message": "색인 없음"
+            }
+          ],
+          "execution_audit": {
+            "status": "이상 없음",
+            "findings": [],
+            "replan_count": 0,
+            "replan_threshold": 3,
+            "evidence_event_ids": [
+              5,
+              6,
+              9
+            ],
+            "diagnosis": null,
+            "diagnosis_error": null,
+            "llm_calls": 0,
+            "checked_at": "2026-11-19T03:55:55.397592+00:00"
+          },
+          "agent_llm_calls": {
+            "Planner": 2,
+            "Worker": 0,
+            "LoggingAgent": 0
+          }
+        },
+        "created_at": "2026-11-19T03:55:55.261749+00:00",
+        "updated_at": "2026-11-19T03:55:55.402233+00:00"
+      },
+      "events": [
+        {
+          "id": 1,
+          "run_id": "39e1392131e0489c8c5b6aa35d96b306",
+          "session_id": "61eb06a229da496b8fecdbf0c7e14612",
+          "kind": "stage_enter",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:55.273259+00:00",
+          "payload": {}
+        },
+        {
+          "id": 2,
+          "run_id": "39e1392131e0489c8c5b6aa35d96b306",
+          "session_id": "61eb06a229da496b8fecdbf0c7e14612",
+          "kind": "decision",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:55.280769+00:00",
+          "payload": {
+            "intent": "knowledge",
+            "reason": "모의 구조 비교 요청",
+            "conditions": {
+              "token_address": null,
+              "starts_at": null,
+              "ends_at": null,
+              "interval_minutes": null,
+              "allowed_intervals": [],
+              "max_liquidity_calls": null,
+              "preferred_pool": null,
+              "require_volume": true,
+              "criteria": {
+                "top10_percent": null,
+                "large_transfer_amount": null,
+                "liquidity_drop_percent": null,
+                "volume_drop_percent": null,
+                "comparison_hours": 24
+              },
+              "check_calendar": false,
+              "saved_plan_id": null
+            },
+            "llm_used": true
+          }
+        },
+        {
+          "id": 3,
+          "run_id": "39e1392131e0489c8c5b6aa35d96b306",
+          "session_id": "61eb06a229da496b8fecdbf0c7e14612",
+          "kind": "stage_exit",
+          "stage": "analyze",
+          "timestamp": "2026-11-19T03:55:55.285765+00:00",
+          "payload": {
+            "duration_ms": 7
+          }
+        },
+        {
+          "id": 4,
+          "run_id": "39e1392131e0489c8c5b6aa35d96b306",
+          "session_id": "61eb06a229da496b8fecdbf0c7e14612",
+          "kind": "stage_enter",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:55.291764+00:00",
+          "payload": {}
+        },
+        {
+          "id": 5,
+          "run_id": "39e1392131e0489c8c5b6aa35d96b306",
+          "session_id": "61eb06a229da496b8fecdbf0c7e14612",
+          "kind": "decision",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:55.296766+00:00",
+          "payload": {
+            "reason": "요청에 필요한 도구와 호출 순서를 확정했습니다.",
+            "tools": [
+              "search_documents"
+            ],
+            "llm_used": true
+          }
+        },
+        {
+          "id": 6,
+          "run_id": "39e1392131e0489c8c5b6aa35d96b306",
+          "session_id": "61eb06a229da496b8fecdbf0c7e14612",
+          "kind": "agent_message",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:55.302273+00:00",
+          "payload": {
+            "sender": "Planner",
+            "recipient": "Worker",
+            "message_type": "task_list",
+            "message": {
+              "revision": 0,
+              "tasks": [
+                {
+                  "id": "r0-t0",
+                  "tool": "search_documents",
+                  "arguments": {
+                    "query": "최초 용어",
+                    "limit": 3
+                  },
+                  "fixed_arguments": {},
+                  "depends_on": []
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": 7,
+          "run_id": "39e1392131e0489c8c5b6aa35d96b306",
+          "session_id": "61eb06a229da496b8fecdbf0c7e14612",
+          "kind": "stage_exit",
+          "stage": "plan",
+          "timestamp": "2026-11-19T03:55:55.309786+00:00",
+          "payload": {
+            "duration_ms": 13
+          }
+        },
+        {
+          "id": 8,
+          "run_id": "39e1392131e0489c8c5b6aa35d96b306",
+          "session_id": "61eb06a229da496b8fecdbf0c7e14612",
+          "kind": "stage_enter",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:55.316540+00:00",
+          "payload": {}
+        },
+        {
+          "id": 9,
+          "run_id": "39e1392131e0489c8c5b6aa35d96b306",
+          "session_id": "61eb06a229da496b8fecdbf0c7e14612",
+          "kind": "tool_request",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:55.321078+00:00",
+          "payload": {
+            "tool": "search_documents",
+            "arguments": {
+              "query": "최초 용어",
+              "limit": 3
+            },
+            "argument_source": "user_conditions",
+            "task_id": "r0-t0",
+            "attempt": 0
+          }
+        },
+        {
+          "id": 10,
+          "run_id": "39e1392131e0489c8c5b6aa35d96b306",
+          "session_id": "61eb06a229da496b8fecdbf0c7e14612",
+          "kind": "tool_response",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:55.326078+00:00",
+          "payload": {
+            "tool": "search_documents",
+            "task_id": "r0-t0",
+            "attempt": 0,
+            "duration_ms": 0,
+            "summary": {
+              "provider": "Chroma",
+              "ok": false,
+              "error": {
+                "code": "NO_INDEX",
+                "message": "색인 없음"
+              }
+            },
+            "response_url": "/api/runs/39e1392131e0489c8c5b6aa35d96b306/outputs/search_documents?event_id=10"
+          }
+        },
+        {
+          "id": 11,
+          "run_id": "39e1392131e0489c8c5b6aa35d96b306",
+          "session_id": "61eb06a229da496b8fecdbf0c7e14612",
+          "kind": "agent_message",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:55.331587+00:00",
+          "payload": {
+            "sender": "Worker",
+            "recipient": "Planner",
+            "message_type": "work_result",
+            "message": {
+              "task_id": "r0-t0",
+              "tool": "search_documents",
+              "response": {
+                "ok": false,
+                "error": {
+                  "code": "NO_INDEX",
+                  "message": "색인 없음"
+                }
+              },
+              "arguments": {
+                "query": "최초 용어",
+                "limit": 3
+              },
+              "attempts": 1,
+              "llm_calls": 0,
+              "request_replan": false,
+              "reason": "색인 없음"
+            }
+          }
+        },
+        {
+          "id": 12,
+          "run_id": "39e1392131e0489c8c5b6aa35d96b306",
+          "session_id": "61eb06a229da496b8fecdbf0c7e14612",
+          "kind": "stage_exit",
+          "stage": "execute",
+          "timestamp": "2026-11-19T03:55:55.336589+00:00",
+          "payload": {
+            "duration_ms": 15
+          }
+        },
+        {
+          "id": 13,
+          "run_id": "39e1392131e0489c8c5b6aa35d96b306",
+          "session_id": "61eb06a229da496b8fecdbf0c7e14612",
+          "kind": "stage_enter",
+          "stage": "verify",
+          "timestamp": "2026-11-19T03:55:55.342091+00:00",
+          "payload": {}
+        },
+        {
+          "id": 14,
+          "run_id": "39e1392131e0489c8c5b6aa35d96b306",
+          "session_id": "61eb06a229da496b8fecdbf0c7e14612",
+          "kind": "agent_message",
+          "stage": "verify",
+          "timestamp": "2026-11-19T03:55:55.352455+00:00",
+          "payload": {
+            "sender": "LoggingAgent",
+            "recipient": "Planner",
+            "message_type": "verification",
+            "message": {
+              "status": "이상 없음",
+              "findings": [],
+              "replan_count": 0,
+              "replan_threshold": 3,
+              "evidence_event_ids": [
+                5,
+                6,
+                9
+              ],
+              "diagnosis": null,
+              "diagnosis_error": null,
+              "llm_calls": 0,
+              "checked_at": "2026-11-19T03:55:55.348446+00:00"
+            }
+          }
+        },
+        {
+          "id": 15,
+          "run_id": "39e1392131e0489c8c5b6aa35d96b306",
+          "session_id": "61eb06a229da496b8fecdbf0c7e14612",
+          "kind": "stage_exit",
+          "stage": "verify",
+          "timestamp": "2026-11-19T03:55:55.357956+00:00",
+          "payload": {
+            "duration_ms": 11
+          }
+        },
+        {
+          "id": 16,
+          "run_id": "39e1392131e0489c8c5b6aa35d96b306",
+          "session_id": "61eb06a229da496b8fecdbf0c7e14612",
+          "kind": "stage_enter",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:55.362969+00:00",
+          "payload": {}
+        },
+        {
+          "id": 17,
+          "run_id": "39e1392131e0489c8c5b6aa35d96b306",
+          "session_id": "61eb06a229da496b8fecdbf0c7e14612",
+          "kind": "stage_exit",
+          "stage": "evaluate",
+          "timestamp": "2026-11-19T03:55:55.367618+00:00",
+          "payload": {
+            "duration_ms": 0
+          }
+        },
+        {
+          "id": 18,
+          "run_id": "39e1392131e0489c8c5b6aa35d96b306",
+          "session_id": "61eb06a229da496b8fecdbf0c7e14612",
+          "kind": "stage_enter",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:55.374661+00:00",
+          "payload": {}
+        },
+        {
+          "id": 19,
+          "run_id": "39e1392131e0489c8c5b6aa35d96b306",
+          "session_id": "61eb06a229da496b8fecdbf0c7e14612",
+          "kind": "run_completed",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:55.384074+00:00",
+          "payload": {
+            "status": "completed",
+            "replans": 0,
+            "llm_calls": 2
+          }
+        },
+        {
+          "id": 20,
+          "run_id": "39e1392131e0489c8c5b6aa35d96b306",
+          "session_id": "61eb06a229da496b8fecdbf0c7e14612",
+          "kind": "stage_exit",
+          "stage": "respond",
+          "timestamp": "2026-11-19T03:55:55.390584+00:00",
+          "payload": {
+            "duration_ms": 12
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -3,11 +3,11 @@
     "network": "ethereum",
     "llm_configured": true
   },
-  "run_id": "336a942d0f474625822c089c9a7dd319",
+  "run_id": "87f0978b11724b99bd1b02a46087a44e",
   "status": "completed",
   "replans": 1,
   "llm_calls": 2,
-  "event_count": 34,
+  "event_count": 45,
   "tools": [
     "find_token_pools",
     "get_token_security",
