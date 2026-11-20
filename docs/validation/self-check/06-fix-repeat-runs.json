@@ -1,0 +1,204 @@
+{
+  "request": "이더리움 토큰 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48를 내일 14시부터 16시까지 관찰하는 계획을 만들어줘. 5분 간격을 선호하지만 유동성 조회는 최대 20회로 제한하고, 부족하면 10분 간격도 허용할게. 유동성이 24시간 전보다 30% 이상 줄면 관찰 필요로 봐줘. 컨트랙트 소스 검증 여부도 확인해줘.",
+  "runs": [
+    {
+      "run_id": "527961e27fb243c380ee463867ca1933",
+      "status": "completed",
+      "error": null,
+      "replans": 1,
+      "llm_calls": 2,
+      "llm_selected": [
+        "find_token_pools",
+        "get_contract_source"
+      ],
+      "supplemented": [
+        "get_token_security",
+        "get_token_transfers"
+      ],
+      "plan_reason": "요청에 필요한 도구와 호출 순서를 확정했습니다. 계획 생성에 필수인 get_token_security, get_token_transfers을(를) 모델이 선택하지 않아 확정 조건으로 규칙에 따라 추가했습니다.",
+      "tools_called": [
+        "find_token_pools",
+        "get_contract_source",
+        "get_token_security",
+        "get_token_transfers"
+      ],
+      "samples": 13,
+      "audit": "이상 없음",
+      "duration_ms": 13910.7
+    },
+    {
+      "run_id": "d12348e7058a4b988dcb54b5b94e5151",
+      "status": "completed",
+      "error": null,
+      "replans": 1,
+      "llm_calls": 2,
+      "llm_selected": [
+        "find_token_pools",
+        "get_token_security",
+        "get_token_transfers",
+        "get_contract_source"
+      ],
+      "supplemented": [],
+      "plan_reason": "요청에 필요한 도구와 호출 순서를 확정했습니다.",
+      "tools_called": [
+        "find_token_pools",
+        "get_token_security",
+        "get_token_transfers",
+        "get_contract_source"
+      ],
+      "samples": 13,
+      "audit": "이상 없음",
+      "duration_ms": 14628.9
+    },
+    {
+      "run_id": "18ab9ddbab8444f5a5ac819088b57e84",
+      "status": "completed",
+      "error": null,
+      "replans": 1,
+      "llm_calls": 2,
+      "llm_selected": [
+        "find_token_pools",
+        "get_token_security",
+        "get_token_transfers",
+        "get_contract_source"
+      ],
+      "supplemented": [],
+      "plan_reason": "요청에 필요한 도구와 호출 순서를 확정했습니다.",
+      "tools_called": [
+        "find_token_pools",
+        "get_token_security",
+        "get_token_transfers",
+        "get_contract_source"
+      ],
+      "samples": 13,
+      "audit": "이상 없음",
+      "duration_ms": 15624.2
+    },
+    {
+      "run_id": "6d37aa723c6843c384ae78d3914aa661",
+      "status": "completed",
+      "error": null,
+      "replans": 1,
+      "llm_calls": 2,
+      "llm_selected": [
+        "find_token_pools",
+        "get_token_security",
+        "get_token_transfers",
+        "get_contract_source"
+      ],
+      "supplemented": [],
+      "plan_reason": "요청에 필요한 도구와 호출 순서를 확정했습니다.",
+      "tools_called": [
+        "find_token_pools",
+        "get_token_security",
+        "get_token_transfers",
+        "get_contract_source"
+      ],
+      "samples": 13,
+      "audit": "이상 없음",
+      "duration_ms": 15328.9
+    },
+    {
+      "run_id": "b8b17979944249f2965fa40cf169c8a7",
+      "status": "completed",
+      "error": null,
+      "replans": 1,
+      "llm_calls": 2,
+      "llm_selected": [
+        "find_token_pools",
+        "get_token_security",
+        "get_token_transfers",
+        "get_contract_source"
+      ],
+      "supplemented": [],
+      "plan_reason": "요청에 필요한 도구와 호출 순서를 확정했습니다.",
+      "tools_called": [
+        "find_token_pools",
+        "get_token_security",
+        "get_token_transfers",
+        "get_contract_source"
+      ],
+      "samples": 13,
+      "audit": "이상 없음",
+      "duration_ms": 14954.8
+    },
+    {
+      "run_id": "01fdf72a2c3c472d917ecd6afe1ed759",
+      "status": "completed",
+      "error": null,
+      "replans": 1,
+      "llm_calls": 2,
+      "llm_selected": [
+        "find_token_pools",
+        "get_token_security"
+      ],
+      "supplemented": [
+        "get_token_transfers"
+      ],
+      "plan_reason": "요청에 필요한 도구와 호출 순서를 확정했습니다. 계획 생성에 필수인 get_token_transfers을(를) 모델이 선택하지 않아 확정 조건으로 규칙에 따라 추가했습니다.",
+      "tools_called": [
+        "find_token_pools",
+        "get_token_security",
+        "get_token_transfers"
+      ],
+      "samples": 13,
+      "audit": "이상 없음",
+      "duration_ms": 13445.4
+    },
+    {
+      "run_id": "2d6b5a4187924462a30db82b558bf6b6",
+      "status": "completed",
+      "error": null,
+      "replans": 1,
+      "llm_calls": 2,
+      "llm_selected": [
+        "find_token_pools",
+        "get_token_security",
+        "get_contract_source"
+      ],
+      "supplemented": [
+        "get_token_transfers"
+      ],
+      "plan_reason": "요청에 필요한 도구와 호출 순서를 확정했습니다. 계획 생성에 필수인 get_token_transfers을(를) 모델이 선택하지 않아 확정 조건으로 규칙에 따라 추가했습니다.",
+      "tools_called": [
+        "find_token_pools",
+        "get_token_security",
+        "get_contract_source",
+        "get_token_transfers"
+      ],
+      "samples": 13,
+      "audit": "이상 없음",
+      "duration_ms": 14534.4
+    },
+    {
+      "run_id": "c27a12b01cbb42cfaf9b36dc8d9c0806",
+      "status": "completed",
+      "error": null,
+      "replans": 1,
+      "llm_calls": 2,
+      "llm_selected": [
+        "find_token_pools",
+        "get_token_security",
+        "get_token_transfers",
+        "get_contract_source"
+      ],
+      "supplemented": [],
+      "plan_reason": "요청에 필요한 도구와 호출 순서를 확정했습니다.",
+      "tools_called": [
+        "find_token_pools",
+        "get_token_security",
+        "get_token_transfers",
+        "get_contract_source"
+      ],
+      "samples": 13,
+      "audit": "이상 없음",
+      "duration_ms": 15083.5
+    }
+  ],
+  "checked_at": "2026-11-20T04:41:02.852685+00:00",
+  "summary": {
+    "runs": 8,
+    "completed": 8,
+    "llm_omitted_required_tool": 3
+  }
+}

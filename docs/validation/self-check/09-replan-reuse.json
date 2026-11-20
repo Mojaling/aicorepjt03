@@ -1,0 +1,38 @@
+{
+  "item": 9,
+  "requirement": "F3009",
+  "checked_at": "2026-11-20T04:41:31.487619+00:00",
+  "checks": [
+    {
+      "check": "제약 미충족 → 허용한 10분으로 재계획 1회",
+      "passed": true,
+      "detail": [
+        {
+          "attempt": 1,
+          "changes": {
+            "interval": 10
+          },
+          "reason": "명시적으로 허용한 주기 또는 동일 토큰의 다른 풀로 관찰 계획을 다시 구성합니다."
+        }
+      ]
+    },
+    {
+      "check": "재계획 후 확보한 Tool 결과는 재호출 없이 재사용(tool_cached), 동일 Tool 요청 1회씩",
+      "passed": true,
+      "detail": {
+        "tool_requests": {
+          "find_token_pools": 1,
+          "get_token_security": 1,
+          "get_token_transfers": 1,
+          "get_contract_source": 1
+        },
+        "tool_cached": [
+          "find_token_pools",
+          "get_token_security",
+          "get_token_transfers",
+          "get_contract_source"
+        ]
+      }
+    }
+  ]
+}

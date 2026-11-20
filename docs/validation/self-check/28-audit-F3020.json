@@ -1,0 +1,210 @@
+{
+  "item": 28,
+  "requirement": "F3020",
+  "checked_at": "2026-11-20T03:43:29.303195+00:00",
+  "checks": [
+    {
+      "check": "반복 호출 → 경고(REPEATED_INPUT) 식별, 근거 event_ids 포함",
+      "passed": true,
+      "detail": [
+        {
+          "code": "REPEATED_INPUT",
+          "message": "동일 도구·동일 입력이 실제로 반복 호출됐습니다.",
+          "event_ids": [
+            9,
+            23
+          ]
+        }
+      ]
+    },
+    {
+      "check": "반복 호출 → 실패 원인 분석(실제 GMS)이 findings와 분리된 diagnosis 필드로 붙음, LLM 1회",
+      "passed": true,
+      "detail": {
+        "agent": "Planner",
+        "cause": "동일 도구와 동일 입력이 반복적으로 호출되어 실행 과정에 비효율성이 발생했습니다.",
+        "correction": "도구 호출 로직에서 동일 입력을 중복 실행하지 않도록 입력 검증 및 조건부 호출 로직을 추가해야 합니다."
+      }
+    },
+    {
+      "check": "계획에 없던 Tool → 경고(UNPLANNED_TOOL) 식별, 근거 event_ids 포함",
+      "passed": true,
+      "detail": [
+        {
+          "code": "UNPLANNED_TOOL",
+          "message": "계획에 없던 도구가 호출됐습니다.",
+          "event_ids": [
+            23
+          ]
+        }
+      ]
+    },
+    {
+      "check": "계획에 없던 Tool → 실패 원인 분석(실제 GMS)이 findings와 분리된 diagnosis 필드로 붙음, LLM 1회",
+      "passed": true,
+      "detail": {
+        "agent": "Planner",
+        "cause": "계획에 없던 도구가 호출되어 이상 징후가 발생했습니다.",
+        "correction": "계획 단계에서 사용될 도구를 명확히 정의하고, 계획에 없는 도구 호출을 방지하는 검증 절차를 추가해야 합니다."
+      }
+    },
+    {
+      "check": "과도한 재계획 → 경고(EXCESSIVE_REPLAN) 식별, 근거 event_ids 포함",
+      "passed": true,
+      "detail": [
+        {
+          "code": "EXCESSIVE_REPLAN",
+          "message": "재계획 3회가 관찰 기준 2회를 초과했습니다.",
+          "event_ids": [
+            29,
+            48,
+            67
+          ]
+        }
+      ]
+    },
+    {
+      "check": "과도한 재계획 → 실패 원인 분석(실제 GMS)이 findings와 분리된 diagnosis 필드로 붙음, LLM 1회",
+      "passed": true,
+      "detail": {
+        "agent": "Planner",
+        "cause": "재계획이 기준 횟수인 2회를 초과하여 3회 발생했습니다.",
+        "correction": "재계획 빈도를 줄이기 위해 계획 수립 시 목표와 제약 조건을 명확히 설정하고, 초기 계획의 정확성을 높여야 합니다."
+      }
+    },
+    {
+      "check": "경고 없이 정상 종료한 실행 → 이상 없음, LLM 0회",
+      "passed": true,
+      "detail": {
+        "status": "이상 없음",
+        "findings": [],
+        "llm_calls": 0
+      }
+    },
+    {
+      "check": "이벤트(근거)가 없는 세션 → \"이상 없음\"이 아니라 \"판정 불가\"",
+      "passed": true,
+      "detail": {
+        "status": "판정 불가",
+        "findings": [],
+        "llm_calls": 0
+      }
+    },
+    {
+      "check": "판단 결과를 메인 Agent(Planner)가 참조: verification 메시지 → 작업 목록 재구성, 결과에 execution_audit 포함",
+      "passed": true,
+      "detail": {
+        "verification_to_planner": [
+          "이상 징후",
+          "이상 징후"
+        ],
+        "task_list_revisions": [
+          0,
+          1
+        ],
+        "execution_audit": "이상 징후"
+      }
+    }
+  ],
+  "cases": {
+    "반복 호출": {
+      "run_id": "7c5a68ed48a647e598b2788a7ddbc98e",
+      "in_run_audit": "이상 징후",
+      "replans": 1,
+      "findings": [
+        {
+          "code": "REPEATED_INPUT",
+          "message": "동일 도구·동일 입력이 실제로 반복 호출됐습니다.",
+          "event_ids": [
+            9,
+            23
+          ]
+        }
+      ],
+      "status": "이상 징후",
+      "diagnosis": {
+        "agent": "Planner",
+        "cause": "동일 도구와 동일 입력이 반복적으로 호출되어 실행 과정에 비효율성이 발생했습니다.",
+        "correction": "도구 호출 로직에서 동일 입력을 중복 실행하지 않도록 입력 검증 및 조건부 호출 로직을 추가해야 합니다."
+      },
+      "diagnosis_error": null,
+      "llm_calls": 1
+    },
+    "계획에 없던 Tool": {
+      "run_id": "0ce30ce3c6b745b5a46e17730d9055ef",
+      "in_run_audit": "이상 징후",
+      "replans": 1,
+      "findings": [
+        {
+          "code": "UNPLANNED_TOOL",
+          "message": "계획에 없던 도구가 호출됐습니다.",
+          "event_ids": [
+            23
+          ]
+        }
+      ],
+      "status": "이상 징후",
+      "diagnosis": {
+        "agent": "Planner",
+        "cause": "계획에 없던 도구가 호출되어 이상 징후가 발생했습니다.",
+        "correction": "계획 단계에서 사용될 도구를 명확히 정의하고, 계획에 없는 도구 호출을 방지하는 검증 절차를 추가해야 합니다."
+      },
+      "diagnosis_error": null,
+      "llm_calls": 1
+    },
+    "과도한 재계획": {
+      "run_id": "fb4695d3a3b94ecc98b71a6220cbd8f2",
+      "in_run_audit": "이상 징후",
+      "replans": 3,
+      "findings": [
+        {
+          "code": "EXCESSIVE_REPLAN",
+          "message": "재계획 3회가 관찰 기준 2회를 초과했습니다.",
+          "event_ids": [
+            29,
+            48,
+            67
+          ]
+        }
+      ],
+      "status": "이상 징후",
+      "diagnosis": {
+        "agent": "Planner",
+        "cause": "재계획이 기준 횟수인 2회를 초과하여 3회 발생했습니다.",
+        "correction": "재계획 빈도를 줄이기 위해 계획 수립 시 목표와 제약 조건을 명확히 설정하고, 초기 계획의 정확성을 높여야 합니다."
+      },
+      "diagnosis_error": null,
+      "llm_calls": 1
+    }
+  },
+  "normal": {
+    "status": "이상 없음",
+    "findings": [],
+    "replan_count": 0,
+    "replan_threshold": 3,
+    "evidence_event_ids": [
+      5,
+      6,
+      9,
+      12,
+      15,
+      18
+    ],
+    "diagnosis": null,
+    "diagnosis_error": null,
+    "llm_calls": 0,
+    "checked_at": "2026-11-20T03:43:29.280631+00:00"
+  },
+  "no_event": {
+    "status": "판정 불가",
+    "findings": [],
+    "replan_count": 0,
+    "replan_threshold": 3,
+    "evidence_event_ids": [],
+    "diagnosis": null,
+    "diagnosis_error": null,
+    "llm_calls": 0,
+    "checked_at": "2026-11-20T03:43:29.298282+00:00"
+  },
+  "data_kind": "실제 LangGraph·로깅·SQLite + 모의 제공자. 반복 호출·계획 외 Tool은 원본 로그에 이벤트를 주입, 과도한 재계획은 AUDIT_REPLAN_THRESHOLD=2로 실제 재계획 3회. 원인 분석은 실제 GMS"
+}

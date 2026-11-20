@@ -1,0 +1,32 @@
+{
+  "item": 20,
+  "checked_at": "2026-11-20T03:46:11.332932+00:00",
+  "checks": [
+    {
+      "check": "계획 관리 화면에서 핵심 값(이름·주기) 수정 → 목록에 바로 반영, 서버 값 갱신(updated_at)",
+      "passed": true,
+      "detail": {
+        "titles_after_edit": [
+          "USDC 관찰 계획",
+          "셀프체크 수정된 계획"
+        ],
+        "server": {
+          "title": "셀프체크 수정된 계획",
+          "interval_minutes": 15,
+          "sample_count": 9,
+          "created_at": "2026-11-20T03:46:08.035780+00:00",
+          "updated_at": "2026-11-20T03:46:08.494263+00:00"
+        }
+      }
+    },
+    {
+      "check": "화면에서 삭제 → 목록에서 즉시 제거, 상세 조회 404",
+      "passed": true,
+      "detail": {
+        "cards_before": 2,
+        "cards_after": 1,
+        "detail_status_after_delete": 404
+      }
+    }
+  ]
+}

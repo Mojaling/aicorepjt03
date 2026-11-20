@@ -1,0 +1,91 @@
+{
+  "item": 26,
+  "requirement": "NF3006·NF3007",
+  "checked_at": "2026-11-20T04:48:43.914082+00:00",
+  "checks": [
+    {
+      "check": "프론트엔드(frontend/ HTML·CSS·JS)와 백엔드(app/ FastAPI)가 분리, HTTP API로 통신",
+      "passed": true,
+      "detail": {
+        "frontend": [
+          "app.js",
+          "features.js",
+          "index.html",
+          "legacy.html",
+          "monitor.css",
+          "monitor.js",
+          "patterns.css",
+          "patterns.js",
+          "radar.css",
+          "radar.js",
+          "styles.css"
+        ]
+      }
+    },
+    {
+      "check": "Agent 코드(app/agent/*)와 Tool 코드(app/tools/*)가 파일로 분리",
+      "passed": true,
+      "detail": {
+        "app/agent": [
+          "__init__.py",
+          "audit.py",
+          "graph.py",
+          "llm.py",
+          "messages.py",
+          "planner.py",
+          "worker.py"
+        ],
+        "app/tools": [
+          "__init__.py",
+          "calendar.py",
+          "etherscan.py",
+          "knowledge.py",
+          "market.py",
+          "registry.py"
+        ],
+        "events(로깅)": "app/events.py",
+        "storage": "app/storage.py"
+      }
+    },
+    {
+      "check": "Tool 정의서(docs/TOOLS.md)에 제공자별 출처·호출 한도·약관 링크 기록",
+      "passed": true,
+      "detail": {
+        "Etherscan": {
+          "TOOLS.md_limit_and_terms": true,
+          "in_README": true
+        },
+        "GoPlus": {
+          "TOOLS.md_limit_and_terms": true,
+          "in_README": true
+        },
+        "DEX Screener": {
+          "TOOLS.md_limit_and_terms": true,
+          "in_README": true
+        },
+        "SSAFY GMS": {
+          "TOOLS.md_limit_and_terms": true,
+          "in_README": true
+        }
+      }
+    },
+    {
+      "check": "README에서 Agent용 외부 API(Etherscan·GoPlus·DEX Screener·GMS)의 출처·한도·약관 확인 가능",
+      "passed": true,
+      "detail": {
+        "README_links_TOOLS_md": true,
+        "README_mentions": {
+          "Etherscan": true,
+          "GoPlus": true,
+          "DEX Screener": true,
+          "GMS": true
+        },
+        "README_terms_section": [
+          "기본 탐지·가설 재생은 LLM 0회입니다. GMS는 무제한 무료 서비스라는 뜻이 아닙니다. CoinGecko 로컬 월 8,000회·Graph 80,000회·RPC 체인별 일일 예산을 적용하며, 제공자의 계정 한도와 외부 사용량은 별도입니다. 결제·거래·주문 API는 사용하지 않습니다. [공식 무료 플랜과 상세 출처](docs/DETECTOR.md).",
+          "Data provided by [CoinGecko](https://www.coingecko.com/) · Bybit · 공개 CEX API · PublicNode · GoPlus · DEX Screener · The Graph"
+        ],
+        "path_to_terms": "README → LEGACY_README.md → docs/TOOLS.md (2단계). README 자체에는 CoinGecko·Graph 예산과 DETECTOR.md 링크만 있음"
+      }
+    }
+  ]
+}

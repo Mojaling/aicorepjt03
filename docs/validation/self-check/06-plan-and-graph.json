@@ -1,0 +1,217 @@
+{
+  "item": 6,
+  "requirement": "F3006",
+  "checked_at": "2026-11-20T04:41:31.486466+00:00",
+  "checks": [
+    {
+      "check": "LLM이 Tool 명세로 Tool·호출 순서를 계획하고 로그에 남김(plan decision → 실제 호출 순서 일치)",
+      "passed": true,
+      "detail": {
+        "planned": [
+          "find_token_pools",
+          "get_token_security",
+          "get_token_transfers",
+          "get_contract_source"
+        ],
+        "requested_in_order": [
+          "find_token_pools",
+          "get_token_security",
+          "get_token_transfers",
+          "get_contract_source"
+        ]
+      }
+    },
+    {
+      "check": "인사·사용법 요청은 Tool 호출 없이 응답",
+      "passed": true,
+      "detail": {
+        "answer": "Ethereum 토큰 주소와 관찰 시작·종료 시각, 희망 주기를 알려주세요. 허용 대안 주기와 유동성 조회 상한도 정할 수 있습니다. 지금 상태만 확인하려면 '이 토큰을 분석해줘'라고 요청하세요. 관찰 계획은 저장 후 수정·삭제하거나 '지금 점검'으로 실행할 수 있습니다.",
+        "llm_calls": 1,
+        "stage_path": [
+          "analyze",
+          "respond"
+        ]
+      }
+    },
+    {
+      "check": "LangGraph 노드 구성 = Agent 설계 문서의 실행 단계",
+      "passed": true,
+      "detail": {
+        "graph_nodes": [
+          "analyze",
+          "plan",
+          "execute",
+          "verify",
+          "evaluate",
+          "replan",
+          "respond"
+        ],
+        "design_doc_stages": [
+          "analyze",
+          "plan",
+          "execute",
+          "verify",
+          "evaluate",
+          "replan",
+          "respond"
+        ]
+      }
+    }
+  ],
+  "mermaid": "---\nconfig:\n  flowchart:\n    curve: linear\n---\ngraph TD;\n\t__start__(<p>__start__</p>)\n\tanalyze(analyze)\n\tplan(plan)\n\texecute(execute)\n\tverify(verify)\n\tevaluate(evaluate)\n\treplan(replan)\n\trespond(respond)\n\t__end__(<p>__end__</p>)\n\t__start__ --> analyze;\n\tanalyze --> __end__;\n\tclassDef default fill:#f2f0ff,line-height:1.2\n\tclassDef first fill-opacity:0\n\tclassDef last fill:#bfb6fc\n",
+  "help_run": {
+    "run": {
+      "id": "42358700bc0e49c8b0f87796c2d86c17",
+      "session_id": "af9ba99c7f484f0a831966c02d38049f",
+      "status": "completed",
+      "request": {
+        "message": "안녕! 이 서비스 사용법 알려줘.",
+        "session_id": null,
+        "mode": "agent",
+        "intent": "plan",
+        "conditions": null
+      },
+      "result": {
+        "agent_mode": "agent",
+        "intent": "help",
+        "conditions": {
+          "token_address": null,
+          "starts_at": null,
+          "ends_at": null,
+          "interval_minutes": null,
+          "allowed_intervals": [],
+          "max_liquidity_calls": null,
+          "preferred_pool": null,
+          "require_volume": true,
+          "criteria": {
+            "top10_percent": null,
+            "large_transfer_amount": null,
+            "liquidity_drop_percent": null,
+            "volume_drop_percent": null,
+            "comparison_hours": 24
+          },
+          "check_calendar": false,
+          "saved_plan_id": null
+        },
+        "replans": 0,
+        "llm_calls": 1,
+        "checks": [],
+        "tools": [],
+        "plan_draft": null,
+        "report": null,
+        "notice": "공개 데이터 기반 참고 정보이며 투자 조언이나 범죄·사기 판단이 아닙니다.",
+        "architecture": "planner_worker",
+        "excluded_candidates": [],
+        "worker_requests": [],
+        "answer": "Ethereum 토큰 주소와 관찰 시작·종료 시각, 희망 주기를 알려주세요. 허용 대안 주기와 유동성 조회 상한도 정할 수 있습니다. 지금 상태만 확인하려면 '이 토큰을 분석해줘'라고 요청하세요. 관찰 계획은 저장 후 수정·삭제하거나 '지금 점검'으로 실행할 수 있습니다.",
+        "tool_failures": [],
+        "execution_audit": {
+          "status": "이상 없음",
+          "findings": [],
+          "replan_count": 0,
+          "replan_threshold": 3,
+          "evidence_event_ids": [],
+          "diagnosis": null,
+          "diagnosis_error": null,
+          "llm_calls": 0,
+          "checked_at": "2026-11-20T04:41:31.475096+00:00"
+        },
+        "agent_llm_calls": {
+          "Planner": 1,
+          "Worker": 0,
+          "LoggingAgent": 0
+        }
+      },
+      "created_at": "2026-11-20T04:41:30.473012+00:00",
+      "updated_at": "2026-11-20T04:41:31.480462+00:00"
+    },
+    "events": [
+      {
+        "id": 355,
+        "run_id": "42358700bc0e49c8b0f87796c2d86c17",
+        "session_id": "af9ba99c7f484f0a831966c02d38049f",
+        "kind": "stage_enter",
+        "stage": "analyze",
+        "timestamp": "2026-11-20T04:41:30.483713+00:00",
+        "payload": {}
+      },
+      {
+        "id": 356,
+        "run_id": "42358700bc0e49c8b0f87796c2d86c17",
+        "session_id": "af9ba99c7f484f0a831966c02d38049f",
+        "kind": "decision",
+        "stage": "analyze",
+        "timestamp": "2026-11-20T04:41:31.437478+00:00",
+        "payload": {
+          "intent": "help",
+          "reason": "사용법 안내 요청",
+          "conditions": {
+            "token_address": null,
+            "starts_at": null,
+            "ends_at": null,
+            "interval_minutes": null,
+            "allowed_intervals": [],
+            "max_liquidity_calls": null,
+            "preferred_pool": null,
+            "require_volume": true,
+            "criteria": {
+              "top10_percent": null,
+              "large_transfer_amount": null,
+              "liquidity_drop_percent": null,
+              "volume_drop_percent": null,
+              "comparison_hours": 24
+            },
+            "check_calendar": false,
+            "saved_plan_id": null
+          },
+          "llm_used": true
+        }
+      },
+      {
+        "id": 357,
+        "run_id": "42358700bc0e49c8b0f87796c2d86c17",
+        "session_id": "af9ba99c7f484f0a831966c02d38049f",
+        "kind": "stage_exit",
+        "stage": "analyze",
+        "timestamp": "2026-11-20T04:41:31.446643+00:00",
+        "payload": {
+          "duration_ms": 958
+        }
+      },
+      {
+        "id": 358,
+        "run_id": "42358700bc0e49c8b0f87796c2d86c17",
+        "session_id": "af9ba99c7f484f0a831966c02d38049f",
+        "kind": "stage_enter",
+        "stage": "respond",
+        "timestamp": "2026-11-20T04:41:31.453093+00:00",
+        "payload": {}
+      },
+      {
+        "id": 359,
+        "run_id": "42358700bc0e49c8b0f87796c2d86c17",
+        "session_id": "af9ba99c7f484f0a831966c02d38049f",
+        "kind": "run_completed",
+        "stage": "respond",
+        "timestamp": "2026-11-20T04:41:31.463768+00:00",
+        "payload": {
+          "status": "completed",
+          "replans": 0,
+          "llm_calls": 1
+        }
+      },
+      {
+        "id": 360,
+        "run_id": "42358700bc0e49c8b0f87796c2d86c17",
+        "session_id": "af9ba99c7f484f0a831966c02d38049f",
+        "kind": "stage_exit",
+        "stage": "respond",
+        "timestamp": "2026-11-20T04:41:31.469216+00:00",
+        "payload": {
+          "duration_ms": 11
+        }
+      }
+    ],
+    "duration_ms": 1007.3
+  }
+}

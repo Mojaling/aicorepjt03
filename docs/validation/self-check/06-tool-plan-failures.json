@@ -1,0 +1,52 @@
+{
+  "item": 6,
+  "note": "자연어 대표 요청 실행 중 GMS Tool 선택이 필수 Tool을 누락해 INVALID_TOOL_PLAN으로 실패한 실행 기록",
+  "request": "이더리움 토큰 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48를 내일 14시부터 16시까지 관찰하는 계획을 만들어줘. 5분 간격을 선호하지만 유동성 조회는 최대 20회로 제한하고, 부족하면 10분 간격도 허용할게. 유동성이 24시간 전보다 30% 이상 줄면 관찰 필요로 봐줘. 컨트랙트 소스 검증 여부도 확인해줘.",
+  "failed_attempts": [
+    {
+      "run_id": "72e9ab8cb4c147d1933ffb60f6a25c81",
+      "status": "failed",
+      "error": {
+        "code": "INVALID_TOOL_PLAN",
+        "message": "관찰 계획에 필요한 세 제공자의 조회 도구가 누락되었습니다."
+      },
+      "answer": "관찰 계획에 필요한 세 제공자의 조회 도구가 누락되었습니다.",
+      "events": [
+        [
+          "stage_enter",
+          "analyze"
+        ],
+        [
+          "decision",
+          "analyze"
+        ],
+        [
+          "stage_exit",
+          "analyze"
+        ],
+        [
+          "stage_enter",
+          "plan"
+        ],
+        [
+          "stage_exit",
+          "plan"
+        ],
+        [
+          "stage_enter",
+          "respond"
+        ],
+        [
+          "run_completed",
+          "respond"
+        ],
+        [
+          "stage_exit",
+          "respond"
+        ]
+      ],
+      "duration_ms": 4529.2
+    }
+  ],
+  "successful_attempt_index": 2
+}

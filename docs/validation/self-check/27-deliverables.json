@@ -1,0 +1,72 @@
+{
+  "item": 27,
+  "requirement": "필수",
+  "checked_at": "2026-11-20T04:48:43.946658+00:00",
+  "checks": [
+    {
+      "check": "요구사항·Agent 설계·Tool 정의서·API 명세·검증 결과·실행 로그 샘플·README가 Git 제출물에 존재",
+      "passed": true,
+      "detail": {
+        "요구사항 정의서": true,
+        "Agent 설계 문서": true,
+        "심화 설계": true,
+        "Tool 정의서": true,
+        "API 명세서": true,
+        "검증 결과": true,
+        "실행 로그 샘플": true,
+        "대표 시나리오 기록": true,
+        "README.md": true
+      }
+    },
+    {
+      "check": "요구사항 정의서에 기획 검증 결과(외부 API 호출 확인·Tool 출력 구조 대조·설계 시험과 설계 변경) 포함",
+      "passed": true,
+      "detail": {
+        "외부 API 호출 확인": true,
+        "LLM만으로 답할 때 틀리는 점": true,
+        "Tool 출력 구조 대조": true,
+        "설계 시험과 설계 변경": true,
+        "기획 검증 절": true
+      }
+    },
+    {
+      "check": "셀프 체크리스트 결과(xlsx·SELF_CHECK_RESULT.md)와 항목별 실행 결과 화면·로그가 제출 폴더에 있고 README에서 연결",
+      "passed": true,
+      "detail": {
+        "screenshots": 17,
+        "evidence_files": 39
+      }
+    },
+    {
+      "check": "필수 기능 F3001~F3019 관련 항목(1~22번) 검사 모두 통과, F3006 수정 후 자연어 반복 실행 전부 완료",
+      "passed": true,
+      "detail": {
+        "failed_checks": {},
+        "repeat_runs": {
+          "runs": 8,
+          "completed": 8,
+          "llm_omitted_required_tool": 3
+        }
+      }
+    },
+    {
+      "check": "구현 소스(백엔드·프론트·Tool·심화) 포함",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "선택한 심화 기능이 필수 기능 결과와 비교됨(ADVANCED.md 구조 전후 비교·architecture-comparison.json)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "전체 단위 테스트 통과",
+      "passed": true,
+      "detail": [
+        "Ran 167 tests in 23.492s",
+        "",
+        "OK"
+      ]
+    }
+  ]
+}

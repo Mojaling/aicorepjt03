@@ -1,0 +1,280 @@
+{
+  "chat_screen_calls": [
+    {
+      "method": "POST",
+      "path": "/api/chat",
+      "at": 1795146355.815
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146355.831
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146356.637
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146357.45
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146358.262
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146359.073
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146359.884
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146360.695
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146361.507
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146362.317
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146363.129
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146363.939
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146364.752
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146365.565
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146366.374
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146367.216
+    },
+    {
+      "method": "GET",
+      "path": "/api/plans",
+      "at": 1795146367.256
+    }
+  ],
+  "plan_screen_calls": [
+    {
+      "method": "GET",
+      "path": "/api/plans",
+      "at": 1795146368.075
+    },
+    {
+      "method": "PUT",
+      "path": "/api/plans/228ac3ca993349d39b1a71f45551cafd",
+      "at": 1795146368.493
+    },
+    {
+      "method": "GET",
+      "path": "/api/plans",
+      "at": 1795146368.521
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/plans/228ac3ca993349d39b1a71f45551cafd",
+      "at": 1795146368.622
+    },
+    {
+      "method": "GET",
+      "path": "/api/plans",
+      "at": 1795146368.637
+    }
+  ],
+  "all_calls": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "at": 1795146355.058
+    },
+    {
+      "method": "GET",
+      "path": "/api/plans",
+      "at": 1795146355.058
+    },
+    {
+      "method": "GET",
+      "path": "/api/integrations",
+      "at": 1795146355.091
+    },
+    {
+      "method": "GET",
+      "path": "/api/monitors",
+      "at": 1795146355.143
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat",
+      "at": 1795146355.815
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146355.831
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146356.637
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146357.45
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146358.262
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146359.073
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146359.884
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146360.695
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146361.507
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146362.317
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146363.129
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146363.939
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146364.752
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146365.565
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146366.374
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146367.216
+    },
+    {
+      "method": "GET",
+      "path": "/api/plans",
+      "at": 1795146367.256
+    },
+    {
+      "method": "POST",
+      "path": "/api/plans",
+      "at": 1795146368.007
+    },
+    {
+      "method": "GET",
+      "path": "/api/plans",
+      "at": 1795146368.022
+    },
+    {
+      "method": "GET",
+      "path": "/api/plans",
+      "at": 1795146368.075
+    },
+    {
+      "method": "PUT",
+      "path": "/api/plans/228ac3ca993349d39b1a71f45551cafd",
+      "at": 1795146368.493
+    },
+    {
+      "method": "GET",
+      "path": "/api/plans",
+      "at": 1795146368.521
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/plans/228ac3ca993349d39b1a71f45551cafd",
+      "at": 1795146368.622
+    },
+    {
+      "method": "GET",
+      "path": "/api/plans",
+      "at": 1795146368.637
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs",
+      "at": 1795146369.025
+    },
+    {
+      "method": "GET",
+      "path": "/api/logs",
+      "at": 1795146369.025
+    },
+    {
+      "method": "GET",
+      "path": "/api/runs/cb23fe2fdda94848991fa1608b843723",
+      "at": 1795146369.093
+    }
+  ],
+  "console_errors_warnings": [],
+  "console_errors_warnings_b": [
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    }
+  ]
+}

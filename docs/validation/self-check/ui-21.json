@@ -1,0 +1,208 @@
+{
+  "item": 21,
+  "checked_at": "2026-11-20T03:46:11.333159+00:00",
+  "checks": [
+    {
+      "check": "대화(플래너) 화면이 백엔드 API 호출(POST /api/chat → GET /api/runs/{id} 폴링)",
+      "passed": true,
+      "detail": [
+        [
+          "GET",
+          "/api/plans"
+        ],
+        [
+          "GET",
+          "/api/runs/{id}"
+        ],
+        [
+          "POST",
+          "/api/chat"
+        ]
+      ]
+    },
+    {
+      "check": "계획 관리 화면이 백엔드 API 호출(GET/PUT/DELETE /api/plans)",
+      "passed": true,
+      "detail": [
+        [
+          "DELETE",
+          "/api/plans/{id}"
+        ],
+        [
+          "GET",
+          "/api/plans"
+        ],
+        [
+          "PUT",
+          "/api/plans/{id}"
+        ]
+      ]
+    },
+    {
+      "check": "FastAPI가 대화(/api/chat)·계획(/api/plans)·실행 로그(/api/runs·/api/logs)를 서로 다른 경로로 제공",
+      "passed": true,
+      "detail": [
+        "/api/chat",
+        "/api/logs",
+        "/api/logs/{session_id}",
+        "/api/plans",
+        "/api/plans/{plan_id}",
+        "/api/plans/{plan_id}/check",
+        "/api/runs",
+        "/api/runs/{run_id}",
+        "/api/runs/{run_id}/audit",
+        "/api/runs/{run_id}/outputs/{tool_name}"
+      ]
+    },
+    {
+      "check": "API 명세서(API.md)의 Agent·계획·로그·Tool·심화 경로·메서드가 /openapi.json과 일치",
+      "passed": true,
+      "detail": {
+        "documented_core": [
+          [
+            "DELETE",
+            "/api/logs/{}"
+          ],
+          [
+            "DELETE",
+            "/api/plans/{}"
+          ],
+          [
+            "DELETE",
+            "/api/runs/{}"
+          ],
+          [
+            "GET",
+            "/api/calendar/events"
+          ],
+          [
+            "GET",
+            "/api/integrations"
+          ],
+          [
+            "GET",
+            "/api/logs"
+          ],
+          [
+            "GET",
+            "/api/logs/{}"
+          ],
+          [
+            "GET",
+            "/api/plans"
+          ],
+          [
+            "GET",
+            "/api/plans/{}"
+          ],
+          [
+            "GET",
+            "/api/runs"
+          ],
+          [
+            "GET",
+            "/api/runs/{}"
+          ],
+          [
+            "GET",
+            "/api/runs/{}/audit"
+          ],
+          [
+            "GET",
+            "/api/runs/{}/outputs/{}"
+          ],
+          [
+            "GET",
+            "/api/sessions/{}"
+          ],
+          [
+            "GET",
+            "/api/tokens/{}/contract"
+          ],
+          [
+            "GET",
+            "/api/tokens/{}/pools"
+          ],
+          [
+            "GET",
+            "/api/tokens/{}/security"
+          ],
+          [
+            "GET",
+            "/api/tokens/{}/transfers"
+          ],
+          [
+            "GET",
+            "/api/tools"
+          ],
+          [
+            "GET",
+            "/health"
+          ],
+          [
+            "POST",
+            "/api/analyze"
+          ],
+          [
+            "POST",
+            "/api/calendar/registrations"
+          ],
+          [
+            "POST",
+            "/api/chat"
+          ],
+          [
+            "POST",
+            "/api/knowledge/search"
+          ],
+          [
+            "POST",
+            "/api/llm/check"
+          ],
+          [
+            "POST",
+            "/api/plans"
+          ],
+          [
+            "POST",
+            "/api/plans/{}/check"
+          ],
+          [
+            "PUT",
+            "/api/plans/{}"
+          ]
+        ],
+        "missing_in_openapi": [],
+        "undocumented_core_in_openapi": []
+      }
+    },
+    {
+      "check": "요청 스키마(PlanDraft·ChatRequest) 필드가 명세서 기술과 일치",
+      "passed": true,
+      "detail": {
+        "PlanDraft_openapi": [
+          "criteria",
+          "ends_at",
+          "interval_minutes",
+          "max_liquidity_calls",
+          "pool_address",
+          "pool_name",
+          "require_volume",
+          "source_run_id",
+          "starts_at",
+          "title",
+          "token_address",
+          "token_symbol"
+        ],
+        "PlanDraft_doc": "`title`, `token_address`, `token_symbol`, `starts_at`, `ends_at`, `interval_minutes`, `max_liquidity_calls`, `pool_address`, `pool_name`, `criteria`, `require_volume`, `source_run_id`.",
+        "ChatRequest_openapi": [
+          "conditions",
+          "intent",
+          "message",
+          "mode",
+          "session_id"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,778 @@
+{
+  "item": 1,
+  "requirement": "F3001",
+  "checked_at": "2026-11-20T03:35:26.875679+00:00",
+  "checks": [
+    {
+      "check": "Agent(LLM)에 넘기는 Tool 7개 출력",
+      "passed": true,
+      "detail": [
+        "find_token_pools",
+        "get_token_security",
+        "get_token_transfers",
+        "get_contract_source",
+        "search_documents",
+        "get_calendar_events",
+        "register_calendar_plan"
+      ]
+    },
+    {
+      "check": "모든 Tool 이름·입력 필드가 Tool 정의서(TOOLS.md)에 기술됨",
+      "passed": true,
+      "detail": [
+        {
+          "tool": "find_token_pools",
+          "type": "external_api",
+          "provider": "DEX Screener",
+          "input_fields": [
+            "token_address"
+          ],
+          "required": [
+            "token_address"
+          ],
+          "documented": true,
+          "input_fields_documented": true,
+          "description_registered": "관찰할 Ethereum DEX 풀 후보, 풀 주소, 거래량·유동성이 필요할 때 사용한다. 풀 후보 주소는 이후 관찰 범위에 쓴다."
+        },
+        {
+          "tool": "get_token_security",
+          "type": "external_api",
+          "provider": "GoPlus",
+          "input_fields": [
+            "token_address"
+          ],
+          "required": [
+            "token_address"
+          ],
+          "documented": true,
+          "input_fields_documented": true,
+          "description_registered": "토큰의 상위 보유자 비중이나 owner·민팅·일시정지·프록시 정보가 필요할 때 사용한다. 누락값은 확인 불가다."
+        },
+        {
+          "tool": "get_token_transfers",
+          "type": "external_api",
+          "provider": "Etherscan",
+          "input_fields": [
+            "token_address",
+            "hours"
+          ],
+          "required": [
+            "token_address"
+          ],
+          "documented": true,
+          "input_fields_documented": true,
+          "description_registered": "Ethereum 토큰의 최근 전송 이벤트를 확인해야 할 때 사용한다. DEX 거래량이나 거래 의도를 의미하지 않는다."
+        },
+        {
+          "tool": "get_contract_source",
+          "type": "external_api",
+          "provider": "Etherscan",
+          "input_fields": [
+            "token_address"
+          ],
+          "required": [
+            "token_address"
+          ],
+          "documented": true,
+          "input_fields_documented": true,
+          "description_registered": "컨트랙트 소스 검증 여부와 프록시 메타데이터를 직접 확인해야 할 때 사용한다. 실제 모든 관리자 권한을 증명하지 않는다."
+        },
+        {
+          "tool": "search_documents",
+          "type": "local_server_api",
+          "provider": "Chroma",
+          "input_fields": [
+            "query",
+            "limit"
+          ],
+          "required": [
+            "query"
+          ],
+          "documented": true,
+          "input_fields_documented": true,
+          "description_registered": "프록시·민팅·전송 규격처럼 실시간 API로 답할 수 없는 개념이나 문서 근거가 필요할 때 사용한다. 현재 토큰 상태를 추정하지 않는다."
+        },
+        {
+          "tool": "get_calendar_events",
+          "type": "local_server_api",
+          "provider": "Calendar",
+          "input_fields": [
+            "starts_at",
+            "ends_at"
+          ],
+          "required": [
+            "starts_at",
+            "ends_at"
+          ],
+          "documented": true,
+          "input_fields_documented": true,
+          "description_registered": "사용자가 지정한 관찰 기간과 겹치는 기존 일정을 확인하거나 일정 충돌을 판단할 때 사용한다."
+        },
+        {
+          "tool": "register_calendar_plan",
+          "type": "local_server_api",
+          "provider": "Calendar",
+          "input_fields": [
+            "plan_id"
+          ],
+          "required": [
+            "plan_id"
+          ],
+          "documented": true,
+          "input_fields_documented": true,
+          "description_registered": "사용자가 저장된 계획을 캘린더에 등록하라고 명시한 경우에만 사용한다. 입력은 계획 식별자뿐이며 제목·시각은 저장소에서 읽는다."
+        }
+      ]
+    },
+    {
+      "check": "외부 API 4개 / 로컬 서버 API 3개 구분 (정의서: 기본 네 도구 external_api, 심화 세 도구 local_server_api)",
+      "passed": true,
+      "detail": {
+        "find_token_pools": "external_api",
+        "get_token_security": "external_api",
+        "get_token_transfers": "external_api",
+        "get_contract_source": "external_api",
+        "search_documents": "local_server_api",
+        "get_calendar_events": "local_server_api",
+        "register_calendar_plan": "local_server_api"
+      }
+    },
+    {
+      "check": "find_token_pools: 정상 호출 성공(예외 없음)",
+      "passed": true,
+      "detail": {
+        "ok": true,
+        "raised_exception": null,
+        "duration_ms": 384,
+        "summary": {
+          "pools": 15,
+          "queried_at": "2026-11-20T03:35:16.658857+00:00"
+        },
+        "error": null
+      }
+    },
+    {
+      "check": "find_token_pools: 잘못된 입력 → INVALID_ARGUMENT 실패 응답",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "get_token_security: 정상 호출 성공(예외 없음)",
+      "passed": true,
+      "detail": {
+        "ok": true,
+        "raised_exception": null,
+        "duration_ms": 618,
+        "summary": {
+          "holders": 10,
+          "queried_at": "2026-11-20T03:35:17.276446+00:00"
+        },
+        "error": null
+      }
+    },
+    {
+      "check": "get_token_security: 잘못된 입력 → INVALID_ARGUMENT 실패 응답",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "get_token_transfers: 정상 호출 성공(예외 없음)",
+      "passed": true,
+      "detail": {
+        "ok": true,
+        "raised_exception": null,
+        "duration_ms": 8399,
+        "summary": {
+          "window_start": "2026-11-19T03:35:17Z",
+          "window_end": "2026-11-20T03:35:17Z",
+          "transfers": 4866,
+          "complete": false
+        },
+        "error": null
+      }
+    },
+    {
+      "check": "get_token_transfers: 잘못된 입력 → INVALID_ARGUMENT 실패 응답",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "get_token_transfers: 키/설정 누락 → 실패 응답(MISSING_API_KEY)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "get_contract_source: 정상 호출 성공(예외 없음)",
+      "passed": true,
+      "detail": {
+        "ok": true,
+        "raised_exception": null,
+        "duration_ms": 612,
+        "summary": {
+          "queried_at": "2026-11-20T03:35:26.288019Z",
+          "source_verified": true,
+          "contract_name": "FiatTokenProxy"
+        },
+        "error": null
+      }
+    },
+    {
+      "check": "get_contract_source: 잘못된 입력 → INVALID_ARGUMENT 실패 응답",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "get_contract_source: 키/설정 누락 → 실패 응답(MISSING_API_KEY)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "search_documents: 정상 호출 성공(예외 없음)",
+      "passed": true,
+      "detail": {
+        "ok": true,
+        "raised_exception": null,
+        "duration_ms": 448,
+        "summary": {
+          "passages": 1
+        },
+        "error": null
+      }
+    },
+    {
+      "check": "search_documents: 잘못된 입력 → INVALID_ARGUMENT 실패 응답",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "search_documents: 키/설정 누락 → 실패 응답(NO_INDEX)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "get_calendar_events: 정상 호출 성공(예외 없음)",
+      "passed": true,
+      "detail": {
+        "ok": true,
+        "raised_exception": null,
+        "duration_ms": 0,
+        "summary": {
+          "provider": "Local Calendar",
+          "events": 0,
+          "complete": true
+        },
+        "error": null
+      }
+    },
+    {
+      "check": "get_calendar_events: 잘못된 입력 → INVALID_ARGUMENT 실패 응답",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "get_calendar_events: 키/설정 누락 → 실패 응답(CALENDAR_NOT_CONFIGURED)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "register_calendar_plan: 정상 호출 성공(예외 없음)",
+      "passed": true,
+      "detail": {
+        "ok": true,
+        "raised_exception": null,
+        "duration_ms": 6,
+        "summary": {
+          "provider": "Local Calendar",
+          "event": {
+            "id": "cnab41d737f29c97450fcb4ff628fb8a68403cb781",
+            "plan_id": "64477f4005df430d8d8f737e1c4f8533",
+            "title": "셀프체크 일정 등록 검증",
+            "starts_at": "2026-11-21T00:00:00+00:00",
+            "ends_at": "2026-11-21T01:00:00+00:00",
+            "all_day": false,
+            "blocking": true,
+            "link": null
+          }
+        },
+        "error": null
+      }
+    },
+    {
+      "check": "register_calendar_plan: 잘못된 입력 → INVALID_ARGUMENT 실패 응답",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "register_calendar_plan: 키/설정 누락 → 실패 응답(CALENDAR_NOT_CONFIGURED)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Tool 내부 예외는 밖으로 나오지 않고 TOOL_INTERNAL_ERROR 실패 응답으로 변환(원문 미노출)",
+      "passed": true,
+      "detail": {
+        "ok": false,
+        "error": {
+          "code": "TOOL_INTERNAL_ERROR",
+          "message": "도구 실행 중 오류가 발생했습니다."
+        }
+      }
+    },
+    {
+      "check": "등록되지 않은 Tool → UNKNOWN_TOOL 실패 응답",
+      "passed": true,
+      "detail": {
+        "ok": false,
+        "error": {
+          "code": "UNKNOWN_TOOL",
+          "message": "등록되지 않은 도구입니다."
+        }
+      }
+    }
+  ],
+  "agent_tool_specifications": [
+    {
+      "type": "function",
+      "function": {
+        "name": "find_token_pools",
+        "description": "관찰할 Ethereum DEX 풀 후보, 풀 주소, 거래량·유동성이 필요할 때 사용한다. 풀 후보 주소는 이후 관찰 범위에 쓴다.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "token_address": {
+              "pattern": "^0x[0-9a-fA-F]{40}$",
+              "title": "Token Address",
+              "type": "string"
+            }
+          },
+          "required": [
+            "token_address"
+          ],
+          "title": "TokenInput",
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_token_security",
+        "description": "토큰의 상위 보유자 비중이나 owner·민팅·일시정지·프록시 정보가 필요할 때 사용한다. 누락값은 확인 불가다.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "token_address": {
+              "pattern": "^0x[0-9a-fA-F]{40}$",
+              "title": "Token Address",
+              "type": "string"
+            }
+          },
+          "required": [
+            "token_address"
+          ],
+          "title": "TokenInput",
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_token_transfers",
+        "description": "Ethereum 토큰의 최근 전송 이벤트를 확인해야 할 때 사용한다. DEX 거래량이나 거래 의도를 의미하지 않는다.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "token_address": {
+              "pattern": "^0x[0-9a-fA-F]{40}$",
+              "title": "Token Address",
+              "type": "string"
+            },
+            "hours": {
+              "default": 24,
+              "maximum": 168,
+              "minimum": 1,
+              "title": "Hours",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "token_address"
+          ],
+          "title": "TransferInput",
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_contract_source",
+        "description": "컨트랙트 소스 검증 여부와 프록시 메타데이터를 직접 확인해야 할 때 사용한다. 실제 모든 관리자 권한을 증명하지 않는다.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "token_address": {
+              "pattern": "^0x[0-9a-fA-F]{40}$",
+              "title": "Token Address",
+              "type": "string"
+            }
+          },
+          "required": [
+            "token_address"
+          ],
+          "title": "TokenInput",
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "search_documents",
+        "description": "프록시·민팅·전송 규격처럼 실시간 API로 답할 수 없는 개념이나 문서 근거가 필요할 때 사용한다. 현재 토큰 상태를 추정하지 않는다.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "query": {
+              "maxLength": 1000,
+              "minLength": 2,
+              "title": "Query",
+              "type": "string"
+            },
+            "limit": {
+              "default": 3,
+              "maximum": 5,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "title": "SearchDocuments",
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_calendar_events",
+        "description": "사용자가 지정한 관찰 기간과 겹치는 기존 일정을 확인하거나 일정 충돌을 판단할 때 사용한다.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "starts_at": {
+              "format": "date-time",
+              "title": "Starts At",
+              "type": "string"
+            },
+            "ends_at": {
+              "format": "date-time",
+              "title": "Ends At",
+              "type": "string"
+            }
+          },
+          "required": [
+            "starts_at",
+            "ends_at"
+          ],
+          "title": "CalendarWindow",
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "register_calendar_plan",
+        "description": "사용자가 저장된 계획을 캘린더에 등록하라고 명시한 경우에만 사용한다. 입력은 계획 식별자뿐이며 제목·시각은 저장소에서 읽는다.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "plan_id": {
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+              "title": "Plan Id",
+              "type": "string"
+            }
+          },
+          "required": [
+            "plan_id"
+          ],
+          "title": "RegisterPlan",
+          "type": "object"
+        }
+      }
+    }
+  ],
+  "call_matrix": [
+    {
+      "tool": "find_token_pools",
+      "type": "external_api",
+      "normal": {
+        "ok": true,
+        "raised_exception": null,
+        "duration_ms": 384,
+        "summary": {
+          "pools": 15,
+          "queried_at": "2026-11-20T03:35:16.658857+00:00"
+        },
+        "error": null
+      },
+      "invalid_input_empty": {
+        "ok": false,
+        "error": {
+          "code": "INVALID_ARGUMENT",
+          "message": "도구 입력이 명세와 일치하지 않습니다."
+        }
+      },
+      "invalid_input_extra_field": {
+        "ok": false,
+        "error": {
+          "code": "INVALID_ARGUMENT",
+          "message": "도구 입력이 명세와 일치하지 않습니다."
+        }
+      },
+      "missing_key_or_config": {
+        "case": "해당 없음: 키가 필요 없는 공개 API(DEX Screener·GoPlus)",
+        "response": null
+      }
+    },
+    {
+      "tool": "get_token_security",
+      "type": "external_api",
+      "normal": {
+        "ok": true,
+        "raised_exception": null,
+        "duration_ms": 618,
+        "summary": {
+          "holders": 10,
+          "queried_at": "2026-11-20T03:35:17.276446+00:00"
+        },
+        "error": null
+      },
+      "invalid_input_empty": {
+        "ok": false,
+        "error": {
+          "code": "INVALID_ARGUMENT",
+          "message": "도구 입력이 명세와 일치하지 않습니다."
+        }
+      },
+      "invalid_input_extra_field": {
+        "ok": false,
+        "error": {
+          "code": "INVALID_ARGUMENT",
+          "message": "도구 입력이 명세와 일치하지 않습니다."
+        }
+      },
+      "missing_key_or_config": {
+        "case": "해당 없음: 키가 필요 없는 공개 API(DEX Screener·GoPlus)",
+        "response": null
+      }
+    },
+    {
+      "tool": "get_token_transfers",
+      "type": "external_api",
+      "normal": {
+        "ok": true,
+        "raised_exception": null,
+        "duration_ms": 8399,
+        "summary": {
+          "window_start": "2026-11-19T03:35:17Z",
+          "window_end": "2026-11-20T03:35:17Z",
+          "transfers": 4866,
+          "complete": false
+        },
+        "error": null
+      },
+      "invalid_input_empty": {
+        "ok": false,
+        "error": {
+          "code": "INVALID_ARGUMENT",
+          "message": "도구 입력이 명세와 일치하지 않습니다."
+        }
+      },
+      "invalid_input_extra_field": {
+        "ok": false,
+        "error": {
+          "code": "INVALID_ARGUMENT",
+          "message": "도구 입력이 명세와 일치하지 않습니다."
+        }
+      },
+      "missing_key_or_config": {
+        "case": "ETHERSCAN_API_KEY 비움",
+        "response": {
+          "ok": false,
+          "error": {
+            "code": "MISSING_API_KEY",
+            "message": ".env의 ETHERSCAN_API_KEY를 설정하세요."
+          }
+        }
+      }
+    },
+    {
+      "tool": "get_contract_source",
+      "type": "external_api",
+      "normal": {
+        "ok": true,
+        "raised_exception": null,
+        "duration_ms": 612,
+        "summary": {
+          "queried_at": "2026-11-20T03:35:26.288019Z",
+          "source_verified": true,
+          "contract_name": "FiatTokenProxy"
+        },
+        "error": null
+      },
+      "invalid_input_empty": {
+        "ok": false,
+        "error": {
+          "code": "INVALID_ARGUMENT",
+          "message": "도구 입력이 명세와 일치하지 않습니다."
+        }
+      },
+      "invalid_input_extra_field": {
+        "ok": false,
+        "error": {
+          "code": "INVALID_ARGUMENT",
+          "message": "도구 입력이 명세와 일치하지 않습니다."
+        }
+      },
+      "missing_key_or_config": {
+        "case": "ETHERSCAN_API_KEY 비움",
+        "response": {
+          "ok": false,
+          "error": {
+            "code": "MISSING_API_KEY",
+            "message": ".env의 ETHERSCAN_API_KEY를 설정하세요."
+          }
+        }
+      }
+    },
+    {
+      "tool": "search_documents",
+      "type": "local_server_api",
+      "normal": {
+        "ok": true,
+        "raised_exception": null,
+        "duration_ms": 448,
+        "summary": {
+          "passages": 1
+        },
+        "error": null
+      },
+      "invalid_input_empty": {
+        "ok": false,
+        "error": {
+          "code": "INVALID_ARGUMENT",
+          "message": "도구 입력이 명세와 일치하지 않습니다."
+        }
+      },
+      "invalid_input_extra_field": {
+        "ok": false,
+        "error": {
+          "code": "INVALID_ARGUMENT",
+          "message": "도구 입력이 명세와 일치하지 않습니다."
+        }
+      },
+      "missing_key_or_config": {
+        "case": "색인 경로 비움(로컬 Tool의 설정 누락)",
+        "response": {
+          "ok": false,
+          "error": {
+            "code": "NO_INDEX",
+            "message": "문서 색인이 없습니다. 2회차 색인을 연결하거나 scripts/index_knowledge.py로 공개 참고 문서를 색인하세요."
+          }
+        }
+      }
+    },
+    {
+      "tool": "get_calendar_events",
+      "type": "local_server_api",
+      "normal": {
+        "ok": true,
+        "raised_exception": null,
+        "duration_ms": 0,
+        "summary": {
+          "provider": "Local Calendar",
+          "events": 0,
+          "complete": true
+        },
+        "error": null
+      },
+      "invalid_input_empty": {
+        "ok": false,
+        "error": {
+          "code": "INVALID_ARGUMENT",
+          "message": "도구 입력이 명세와 일치하지 않습니다."
+        }
+      },
+      "invalid_input_extra_field": {
+        "ok": false,
+        "error": {
+          "code": "INVALID_ARGUMENT",
+          "message": "도구 입력이 명세와 일치하지 않습니다."
+        }
+      },
+      "missing_key_or_config": {
+        "case": "Google 토큰 없음(설정 누락)",
+        "response": {
+          "ok": false,
+          "error": {
+            "code": "CALENDAR_NOT_CONFIGURED",
+            "message": "Google OAuth 연결이 필요합니다. scripts/connect_google_calendar.py를 실행하세요."
+          }
+        }
+      }
+    },
+    {
+      "tool": "register_calendar_plan",
+      "type": "local_server_api",
+      "normal": {
+        "ok": true,
+        "raised_exception": null,
+        "duration_ms": 6,
+        "summary": {
+          "provider": "Local Calendar",
+          "event": {
+            "id": "cnab41d737f29c97450fcb4ff628fb8a68403cb781",
+            "plan_id": "64477f4005df430d8d8f737e1c4f8533",
+            "title": "셀프체크 일정 등록 검증",
+            "starts_at": "2026-11-21T00:00:00+00:00",
+            "ends_at": "2026-11-21T01:00:00+00:00",
+            "all_day": false,
+            "blocking": true,
+            "link": null
+          }
+        },
+        "error": null
+      },
+      "invalid_input_empty": {
+        "ok": false,
+        "error": {
+          "code": "INVALID_ARGUMENT",
+          "message": "도구 입력이 명세와 일치하지 않습니다."
+        }
+      },
+      "invalid_input_extra_field": {
+        "ok": false,
+        "error": {
+          "code": "INVALID_ARGUMENT",
+          "message": "도구 입력이 명세와 일치하지 않습니다."
+        }
+      },
+      "missing_key_or_config": {
+        "case": "Google 토큰 없음(설정 누락)",
+        "response": {
+          "ok": false,
+          "error": {
+            "code": "CALENDAR_NOT_CONFIGURED",
+            "message": "Google OAuth 연결을 먼저 완료하세요."
+          }
+        }
+      }
+    }
+  ]
+}

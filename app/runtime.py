@@ -48,10 +48,13 @@ class Runtime:
     @staticmethod
     def redact(value):
         settings = get_settings()
-        secrets = [secret for secret in (settings.api_key.get_secret_value(), settings.llm_api_key.get_secret_value()) if secret]
+        secrets = [secret for secret in (
+            settings.api_key.get_secret_value(),settings.llm_api_key.get_secret_value(),
+            settings.coingecko_demo_key.get_secret_value(),settings.graph_api_key.get_secret_value(),
+        ) if secret]
         def clean(item):
             if isinstance(item, dict):
-                return {key: "[REDACTED]" if key.lower() in {"api_key", "apikey", "authorization", "llm_api_key"} else clean(val) for key, val in item.items()}
+                return {key: "[REDACTED]" if key.lower() in {"api_key", "apikey", "authorization", "llm_api_key", "coingecko_demo_api_key", "graph_api_key", "x-cg-demo-api-key"} else clean(val) for key, val in item.items()}
             if isinstance(item, list):
                 return [clean(val) for val in item]
             if isinstance(item, str):

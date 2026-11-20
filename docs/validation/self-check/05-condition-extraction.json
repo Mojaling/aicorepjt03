@@ -1,0 +1,237 @@
+{
+  "item": 5,
+  "requirement": "F3005",
+  "checked_at": "2026-11-20T04:41:30.467354+00:00",
+  "checks": [
+    {
+      "check": "대표 요청: 주소·기간·주기(기준)·허용 대안(선호)·상한·유동성 기준(제약)이 추출됨",
+      "passed": true,
+      "detail": {
+        "token_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "starts_at": "2026-11-21T14:00:00+09:00",
+        "ends_at": "2026-11-21T16:00:00+09:00",
+        "interval_minutes": 5,
+        "allowed_intervals": [
+          5,
+          10
+        ],
+        "max_liquidity_calls": 20,
+        "preferred_pool": null,
+        "require_volume": true,
+        "criteria": {
+          "top10_percent": null,
+          "large_transfer_amount": null,
+          "liquidity_drop_percent": "30",
+          "volume_drop_percent": null,
+          "comparison_hours": 24
+        },
+        "check_calendar": false,
+        "saved_plan_id": null
+      }
+    },
+    {
+      "check": "요청에 없는 조건(상위 집중도·대량 전송·거래량 감소 기준, 고정 풀)은 비워 둠",
+      "passed": true,
+      "detail": {
+        "top10_percent": null,
+        "large_transfer_amount": null,
+        "liquidity_drop_percent": "30",
+        "volume_drop_percent": null,
+        "comparison_hours": 24
+      }
+    },
+    {
+      "check": "조건 일부가 빠진 요청: 시각·주기를 임의로 채우지 않고 needs_input로 되묻기, Tool 0회",
+      "passed": true,
+      "detail": {
+        "answer": "다음 조건을 알려주세요: 관찰 시작 날짜·시각, 관찰 종료 날짜·시각, 희망 점검 주기. 입력하지 않은 조건은 추정하지 않습니다.",
+        "missing": [
+          "관찰 시작 날짜·시각",
+          "관찰 종료 날짜·시각",
+          "희망 점검 주기"
+        ],
+        "conditions": {
+          "token_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "starts_at": null,
+          "ends_at": null,
+          "interval_minutes": null,
+          "allowed_intervals": [],
+          "max_liquidity_calls": null,
+          "preferred_pool": null,
+          "require_volume": true,
+          "criteria": {
+            "top10_percent": null,
+            "large_transfer_amount": null,
+            "liquidity_drop_percent": null,
+            "volume_drop_percent": null,
+            "comparison_hours": 24
+          },
+          "check_calendar": false,
+          "saved_plan_id": null
+        },
+        "llm_calls": 1
+      }
+    }
+  ],
+  "representative_run_id": "2dc2de7e8d074836a38d71bb269d8ec5",
+  "missing_run": {
+    "run": {
+      "id": "6694d268ec51484f893b4abc23610484",
+      "session_id": "e9d2291b016a4811b029276ec8cb764b",
+      "status": "needs_input",
+      "request": {
+        "message": "이더리움 토큰 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 관찰 계획 만들어줘.",
+        "session_id": null,
+        "mode": "agent",
+        "intent": "plan",
+        "conditions": null
+      },
+      "result": {
+        "agent_mode": "agent",
+        "intent": "plan",
+        "conditions": {
+          "token_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "starts_at": null,
+          "ends_at": null,
+          "interval_minutes": null,
+          "allowed_intervals": [],
+          "max_liquidity_calls": null,
+          "preferred_pool": null,
+          "require_volume": true,
+          "criteria": {
+            "top10_percent": null,
+            "large_transfer_amount": null,
+            "liquidity_drop_percent": null,
+            "volume_drop_percent": null,
+            "comparison_hours": 24
+          },
+          "check_calendar": false,
+          "saved_plan_id": null
+        },
+        "replans": 0,
+        "llm_calls": 1,
+        "checks": [],
+        "tools": [],
+        "plan_draft": null,
+        "report": null,
+        "notice": "공개 데이터 기반 참고 정보이며 투자 조언이나 범죄·사기 판단이 아닙니다.",
+        "architecture": "planner_worker",
+        "excluded_candidates": [],
+        "worker_requests": [],
+        "answer": "다음 조건을 알려주세요: 관찰 시작 날짜·시각, 관찰 종료 날짜·시각, 희망 점검 주기. 입력하지 않은 조건은 추정하지 않습니다.",
+        "missing": [
+          "관찰 시작 날짜·시각",
+          "관찰 종료 날짜·시각",
+          "희망 점검 주기"
+        ],
+        "tool_failures": [],
+        "execution_audit": {
+          "status": "이상 없음",
+          "findings": [],
+          "replan_count": 0,
+          "replan_threshold": 3,
+          "evidence_event_ids": [],
+          "diagnosis": null,
+          "diagnosis_error": null,
+          "llm_calls": 0,
+          "checked_at": "2026-11-20T04:41:30.456567+00:00"
+        },
+        "agent_llm_calls": {
+          "Planner": 1,
+          "Worker": 0,
+          "LoggingAgent": 0
+        }
+      },
+      "created_at": "2026-11-20T04:41:28.875043+00:00",
+      "updated_at": "2026-11-20T04:41:30.461667+00:00"
+    },
+    "events": [
+      {
+        "id": 349,
+        "run_id": "6694d268ec51484f893b4abc23610484",
+        "session_id": "e9d2291b016a4811b029276ec8cb764b",
+        "kind": "stage_enter",
+        "stage": "analyze",
+        "timestamp": "2026-11-20T04:41:28.885475+00:00",
+        "payload": {}
+      },
+      {
+        "id": 350,
+        "run_id": "6694d268ec51484f893b4abc23610484",
+        "session_id": "e9d2291b016a4811b029276ec8cb764b",
+        "kind": "decision",
+        "stage": "analyze",
+        "timestamp": "2026-11-20T04:41:30.420096+00:00",
+        "payload": {
+          "intent": "plan",
+          "reason": "사용자가 명시한 이더리움 토큰 주소에 대한 관찰 계획을 생성하기 위함",
+          "conditions": {
+            "token_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "starts_at": null,
+            "ends_at": null,
+            "interval_minutes": null,
+            "allowed_intervals": [],
+            "max_liquidity_calls": null,
+            "preferred_pool": null,
+            "require_volume": true,
+            "criteria": {
+              "top10_percent": null,
+              "large_transfer_amount": null,
+              "liquidity_drop_percent": null,
+              "volume_drop_percent": null,
+              "comparison_hours": 24
+            },
+            "check_calendar": false,
+            "saved_plan_id": null
+          },
+          "llm_used": true
+        }
+      },
+      {
+        "id": 351,
+        "run_id": "6694d268ec51484f893b4abc23610484",
+        "session_id": "e9d2291b016a4811b029276ec8cb764b",
+        "kind": "stage_exit",
+        "stage": "analyze",
+        "timestamp": "2026-11-20T04:41:30.428630+00:00",
+        "payload": {
+          "duration_ms": 1538
+        }
+      },
+      {
+        "id": 352,
+        "run_id": "6694d268ec51484f893b4abc23610484",
+        "session_id": "e9d2291b016a4811b029276ec8cb764b",
+        "kind": "stage_enter",
+        "stage": "respond",
+        "timestamp": "2026-11-20T04:41:30.434843+00:00",
+        "payload": {}
+      },
+      {
+        "id": 353,
+        "run_id": "6694d268ec51484f893b4abc23610484",
+        "session_id": "e9d2291b016a4811b029276ec8cb764b",
+        "kind": "run_completed",
+        "stage": "respond",
+        "timestamp": "2026-11-20T04:41:30.445467+00:00",
+        "payload": {
+          "status": "needs_input",
+          "replans": 0,
+          "llm_calls": 1
+        }
+      },
+      {
+        "id": 354,
+        "run_id": "6694d268ec51484f893b4abc23610484",
+        "session_id": "e9d2291b016a4811b029276ec8cb764b",
+        "kind": "stage_exit",
+        "stage": "respond",
+        "timestamp": "2026-11-20T04:41:30.450870+00:00",
+        "payload": {
+          "duration_ms": 11
+        }
+      }
+    ],
+    "duration_ms": 1586.7
+  }
+}

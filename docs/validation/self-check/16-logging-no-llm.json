@@ -1,0 +1,44 @@
+{
+  "item": 16,
+  "requirement": "F3013",
+  "checked_at": "2026-11-20T04:42:58.950032+00:00",
+  "checks": [
+    {
+      "check": "정상 세션 2건 실행 동안 LLM 호출 0회(로깅 수집·저장·규칙 판정 포함)",
+      "passed": true,
+      "detail": {
+        "llm_calls_recorded": [],
+        "agent_llm_calls": {
+          "A": {
+            "Planner": 0,
+            "Worker": 0,
+            "LoggingAgent": 0
+          },
+          "B": {
+            "Planner": 0,
+            "Worker": 0,
+            "LoggingAgent": 0
+          }
+        },
+        "audit": {
+          "A": "이상 없음",
+          "B": "이상 없음"
+        }
+      }
+    },
+    {
+      "check": "LoggingAgent.__call__/EventBus.publish 코드에 LLM 참조 없음",
+      "passed": true,
+      "detail": "    def __call__(self, event: dict[str, Any]):\n        self.store.append_event(event)\n    def publish(self, run_id: str, session_id: str, kind: str, stage: str, payload: dict[str, Any]):\n        event = {\n            \"run_id\": run_id, \"session_id\": session_id,\n            \"kind\": kind, \"stage\": stage,\n            \"timestamp\": datetime.now(timezone.utc).isoformat(), \"payload\": payload,\n        }\n        for subscriber in list(self._subscribers):\n            try:\n                subscriber(event)\n            except Exception:\n                # 로깅 실패 때문에 메인 Agent를 중단하지 않는다.\n                self.failures += 1\n"
+    },
+    {
+      "check": "자연어(GMS) 대표 실행에서도 로깅 Agent LLM 0회",
+      "passed": true,
+      "detail": {
+        "Planner": 2,
+        "Worker": 0,
+        "LoggingAgent": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+{
+  "item": 29,
+  "requirement": "F3021",
+  "checked_at": "2026-11-20T03:43:30.347551+00:00",
+  "checks": [
+    {
+      "check": "정상 경로: Planner 2회(분석·Tool 선택), Worker 0회, LoggingAgent 0회 — 규칙으로 판단 가능한 상황은 LLM 미호출",
+      "passed": true,
+      "detail": {
+        "Planner": 2,
+        "Worker": 0,
+        "LoggingAgent": 0
+      }
+    },
+    {
+      "check": "세 Agent 메시지(task_list: Planner→Worker, work_result: Worker→Planner, verification: LoggingAgent→Planner)가 정해진 형식으로 실행 로그에 남음",
+      "passed": true,
+      "detail": [
+        {
+          "sender": "Planner",
+          "recipient": "Worker",
+          "type": "task_list"
+        },
+        {
+          "sender": "Worker",
+          "recipient": "Planner",
+          "type": "work_result"
+        },
+        {
+          "sender": "Worker",
+          "recipient": "Planner",
+          "type": "work_result"
+        },
+        {
+          "sender": "Worker",
+          "recipient": "Planner",
+          "type": "work_result"
+        },
+        {
+          "sender": "LoggingAgent",
+          "recipient": "Planner",
+          "type": "verification"
+        }
+      ]
+    },
+    {
+      "check": "로깅 Agent가 이상 판정 → Planner가 작업 목록을 다시 구성(revision 0→1), 진단 LLM 1회",
+      "passed": true,
+      "detail": {
+        "task_list_revisions": [
+          0,
+          1
+        ],
+        "agent_llm_calls": {
+          "Planner": 2,
+          "Worker": 0,
+          "LoggingAgent": 1
+        },
+        "replans": 1
+      }
+    },
+    {
+      "check": "Worker의 계획 변경 요청 → Planner 재계획에 반영(choose_tools 2회, 재계획 1회)",
+      "passed": true,
+      "detail": {
+        "worker_requests": [
+          {
+            "tool": "get_token_security",
+            "reason": "수정할 수 있는 인자가 없어 LLM 없이 Planner에 계획 변경을 요청합니다."
+          }
+        ],
+        "planner_choose_tools_calls": 2,
+        "replans": 1,
+        "agent_llm_calls": {
+          "Planner": 3,
+          "Worker": 0,
+          "LoggingAgent": 0
+        }
+      }
+    }
+  ],
+  "data_kind": "실제 그래프 + 모의 LLM(호출 조건 결정적 검증). 실제 GMS Worker·진단 기록은 docs/validation/agent-llm-fixture.json(2026-11-19) 참조",
+  "normal_run_messages": [
+    {
+      "sender": "Planner",
+      "recipient": "Worker",
+      "message_type": "task_list",
+      "message": {
+        "revision": 0,
+        "tasks": [
+          {
+            "id": "r0-t0",
+            "tool": "find_token_pools",
+            "arguments": {
+              "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "fixed_arguments": {
+              "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "depends_on": []
+          },
+          {
+            "id": "r0-t1",
+            "tool": "get_token_security",
+            "arguments": {
+              "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "fixed_arguments": {
+              "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "depends_on": [
+              "r0-t0"
+            ]
+          },
+          {
+            "id": "r0-t2",
+            "tool": "get_token_transfers",
+            "arguments": {
+              "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "hours": 24
+            },
+            "fixed_arguments": {
+              "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "hours": 24
+            },
+            "depends_on": [
+              "r0-t0"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sender": "Worker",
+      "recipient": "Planner",
+      "message_type": "work_result",
+      "message": {
+        "task_id": "r0-t0",
+        "tool": "find_token_pools",
+        "response": {
+          "ok": true,
+          "error": null
+        },
+        "arguments": {
+          "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "attempts": 1,
+        "llm_calls": 0,
+        "request_replan": false,
+        "reason": ""
+      }
+    },
+    {
+      "sender": "Worker",
+      "recipient": "Planner",
+      "message_type": "work_result",
+      "message": {
+        "task_id": "r0-t1",
+        "tool": "get_token_security",
+        "response": {
+          "ok": true,
+          "error": null
+        },
+        "arguments": {
+          "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "attempts": 1,
+        "llm_calls": 0,
+        "request_replan": false,
+        "reason": ""
+      }
+    },
+    {
+      "sender": "Worker",
+      "recipient": "Planner",
+      "message_type": "work_result",
+      "message": {
+        "task_id": "r0-t2",
+        "tool": "get_token_transfers",
+        "response": {
+          "ok": true,
+          "error": null
+        },
+        "arguments": {
+          "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "hours": 24
+        },
+        "attempts": 1,
+        "llm_calls": 0,
+        "request_replan": false,
+        "reason": ""
+      }
+    },
+    {
+      "sender": "LoggingAgent",
+      "recipient": "Planner",
+      "message_type": "verification",
+      "message": {
+        "status": "이상 없음",
+        "findings": [],
+        "replan_count": 0,
+        "replan_threshold": 3,
+        "evidence_event_ids": [
+          5,
+          6,
+          9,
+          12,
+          15
+        ],
+        "diagnosis": null,
+        "diagnosis_error": null,
+        "llm_calls": 0,
+        "checked_at": "2026-11-20T03:43:29.503007+00:00"
+      }
+    }
+  ],
+  "previous_real_gms_fixture_summary": {
+    "data_kind": "injected failure/anomaly fixture; real GMS recovery/diagnosis; real Chroma on retry",
+    "worker": {
+      "task_id": "fixture-task",
+      "tool": "search_documents",
+      "response": {
+        "ok": false,
+        "error": {
+          "code": "NO_RESULT",
+          "message": "테스트에서 첫 응답을 결과 없음으로 주입했습니다. 검색 대상은 프록시 관리자 권한에 대한 한국어 문서이며 검색어를 바꿀 수 있습니다."
+        }
+      },
+      "arguments": {
+        "query": "ProxyAdmin 권한",
+        "limit": 3
+      },
+      "attempts": 1,
+      "llm_calls": 1,
+      "request_replan": true,
+      "reason": "검색어에 대한 결과가 없어 인자를 수정해도 실패가 반복될 가능성이 크므로 재계획 필요"
+    },
+    "assessment": {
+      "status": "이상 징후",
+      "findings": [
+        {
+          "code": "REPEATED_INPUT",
+          "message": "동일 도구·동일 입력이 실제로 반복 호출됐습니다.",
+          "event_ids": [
+            2,
+            5
+          ]
+        }
+      ],
+      "replan_count": 0,
+      "replan_threshold": 3,
+      "evidence_event_ids": [
+        1,
+        2,
+        5
+      ],
+      "diagnosis": {
+        "agent": "Planner",
+        "cause": "동일 도구와 동일 입력이 반복적으로 호출되어 실행이 중복되었습니다.",
+        "correction": "중복 호출을 방지하기 위해 입력 데이터의 변화 여부를 검증하고, 반복 호출 로직을 개선해야 합니다."
+      },
+      "diagnosis_error": null,
+      "llm_calls": 1,
+      "checked_at": "2026-11-19T03:48:19.118358+00:00"
+    },
+    "events": [
+      {
+        "id": 1,
+        "run_id": "a45fa8f3b1d8466ca3be7d91ecbf353d",
+        "session_id": "af54c8d0dbb64fd583149e63ed1efd17",
+        "kind": "agent_message",
+        "stage": "execute",
+        "timestamp": "2026-11-19T03:48:17.276731+00:00",
+        "payload": {
+          "sender": "Planner",
+          "recipient": "Worker",
+          "message_type": "task_list",
+          "message": {
+            "revision": 0,
+            "tasks": [
+              {
+                "id": "fixture-task",
+                "tool": "search_documents",
+                "arguments": {
+                  "query": "ProxyAdmin 권한"
+                },
+                "fixed_arguments": {},
+                "depends_on": []
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": 2,
+        "run_id": "a45fa8f3b1d8466ca3be7d91ecbf353d",
+        "session_id": "af54c8d0dbb64fd583149e63ed1efd17",
+        "kind": "tool_request",
+        "stage": "execute",
+        "timestamp": "2026-11-19T03:48:17.281849+00:00",
+        "payload": {
+          "tool": "search_documents",
+          "task_id": "fixture-task",
+          "arguments": {
+            "query": "ProxyAdmin 권한",
+            "limit": 3
+          },
+          "attempt": 0
+        }
+      },
+      {
+        "id": 3,
+        "run_id": "a45fa8f3b1d8466ca3be7d91ecbf353d",
+        "session_id": "af54c8d0dbb64fd583149e63ed1efd17",
+        "kind": "tool_response",
+        "stage": "execute",
+        "timestamp": "2026-11-19T03:48:17.287157+00:00",
+        "payload": {
+          "tool": "search_documents",
+          "task_id": "fixture-task",
+          "summary": {
+            "ok": false
+          },
+          "response_url": "/api/runs/a45fa8f3b1d8466ca3be7d91ecbf353d/outputs/search_documents?event_id=3"
+        }
+      },
+      {
+        "id": 4,
+        "run_id": "a45fa8f3b1d8466ca3be7d91ecbf353d",
+        "session_id": "af54c8d0dbb64fd583149e63ed1efd17",
+        "kind": "worker_decision",
+        "stage": "execute",
+        "timestamp": "2026-11-19T03:48:19.105273+00:00",
+        "payload": {
+          "task_id": "fixture-task",
+          "tool": "search_documents",
+          "action": "replan",
+          "arguments": {},
+          "reason": "검색어에 대한 결과가 없어 인자를 수정해도 실패가 반복될 가능성이 크므로 재계획 필요",
+          "llm_used": true
+        }
+      },
+      {
+        "id": 5,
+        "run_id": "a45fa8f3b1d8466ca3be7d91ecbf353d",
+        "session_id": "af54c8d0dbb64fd583149e63ed1efd17",
+        "kind": "tool_request",
+        "stage": "execute",
+        "timestamp": "2026-11-19T03:48:19.112902+00:00",
+        "payload": {
+          "tool": "search_documents",
+          "task_id": "fixture-task",
+          "arguments": {
+            "query": "ProxyAdmin 권한",
+            "limit": 3
+          },
+          "attempt": 99,
+          "fixture": true
+        }
+      }
+    ]
+  }
+}

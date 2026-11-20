@@ -1,0 +1,113 @@
+{
+  "message": "이더리움 토큰 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48를 내일 14시부터 16시까지 관찰하는 계획을 만들어줘. 5분 간격을 선호하지만 유동성 조회는 최대 20회로 제한하고, 부족하면 10분 간격도 허용할게. 유동성이 24시간 전보다 30% 이상 줄면 관찰 필요로 봐줘. 컨트랙트 소스 검증 여부도 확인해줘.",
+  "conditions": {
+    "token_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "starts_at": "2026-11-21T14:00:00+09:00",
+    "ends_at": "2026-11-21T16:00:00+09:00",
+    "interval_minutes": 5,
+    "allowed_intervals": [
+      5,
+      10
+    ],
+    "max_liquidity_calls": 20,
+    "preferred_pool": null,
+    "require_volume": true,
+    "criteria": {
+      "top10_percent": null,
+      "large_transfer_amount": null,
+      "liquidity_drop_percent": "30",
+      "volume_drop_percent": null,
+      "comparison_hours": 24
+    },
+    "check_calendar": false,
+    "saved_plan_id": null
+  },
+  "tries": [
+    {
+      "try": 1,
+      "tools": [
+        [
+          "find_token_pools",
+          {
+            "token_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+          }
+        ],
+        [
+          "get_token_security",
+          {
+            "token_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+          }
+        ],
+        [
+          "get_contract_source",
+          {
+            "token_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+          }
+        ]
+      ],
+      "ms": 3195
+    },
+    {
+      "try": 2,
+      "tools": [
+        [
+          "find_token_pools",
+          {
+            "token_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+          }
+        ],
+        [
+          "get_token_security",
+          {
+            "token_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+          }
+        ],
+        [
+          "get_token_transfers",
+          {
+            "token_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "hours": 24
+          }
+        ],
+        [
+          "get_contract_source",
+          {
+            "token_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+          }
+        ]
+      ],
+      "ms": 3065
+    },
+    {
+      "try": 3,
+      "tools": [
+        [
+          "find_token_pools",
+          {
+            "token_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+          }
+        ],
+        [
+          "get_token_security",
+          {
+            "token_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+          }
+        ],
+        [
+          "get_token_transfers",
+          {
+            "token_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "hours": 24
+          }
+        ],
+        [
+          "get_contract_source",
+          {
+            "token_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+          }
+        ]
+      ],
+      "ms": 2666
+    }
+  ]
+}

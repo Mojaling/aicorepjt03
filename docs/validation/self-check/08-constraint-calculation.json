@@ -1,0 +1,73 @@
+{
+  "item": 8,
+  "requirement": "F3008",
+  "checked_at": "2026-11-20T04:41:31.487460+00:00",
+  "checks": [
+    {
+      "check": "계산 값: 5분 → floor(7200/300)+1=25회 > 상한 20 미충족, 10분 → 13회 충족, 역산 최소 주기 7분",
+      "passed": true,
+      "detail": [
+        {
+          "name": "유동성 조회 횟수",
+          "passed": false,
+          "actual": 25,
+          "maximum": 20,
+          "interval_minutes": 5,
+          "minimum_interval_minutes": 7,
+          "reason": "floor((종료-시작)/주기)+1. 상한 N회에 필요한 정수 분 주기는 floor(관찰 초/(60*N))+1 이상입니다."
+        },
+        {
+          "name": "유동성 조회 횟수",
+          "passed": true,
+          "actual": 13,
+          "maximum": 20,
+          "interval_minutes": 10,
+          "minimum_interval_minutes": 7,
+          "reason": "floor((종료-시작)/주기)+1. 상한 N회에 필요한 정수 분 주기는 floor(관찰 초/(60*N))+1 이상입니다."
+        }
+      ]
+    },
+    {
+      "check": "응답의 판단 기준과 계산 값 일치(최종 답변·계획 초안 13회)",
+      "passed": true,
+      "detail": {
+        "answer": "관찰 계획의 데이터·조회 횟수 조건을 충족했습니다. 10분 간격으로 13회 점검하는 계획입니다. 재계획 1회. 토큰 관찰 상태는 '판정 불가'입니다. 계획을 저장하면 직접 점검을 실행할 수 있습니다.",
+        "checks": [
+          {
+            "name": "풀 데이터",
+            "passed": true,
+            "actual": "0x3416cf6c708da44db2624d63ea0aaef7113527c6",
+            "reason": "유동성과 요청한 거래량 정보의 존재 여부. 값 0과 누락을 구분합니다."
+          },
+          {
+            "name": "유동성 조회 횟수",
+            "passed": true,
+            "actual": 13,
+            "maximum": 20,
+            "interval_minutes": 10,
+            "minimum_interval_minutes": 7,
+            "reason": "floor((종료-시작)/주기)+1. 상한 N회에 필요한 정수 분 주기는 floor(관찰 초/(60*N))+1 이상입니다."
+          }
+        ]
+      }
+    },
+    {
+      "check": "외부 API로 확인할 수 없는 값(24시간 전 동일 풀 유동성)은 지어내지 않고 판정 불가 + 사유",
+      "passed": true,
+      "detail": {
+        "criterion": "24시간 전 동일 풀과 비교. 유동성 30% 이상 감소",
+        "value": {
+          "current_liquidity_usd": "33649998.15",
+          "baseline": null,
+          "liquidity_drop_percent": null,
+          "baseline_target_at": "2026-11-19T04:41:28.772817+00:00"
+        },
+        "limitations": [
+          "선택한 한 풀의 관찰 값이며 토큰의 전체 DEX 유동성을 의미하지 않습니다.",
+          "동일 토큰·풀의 24시간 전 비교 시점부터 이전 3600초 이내 자료가 없습니다. 급감을 확정하지 않습니다.",
+          "비교 시점 오차는 요청 기간의 5%, 최대 1시간입니다. 실제 비교 간격과 과거 조회 시각을 근거 값에 기록합니다."
+        ]
+      }
+    }
+  ]
+}

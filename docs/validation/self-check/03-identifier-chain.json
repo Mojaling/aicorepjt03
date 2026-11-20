@@ -1,0 +1,92 @@
+{
+  "item": 3,
+  "requirement": "F3002·F3003",
+  "checked_at": "2026-11-20T03:39:51.995579+00:00",
+  "checks": [
+    {
+      "check": "후보 목록 출력의 token_address가 상세정보 Tool(get_token_security) 입력으로 전달(argument_source 기록)",
+      "passed": true,
+      "detail": {
+        "tool_request_order": [
+          "find_token_pools",
+          "get_token_security",
+          "get_token_transfers",
+          "get_contract_source"
+        ],
+        "security_request": {
+          "tool": "get_token_security",
+          "arguments": {
+            "token_address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+          },
+          "argument_source": "find_token_pools.data.token_address",
+          "task_id": "r0-t1",
+          "attempt": 0
+        }
+      }
+    },
+    {
+      "check": "상세정보 응답의 보유자·권한 값이 반환되고 누락 플래그는 null 유지(임의 false 금지)",
+      "passed": true,
+      "detail": {
+        "holders_returned": 10,
+        "holders_complete": true,
+        "permissions": {
+          "is_open_source": true,
+          "is_proxy": true,
+          "is_mintable": null,
+          "transfer_pausable": null,
+          "owner_change_balance": null,
+          "can_take_back_ownership": null
+        },
+        "owner_address_known": false
+      }
+    },
+    {
+      "check": "상세정보가 없으면 집중도 값을 0으로 채우지 않고 판정 불가",
+      "passed": true,
+      "detail": {
+        "name": "상위 보유자 집중도",
+        "status": "판정 불가",
+        "value": null,
+        "criterion": "상위 N개 주소의 보유량 / 동일 시점 총공급량. N과 관찰 임계값 필요.",
+        "limitations": [
+          "상위 보유자 조회 불가 [NO_SECURITY_DATA]. 누락값을 0으로 대체하지 않습니다."
+        ]
+      }
+    },
+    {
+      "check": "판단 속성(24h 거래량)이 빈 후보는 값이 채워지지 않고(null 유지) 제외 사유와 함께 남고, 같은 토큰의 다음 후보로 재계획",
+      "passed": true,
+      "detail": {
+        "first_evaluation_checks": [
+          {
+            "name": "풀 데이터",
+            "passed": false,
+            "actual": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "reason": "유동성과 요청한 거래량 정보의 존재 여부. 값 0과 누락을 구분합니다."
+          },
+          {
+            "name": "유동성 조회 횟수",
+            "passed": true,
+            "actual": 13,
+            "maximum": 20,
+            "interval_minutes": 10,
+            "minimum_interval_minutes": 7,
+            "reason": "floor((종료-시작)/주기)+1. 상한 N회에 필요한 정수 분 주기는 floor(관찰 초/(60*N))+1 이상입니다."
+          }
+        ],
+        "excluded_pool_volume_h24_in_tool_response": null,
+        "excluded_candidates": [
+          {
+            "pool_address": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "reason": "유동성 또는 요청한 거래량 정보를 확인하지 못했습니다."
+          }
+        ],
+        "chosen_pool": "0xcccccccccccccccccccccccccccccccccccccccc",
+        "replans": 1,
+        "answer": "관찰 계획의 데이터·조회 횟수 조건을 충족했습니다. 10분 간격으로 13회 점검하는 계획입니다. 재계획 1회. 토큰 관찰 상태는 '판정 불가'입니다. 계획을 저장하면 직접 점검을 실행할 수 있습니다."
+      }
+    }
+  ],
+  "data_kind": "real public APIs (USDC) + mock provider rows for the missing-attribute case"
+}

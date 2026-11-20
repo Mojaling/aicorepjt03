@@ -162,6 +162,7 @@ class ObservationAgent:
             self.event(state, "decision", "plan", reason="재계획에서는 이미 확보한 Tool 결과를 재사용합니다.", tools=[tool["name"] for tool in state["tools"]])
             self.build_tasks(state)
             return state
+        selected = None
         try:
             if state["request"]["mode"] == "structured":
                 names = ["find_token_pools", "get_token_security", "get_token_transfers", "get_contract_source"]
@@ -177,6 +178,7 @@ class ObservationAgent:
                 if state.get("worker_requests"):
                     context+="\nWorker의 계획 변경 요청: "+" / ".join(item["reason"] for item in state["worker_requests"])
                 tools = self.llm.choose_tools(state["intent"], state["conditions"], self.registry.specifications(), context)
+                selected = [tool.get("name") if isinstance(tool, dict) else None for tool in tools]
             unique = []
             for tool in tools:
                 if not isinstance(tool, dict) or not isinstance(tool.get("name"), str):
@@ -199,19 +201,34 @@ class ObservationAgent:
                         raise LLMFailure("INVALID_TOOL_PLAN","일정 조회 기간은 확정된 사용자 조건과 같아야 합니다.")
                 if name not in {item["name"] for item in unique}:
                     unique.append({"name": name, "arguments": arguments})
-            if state["intent"] == "plan" and not {"find_token_pools", "get_token_security", "get_token_transfers"}.issubset({item["name"] for item in unique}):
-                raise LLMFailure("INVALID_TOOL_PLAN", "관찰 계획에 필요한 세 제공자의 조회 도구가 누락되었습니다.")
-            if state["intent"]=="plan" and state["conditions"].get("check_calendar") and "get_calendar_events" not in {item["name"] for item in unique}:
-                raise LLMFailure("INVALID_TOOL_PLAN","요청한 일정 충돌 확인 도구가 누락됐습니다.")
+            supplemented = []
+            if state["intent"] == "plan":
+                # 계획 생성의 필수 조회는 요청 의도로 이미 정해진다. 모델이 일부를 빠뜨려도 실행 전체를 실패시키지 않고,
+                # 확정 조건(고정 주소·24시간·일정 기간)만으로 규칙에 따라 보충하며 보충 사실을 이벤트에 남긴다.
+                token = state["conditions"]["token_address"]
+                required = [("find_token_pools", {"token_address": token}), ("get_token_security", {"token_address": token}),
+                            ("get_token_transfers", {"token_address": token, "hours": 24})]
+                if state["conditions"].get("check_calendar"):
+                    required.append(("get_calendar_events", {key: state["conditions"][key] for key in ("starts_at", "ends_at")}))
+                for name, arguments in required:
+                    if name in self.registry.tools and name not in {item["name"] for item in unique}:
+                        unique.append({"name": name, "arguments": self.registry.tools[name][0].model_validate(arguments).model_dump(mode="json")})
+                        supplemented.append(name)
             required={"knowledge":"search_documents","calendar_list":"get_calendar_events","calendar_register":"register_calendar_plan"}.get(state["intent"])
             if required and {item["name"] for item in unique}!={required}:
                 raise LLMFailure("INVALID_TOOL_PLAN","요청 범위에 맞지 않는 도구 계획입니다.")
             unique.sort(key=lambda tool: tool["name"] != "find_token_pools")
             state["tools"] = unique
-            self.event(state, "decision", "plan", reason="요청에 필요한 도구와 호출 순서를 확정했습니다.", tools=[tool["name"] for tool in unique], llm_used=state["request"]["mode"] == "agent")
+            reason = "요청에 필요한 도구와 호출 순서를 확정했습니다."
+            if supplemented:
+                reason += " 계획 생성에 필수인 " + ", ".join(supplemented) + "을(를) 모델이 선택하지 않아 확정 조건으로 규칙에 따라 추가했습니다."
+            self.event(state, "decision", "plan", reason=reason, tools=[tool["name"] for tool in unique], llm_used=state["request"]["mode"] == "agent",
+                       llm_selected=selected, supplemented=supplemented)
             self.build_tasks(state)
         except LLMFailure as exc:
             state["error"] = {"code": exc.code, "message": exc.message}
+            # 거절한 도구 계획도 판단 근거로 남긴다. 인자 원문 대신 도구 이름만 기록한다.
+            self.event(state, "decision", "plan", code=exc.code, reason=exc.message, llm_selected=selected, llm_used=state["request"]["mode"] == "agent")
         return state
 
     def build_tasks(self,state):

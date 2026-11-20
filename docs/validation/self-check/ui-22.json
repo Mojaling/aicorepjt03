@@ -1,0 +1,112 @@
+{
+  "item": 22,
+  "checked_at": "2026-11-20T03:46:11.333681+00:00",
+  "checks": [
+    {
+      "check": "처리 중 상태 표시(배지 \"진행 중\") 후 완료 표시",
+      "passed": true,
+      "detail": [
+        "진행 중",
+        "완료"
+      ]
+    },
+    {
+      "check": "실행 단계·Tool 호출 이력이 실행 순서대로 표시되고 재계획 지점이 구분(재계획 강조 표시)",
+      "passed": true,
+      "detail": {
+        "timeline": [
+          "요청 분석 시작",
+          "요청 분석",
+          "요청 분석 종료",
+          "작업 계획 시작",
+          "작업 계획",
+          "Planner · Worker",
+          "작업 계획 종료",
+          "도구 조회 시작",
+          "Tool 호출",
+          "조회 완료",
+          "Worker · Planner",
+          "Tool 호출",
+          "조회 완료",
+          "Worker · Planner",
+          "Tool 호출",
+          "조회 완료",
+          "Worker · Planner",
+          "Tool 호출",
+          "조회 완료",
+          "Worker · Planner",
+          "도구 조회 종료",
+          "실행 검증 시작",
+          "LoggingAgent · Planner",
+          "실행 검증 종료",
+          "조건 판단 시작",
+          "조건 판단",
+          "조건 판단 종료",
+          "재계획 시작",
+          "재계획 1회",
+          "재계획 종료",
+          "작업 계획 시작",
+          "작업 계획",
+          "Planner · Worker",
+          "작업 계획 종료",
+          "도구 조회 시작",
+          "기존 조회 재사용",
+          "기존 조회 재사용",
+          "기존 조회 재사용",
+          "기존 조회 재사용",
+          "도구 조회 종료",
+          "실행 검증 시작",
+          "LoggingAgent · Planner",
+          "실행 검증 종료",
+          "조건 판단 시작",
+          "조건 판단",
+          "조건 판단 종료",
+          "응답 생성 시작",
+          "응답 생성 완료",
+          "응답 생성 종료"
+        ],
+        "replan_highlight_index": [
+          28
+        ],
+        "tool_codes": [
+          "find_token_pools",
+          "find_token_pools",
+          "get_token_security",
+          "get_token_security",
+          "get_token_transfers",
+          "get_token_transfers",
+          "get_contract_source",
+          "get_contract_source",
+          "find_token_pools",
+          "get_token_security",
+          "get_token_transfers",
+          "get_contract_source"
+        ]
+      }
+    },
+    {
+      "check": "LLM 키 누락: 화면 상단에 연결 설정 필요 안내 표시",
+      "passed": true,
+      "detail": {
+        "llm_state": "LLM 연결 설정 필요",
+        "notice": "자연어 Agent를 사용하려면 LLM 연결이 필요합니다. 조건 입력으로 데이터 조회·계획 생성을 먼저 사용할 수 있습니다."
+      }
+    },
+    {
+      "check": "Etherscan 키 누락·Tool 실패: 결과에 Tool별 실패 코드·안내 표시, 타임라인에 \"조회 실패\" 표시",
+      "passed": true,
+      "detail": [
+        "get_token_transfers · MISSING_API_KEY · .env의 ETHERSCAN_API_KEY를 설정하세요.",
+        "get_contract_source · MISSING_API_KEY · .env의 ETHERSCAN_API_KEY를 설정하세요."
+      ]
+    },
+    {
+      "check": "LLM 키 누락 상태에서 자연어 요청 → \"설정 필요\" 상태와 설정 안내 응답",
+      "passed": true,
+      "detail": {
+        "badge": "설정 필요",
+        "text": "OBSERVATION RESULT\n요청 결과\n설정 필요\n\n.env에 LLM_BASE_URL, LLM_API_KEY, LLM_MODEL을 설정하세요. 조건 입력 모드는 LLM 없이 사용할 수 있습니다.\n\nAgent 실행 검증\n이상 없음\n\n실행 과정에 대한 규칙 판정입니다. 토큰 관찰 상태와 별개입니다.\n\nPlanner 1회 · Worker 0회 · 로깅 진단 0회\n\n실행 방식: 자연어 Agent · 재계획 0회 · LLM 1회"
+      }
+    }
+  ]
+}

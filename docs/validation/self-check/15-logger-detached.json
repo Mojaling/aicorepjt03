@@ -1,0 +1,17 @@
+{
+  "item": 15,
+  "requirement": "F3012",
+  "checked_at": "2026-11-20T04:43:08.999618+00:00",
+  "checks": [
+    {
+      "check": "로깅 Agent 구독 해제 상태에서도 메인 Agent 정상 완료(응답 생성), 저장 이벤트 0건",
+      "passed": true,
+      "detail": {
+        "status": "completed",
+        "answer": "공개 데이터 조회 결과를 정리했습니다. 전체 관찰 상태는 '판정 불가'이며, 확인한 신호 0건과 데이터 한계를 함께 확인하세요.",
+        "stored_events": 0,
+        "audit": "판정 불가"
+      }
+    }
+  ]
+}

@@ -16,6 +16,53 @@ Ethereum ERC-20 토큰을 사용자가 정한 시간·주기·관찰 기준으�
 
 주소, 계획에 필요한 날짜·시각·주기가 누락되면 Tool 전에 되묻는다. 필수 데이터 부족은 판정 불가다. 원본 데이터 없이 LLM만으로 답하면 실제 풀 존재, 현재 보유 비중, 전송 건수 및 최신 유동성을 확인할 수 없어 위 요청의 근거를 채울 수 없다.
 
+## 기획 검증 결과
+
+2.7 기획 검증 항목의 기록이다. 첫 확인(11-18~19)과 제출 전 재확인(11-20)을 함께 적는다. 제출 전 재확인 원본: [planning-validation.json](validation/planning-validation.json).
+
+### 도메인 조건 확인
+
+- 외부 API 호출: 11-18 첫 구현은 Etherscan V2(BSC, `chainid=56`) 한 곳만 호출하는 전송 조회 API였다(커밋 `35862c3`). 이후 Ethereum(`chainid=1`)의 서로 다른 제공자 3곳(DEX Screener·GoPlus·Etherscan)으로 구성을 바꾸고 각각 코드로 호출해 응답을 받았다(확인일 11-18, [TOOLS.md](TOOLS.md), [endpoint-check.json](validation/endpoint-check.json)). 11-20 재호출에서도 세 곳 모두 응답했다.
+- 대표 요청별로 Tool 결과 없이 LLM만으로 답하면 틀리는 점:
+
+| 대표 요청 | LLM만으로 답할 때 틀리는 점 |
+|---|---|
+| 1. 14~16시·10분·조회 20회 이내 계획 | 실제 존재하는 풀 주소와 현재 유동성·거래량을 몰라 관찰 풀과 데이터 충족 여부를 지어낸다. |
+| 2. 5분 선호, 20회 초과 시 10분 허용 | 횟수 계산은 가능해도 선택 풀의 필수 데이터 존재를 몰라 주기 변경과 풀 변경 중 무엇이 필요한지 판단하지 못한다. |
+| 3. 종료 시각만 17시로 변경 | 바뀐 기간의 계획에 쓸 풀·조회 시각 근거가 없어 이전 결과를 근거 없이 재사용하거나 값을 지어낸다. |
+| 4. 최근 전송만 확인 | 최근 24시간 전송 건수·tx hash·수량을 알 수 없어 숫자를 지어낸다. |
+| 5. 사용법 질문 | Tool이 필요 없는 요청이라 LLM만으로 답해도 틀리지 않는다(Tool 0회 대조군). |
+
+### Tool 설계 확인 (실제 응답과 출력 구조 대조)
+
+| 제공자·Tool | 원본 응답 필드 → Tool 출력 | 제약 판단 속성 | 값이 비거나 결과가 없을 때 실제 응답 → 처리 |
+|---|---|---|---|
+| DEX Screener `find_token_pools` | `pairAddress`·`dexId`·`baseToken`/`quoteToken`·`liquidity.usd`·`volume.h24`/`h1`·`url` → `pool_address`·`dex`·기호·`liquidity_usd`·`volume_h24`·`url` | `liquidity_usd`, `volume_h24`(풀 데이터 조건) | 11-20 USDC 원본 30행 중 주소 형식·대상 토큰이 맞는 15개만 후보. 결과 없음은 빈 배열 `[]` → `NO_POOLS`. 누락 값은 0이 아니라 `null` |
+| GoPlus `get_token_security` | `holders[].address/percent/balance/tag/is_contract`·`holder_count`·권한 플래그 → `holders[].share`(1=100%)·`permissions` | 상위 보유 비중 합계, 권한 플래그 | USDC 원본에 `is_mintable`·`transfer_pausable`·`owner_change_balance`·`can_take_back_ownership` 키가 없음 → `null` 유지·판정 불가. 미지원 주소는 `code=1`, `result={}` → `NO_SECURITY_DATA` |
+| Etherscan `get_token_transfers` | `tokentx`의 `hash`·`from`·`to`·`value`·`tokenDecimal`·`blockNumber`·`timeStamp` → 전송 이벤트·탐색기 링크·블록 범위 | 24시간 경계, 대량 전송 기준 비교 | 전송 없음은 `status="0"`, `No transactions found`, `result=[]` → 실패가 아닌 빈 목록 성공. 페이지 상한이면 `complete=false` |
+| Etherscan `get_contract_source` | `SourceCode`·`ContractName`·`Proxy`·`Implementation` → 검증 여부·이름·프록시·구현 주소 | 소스 검증 근거 | 조회 실패를 미검증으로 바꾸지 않음 |
+
+각 출처의 호출 한도·이용 조건은 [Tool 정의서](TOOLS.md#출처한도이용-조건)에 기록했다.
+
+### 도구 연결 확인
+
+- `.env`의 GMS 접속 주소·키·모델(`gpt-4.1-mini`)로 LLM을 호출해 응답을 받았다. Tool 명세 7개를 함께 넘기면 요청에 맞는 Tool을 선택한다(11-20: 소스 검증 요청 → `get_contract_source`). 계획 요청의 Tool 선택은 [live-run.json](validation/live-run.json)(11-19)에서 확인했다.
+
+### 설계 시험
+
+- 대표 요청 2를 실행 단계(analyze → plan → execute → verify → evaluate → replan → … → respond) 순서대로 따라가며, 모든 Tool 입력이 요청 분석의 주소 또는 앞선 `find_token_pools` 출력(`argument_source`)으로 채워지는 것을 확인했다.
+- 재계획: 5분 25회가 상한 20회를 넘어 허용한 10분·13회로 1회 재계획했고 조회 결과는 재사용했다. 충족할 수 없는 조건은 재계획 3회(상한) 뒤 사유와 함께 멈췄다([셀프 체크 10번](validation/self-check/10-replan-limit.json)).
+
+### 검증에 따른 설계 변경
+
+| 발견 | 변경 | 근거 |
+|---|---|---|
+| 첫 구현은 BSC 전송 조회 한 제공자만 사용 | Ethereum의 DEX Screener·GoPlus·Etherscan 관찰 계획 도메인으로 변경 | 커밋 `35862c3` → `326711b` |
+| 모델이 다른 주소·기간 등 명세 밖 Tool 인자를 낼 수 있음 | 호출 전에 입력 스키마·고정 주소·24시간을 검증하고 위반은 `INVALID_TOOL_PLAN`으로 외부 호출 없이 거절 | [VERIFICATION.md](VERIFICATION.md), `tests/test_planner.py` |
+| 과거 스냅샷이 다른 풀·오래된 시각일 수 있음 | 같은 토큰·풀과 목표 시각 허용 오차를 검사하고 실제 비교 간격을 기록 | [AGENT_DESIGN.md](AGENT_DESIGN.md) |
+| GoPlus가 일부 권한 플래그를 주지 않음 | 누락 플래그를 `false`가 아닌 `null`로 두고 판정 불가 처리 | [planning-validation.json](validation/planning-validation.json) |
+| 11-20 셀프 체크에서 GMS가 계획 생성의 필수 조회(`get_token_transfers`)를 빠뜨려 실행 전체가 실패 | 필수 조회는 확정 조건으로 규칙 보충하고 `llm_selected`·`supplemented`를 이벤트에 기록. 인자 위반 거절 근거도 기록 | [셀프 체크 06](validation/self-check/06-fix-repeat-runs.json), `tests/test_tool_plan.py` |
+
 ## 기능 요구사항 대응
 
 | 번호 | 구현 | 근거 위치 |
@@ -25,7 +72,7 @@ Ethereum ERC-20 토큰을 사용자가 정한 시간·주기·관찰 기준으�
 | F3003 | 토큰 식별자로 보유 비율·권한 플래그 조회, 누락값 유지 | `MarketClient.get_security` |
 | F3004 | 다른 제공자인 Etherscan의 전송·소스 근거, hash·주소·탐색기 링크 반환 | `app/tools/etherscan.py` |
 | F3005 | LLM으로 의도와 명시한 조건 변경분 추출, 미입력 필드는 되묻기 | `agent/llm.py`, graph `analyze` |
-| F3006 | 실제 Tool 스키마를 LLM에 전달해 Tool·인자·순서를 선택하고 상태에 보관 | graph `plan` |
+| F3006 | 실제 Tool 스키마를 LLM에 전달해 Tool·인자·순서를 선택하고 상태에 보관. 계획 생성의 필수 조회를 모델이 빠뜨리면 확정 조건으로 보충하고 보충·거절 근거를 이벤트에 기록 | graph `plan`, `tests/test_tool_plan.py` |
 | F3007 | 후보 조회의 토큰 식별자를 후속 Tool 입력에 전달. 하나가 실패해도 다른 조회 진행 | graph `execute` |
 | F3008 | 풀의 필수 데이터 존재와 계획의 조회 횟수 계산, 사용자 상한 비교 | graph `evaluate` |
 | F3009 | 명시적 허용 주기·동일 토큰 풀 후보에서 대안 검토, 결과 재사용, 재계획 상한 | graph `replan` |
@@ -67,4 +114,4 @@ Ethereum ERC-20 토큰을 사용자가 정한 시간·주기·관찰 기준으�
 - 권한 관련 플래그는 GoPlus 분석 결과다. 현재 구현은 관리자 역할 전체를 증명하지 못하므로 권한 집중과 전체 토큰 상태는 판정 불가다.
 - 관찰 계획의 조건 충족은 토큰 안전 판정이 아니다.
 - 저장된 계획은 수동 점검 계획이다. 별도 토큰 모니터링 메뉴에서 주기 수집·후보 탐색을 실행한다. 거래·외부 알림은 실행하지 않는다.
-- 필수 F3001~F3019 및 심화 F3020·F3021을 구현·검증했다. F3022의 기존 2회차 DB 이식, F3023의 실제 Google 계정 연동, 공식 셀프 체크리스트 대조는 필요한 자료를 기다리고 있으며 심화 실연동 및 공식 체크리스트 대조 완료로 표시하지 않는다. 사용자가 요청한 필수 범위와 구분한다.
+- 필수 F3001~F3019와 심화 F3020~F3022를 구현·검증했다. F3023은 로컬 구현체로 검증했고 실제 Google 계정 연동은 하지 않았다. F3022의 기존 2회차 DB 이식도 하지 않았다. 공식 셀프 체크리스트 점검 결과는 [SELF_CHECK_RESULT.md](validation/self-check/SELF_CHECK_RESULT.md)에 있다.

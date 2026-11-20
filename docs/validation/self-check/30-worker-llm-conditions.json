@@ -1,0 +1,643 @@
+{
+  "item": 30,
+  "requirement": "F3021",
+  "checked_at": "2026-11-20T03:43:34.466628+00:00",
+  "checks": [
+    {
+      "check": "정상·치명적 실패·필수 인자 누락 → Worker LLM 0회",
+      "passed": true,
+      "detail": [
+        {
+          "case": "정상",
+          "worker_llm_calls": 0,
+          "attempt_arguments": [
+            {
+              "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "final_ok": true,
+          "request_replan": false,
+          "reason": ""
+        },
+        {
+          "case": "치명적 실패(API 키 오류)",
+          "worker_llm_calls": 0,
+          "attempt_arguments": [
+            {
+              "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "hours": 24
+            }
+          ],
+          "final_ok": false,
+          "request_replan": false,
+          "reason": "key"
+        },
+        {
+          "case": "필수 인자 누락",
+          "worker_llm_calls": 0,
+          "attempt_arguments": [],
+          "final_ok": false,
+          "request_replan": false,
+          "reason": "필수 인자 누락·고정 인자 변경은 모델에 넘기지 않습니다."
+        }
+      ]
+    },
+    {
+      "check": "인자를 고치면 달라질 수 있는 실패(결과 없음) → Worker LLM이 같은 Tool의 인자만 고쳐 재호출",
+      "passed": true,
+      "detail": {
+        "case": "결과 없음(수정 가능 인자 query)",
+        "worker_llm_calls": 1,
+        "attempt_arguments": [
+          {
+            "query": "최초 용어",
+            "limit": 3
+          },
+          {
+            "query": "프록시 관리자 권한",
+            "limit": 3
+          }
+        ],
+        "final_ok": true,
+        "request_replan": false,
+        "reason": ""
+      }
+    },
+    {
+      "check": "고정 인자뿐인 실패 → LLM 없이 Planner에 계획 변경 요청(고정 인자 불변)",
+      "passed": true,
+      "detail": {
+        "case": "대상 없음(모든 인자 고정)",
+        "worker_llm_calls": 0,
+        "attempt_arguments": [
+          {
+            "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "final_ok": false,
+        "request_replan": true,
+        "reason": "수정할 수 있는 인자가 없어 LLM 없이 Planner에 계획 변경을 요청합니다."
+      }
+    },
+    {
+      "check": "LLM이 고정 인자를 바꾸려 하면 재호출 차단(고정 인자 불변)",
+      "passed": true,
+      "detail": {
+        "attempts": [
+          {
+            "query": "고정 검색어",
+            "limit": 3
+          }
+        ],
+        "reason": "고정 인자 변경 또는 동일 입력 재시도를 차단했습니다.",
+        "worker_llm_calls": 1
+      }
+    },
+    {
+      "check": "구조 변경 전후(기존/Worker LLM 끔/켬) 재계획·요청당 LLM 호출·응답 시간 비교 기록 재생성",
+      "passed": true,
+      "detail": [
+        {
+          "scenario": "normal_replan",
+          "architecture": "baseline",
+          "worker_llm_enabled": false,
+          "status": "completed",
+          "replans": 1,
+          "llm_calls": 2,
+          "agent_llm_calls": {
+            "Planner": 2,
+            "Worker": 0,
+            "LoggingAgent": 0
+          },
+          "duration_ms": 212.286,
+          "tool_requests": 3,
+          "cache_hits": 3,
+          "worker_recovered": false,
+          "stage_path": [
+            "analyze",
+            "plan",
+            "execute",
+            "evaluate",
+            "replan",
+            "plan",
+            "execute",
+            "evaluate",
+            "respond"
+          ]
+        },
+        {
+          "scenario": "normal_replan",
+          "architecture": "planner_worker",
+          "worker_llm_enabled": false,
+          "status": "completed",
+          "replans": 1,
+          "llm_calls": 2,
+          "agent_llm_calls": {
+            "Planner": 2,
+            "Worker": 0,
+            "LoggingAgent": 0
+          },
+          "duration_ms": 280.728,
+          "tool_requests": 3,
+          "cache_hits": 3,
+          "worker_recovered": false,
+          "stage_path": [
+            "analyze",
+            "plan",
+            "execute",
+            "verify",
+            "evaluate",
+            "replan",
+            "plan",
+            "execute",
+            "verify",
+            "evaluate",
+            "respond"
+          ]
+        },
+        {
+          "scenario": "normal_replan",
+          "architecture": "planner_worker",
+          "worker_llm_enabled": true,
+          "status": "completed",
+          "replans": 1,
+          "llm_calls": 2,
+          "agent_llm_calls": {
+            "Planner": 2,
+            "Worker": 0,
+            "LoggingAgent": 0
+          },
+          "duration_ms": 290.558,
+          "tool_requests": 3,
+          "cache_hits": 3,
+          "worker_recovered": false,
+          "stage_path": [
+            "analyze",
+            "plan",
+            "execute",
+            "verify",
+            "evaluate",
+            "replan",
+            "plan",
+            "execute",
+            "verify",
+            "evaluate",
+            "respond"
+          ]
+        },
+        {
+          "scenario": "document_recovery",
+          "architecture": "baseline",
+          "worker_llm_enabled": false,
+          "status": "completed",
+          "replans": 0,
+          "llm_calls": 2,
+          "agent_llm_calls": {
+            "Planner": 2,
+            "Worker": 0,
+            "LoggingAgent": 0
+          },
+          "duration_ms": 103.572,
+          "tool_requests": 1,
+          "cache_hits": 0,
+          "worker_recovered": false,
+          "stage_path": [
+            "analyze",
+            "plan",
+            "execute",
+            "evaluate",
+            "respond"
+          ]
+        },
+        {
+          "scenario": "document_recovery",
+          "architecture": "planner_worker",
+          "worker_llm_enabled": false,
+          "status": "completed",
+          "replans": 0,
+          "llm_calls": 2,
+          "agent_llm_calls": {
+            "Planner": 2,
+            "Worker": 0,
+            "LoggingAgent": 0
+          },
+          "duration_ms": 134.548,
+          "tool_requests": 1,
+          "cache_hits": 0,
+          "worker_recovered": false,
+          "stage_path": [
+            "analyze",
+            "plan",
+            "execute",
+            "verify",
+            "evaluate",
+            "respond"
+          ]
+        },
+        {
+          "scenario": "document_recovery",
+          "architecture": "planner_worker",
+          "worker_llm_enabled": true,
+          "status": "completed",
+          "replans": 0,
+          "llm_calls": 4,
+          "agent_llm_calls": {
+            "Planner": 3,
+            "Worker": 1,
+            "LoggingAgent": 0
+          },
+          "duration_ms": 150.392,
+          "tool_requests": 2,
+          "cache_hits": 0,
+          "worker_recovered": true,
+          "stage_path": [
+            "analyze",
+            "plan",
+            "execute",
+            "verify",
+            "evaluate",
+            "respond"
+          ]
+        },
+        {
+          "scenario": "fatal_failure",
+          "architecture": "baseline",
+          "worker_llm_enabled": false,
+          "status": "completed",
+          "replans": 0,
+          "llm_calls": 2,
+          "agent_llm_calls": {
+            "Planner": 2,
+            "Worker": 0,
+            "LoggingAgent": 0
+          },
+          "duration_ms": 108.664,
+          "tool_requests": 1,
+          "cache_hits": 0,
+          "worker_recovered": false,
+          "stage_path": [
+            "analyze",
+            "plan",
+            "execute",
+            "evaluate",
+            "respond"
+          ]
+        },
+        {
+          "scenario": "fatal_failure",
+          "architecture": "planner_worker",
+          "worker_llm_enabled": false,
+          "status": "completed",
+          "replans": 0,
+          "llm_calls": 2,
+          "agent_llm_calls": {
+            "Planner": 2,
+            "Worker": 0,
+            "LoggingAgent": 0
+          },
+          "duration_ms": 142.989,
+          "tool_requests": 1,
+          "cache_hits": 0,
+          "worker_recovered": false,
+          "stage_path": [
+            "analyze",
+            "plan",
+            "execute",
+            "verify",
+            "evaluate",
+            "respond"
+          ]
+        },
+        {
+          "scenario": "fatal_failure",
+          "architecture": "planner_worker",
+          "worker_llm_enabled": true,
+          "status": "completed",
+          "replans": 0,
+          "llm_calls": 2,
+          "agent_llm_calls": {
+            "Planner": 2,
+            "Worker": 0,
+            "LoggingAgent": 0
+          },
+          "duration_ms": 131.275,
+          "tool_requests": 1,
+          "cache_hits": 0,
+          "worker_recovered": false,
+          "stage_path": [
+            "analyze",
+            "plan",
+            "execute",
+            "verify",
+            "evaluate",
+            "respond"
+          ]
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "case": "정상",
+      "worker_llm_calls": 0,
+      "attempt_arguments": [
+        {
+          "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "final_ok": true,
+      "request_replan": false,
+      "reason": ""
+    },
+    {
+      "case": "치명적 실패(API 키 오류)",
+      "worker_llm_calls": 0,
+      "attempt_arguments": [
+        {
+          "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "hours": 24
+        }
+      ],
+      "final_ok": false,
+      "request_replan": false,
+      "reason": "key"
+    },
+    {
+      "case": "필수 인자 누락",
+      "worker_llm_calls": 0,
+      "attempt_arguments": [],
+      "final_ok": false,
+      "request_replan": false,
+      "reason": "필수 인자 누락·고정 인자 변경은 모델에 넘기지 않습니다."
+    },
+    {
+      "case": "결과 없음(수정 가능 인자 query)",
+      "worker_llm_calls": 1,
+      "attempt_arguments": [
+        {
+          "query": "최초 용어",
+          "limit": 3
+        },
+        {
+          "query": "프록시 관리자 권한",
+          "limit": 3
+        }
+      ],
+      "final_ok": true,
+      "request_replan": false,
+      "reason": ""
+    },
+    {
+      "case": "대상 없음(모든 인자 고정)",
+      "worker_llm_calls": 0,
+      "attempt_arguments": [
+        {
+          "token_address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "final_ok": false,
+      "request_replan": true,
+      "reason": "수정할 수 있는 인자가 없어 LLM 없이 Planner에 계획 변경을 요청합니다."
+    }
+  ],
+  "comparison_stdout_tail": "espond\"\n    ]\n  },\n  {\n    \"scenario\": \"fatal_failure\",\n    \"architecture\": \"baseline\",\n    \"worker_llm_enabled\": false,\n    \"status\": \"completed\",\n    \"replans\": 0,\n    \"llm_calls\": 2,\n    \"agent_llm_calls\": {\n      \"Planner\": 2,\n      \"Worker\": 0,\n      \"LoggingAgent\": 0\n    },\n    \"duration_ms\": 108.664,\n    \"tool_requests\": 1,\n    \"cache_hits\": 0,\n    \"worker_recovered\": false,\n    \"stage_path\": [\n      \"analyze\",\n      \"plan\",\n      \"execute\",\n      \"evaluate\",\n      \"respond\"\n    ]\n  },\n  {\n    \"scenario\": \"fatal_failure\",\n    \"architecture\": \"planner_worker\",\n    \"worker_llm_enabled\": false,\n    \"status\": \"completed\",\n    \"replans\": 0,\n    \"llm_calls\": 2,\n    \"agent_llm_calls\": {\n      \"Planner\": 2,\n      \"Worker\": 0,\n      \"LoggingAgent\": 0\n    },\n    \"duration_ms\": 142.989,\n    \"tool_requests\": 1,\n    \"cache_hits\": 0,\n    \"worker_recovered\": false,\n    \"stage_path\": [\n      \"analyze\",\n      \"plan\",\n      \"execute\",\n      \"verify\",\n      \"evaluate\",\n      \"respond\"\n    ]\n  },\n  {\n    \"scenario\": \"fatal_failure\",\n    \"architecture\": \"planner_worker\",\n    \"worker_llm_enabled\": true,\n    \"status\": \"completed\",\n    \"replans\": 0,\n    \"llm_calls\": 2,\n    \"agent_llm_calls\": {\n      \"Planner\": 2,\n      \"Worker\": 0,\n      \"LoggingAgent\": 0\n    },\n    \"duration_ms\": 131.275,\n    \"tool_requests\": 1,\n    \"cache_hits\": 0,\n    \"worker_recovered\": false,\n    \"stage_path\": [\n      \"analyze\",\n      \"plan\",\n      \"execute\",\n      \"verify\",\n      \"evaluate\",\n      \"respond\"\n    ]\n  }\n]\n",
+  "comparison_stderr_tail": "",
+  "comparison_summary": [
+    {
+      "scenario": "normal_replan",
+      "architecture": "baseline",
+      "worker_llm_enabled": false,
+      "status": "completed",
+      "replans": 1,
+      "llm_calls": 2,
+      "agent_llm_calls": {
+        "Planner": 2,
+        "Worker": 0,
+        "LoggingAgent": 0
+      },
+      "duration_ms": 212.286,
+      "tool_requests": 3,
+      "cache_hits": 3,
+      "worker_recovered": false,
+      "stage_path": [
+        "analyze",
+        "plan",
+        "execute",
+        "evaluate",
+        "replan",
+        "plan",
+        "execute",
+        "evaluate",
+        "respond"
+      ]
+    },
+    {
+      "scenario": "normal_replan",
+      "architecture": "planner_worker",
+      "worker_llm_enabled": false,
+      "status": "completed",
+      "replans": 1,
+      "llm_calls": 2,
+      "agent_llm_calls": {
+        "Planner": 2,
+        "Worker": 0,
+        "LoggingAgent": 0
+      },
+      "duration_ms": 280.728,
+      "tool_requests": 3,
+      "cache_hits": 3,
+      "worker_recovered": false,
+      "stage_path": [
+        "analyze",
+        "plan",
+        "execute",
+        "verify",
+        "evaluate",
+        "replan",
+        "plan",
+        "execute",
+        "verify",
+        "evaluate",
+        "respond"
+      ]
+    },
+    {
+      "scenario": "normal_replan",
+      "architecture": "planner_worker",
+      "worker_llm_enabled": true,
+      "status": "completed",
+      "replans": 1,
+      "llm_calls": 2,
+      "agent_llm_calls": {
+        "Planner": 2,
+        "Worker": 0,
+        "LoggingAgent": 0
+      },
+      "duration_ms": 290.558,
+      "tool_requests": 3,
+      "cache_hits": 3,
+      "worker_recovered": false,
+      "stage_path": [
+        "analyze",
+        "plan",
+        "execute",
+        "verify",
+        "evaluate",
+        "replan",
+        "plan",
+        "execute",
+        "verify",
+        "evaluate",
+        "respond"
+      ]
+    },
+    {
+      "scenario": "document_recovery",
+      "architecture": "baseline",
+      "worker_llm_enabled": false,
+      "status": "completed",
+      "replans": 0,
+      "llm_calls": 2,
+      "agent_llm_calls": {
+        "Planner": 2,
+        "Worker": 0,
+        "LoggingAgent": 0
+      },
+      "duration_ms": 103.572,
+      "tool_requests": 1,
+      "cache_hits": 0,
+      "worker_recovered": false,
+      "stage_path": [
+        "analyze",
+        "plan",
+        "execute",
+        "evaluate",
+        "respond"
+      ]
+    },
+    {
+      "scenario": "document_recovery",
+      "architecture": "planner_worker",
+      "worker_llm_enabled": false,
+      "status": "completed",
+      "replans": 0,
+      "llm_calls": 2,
+      "agent_llm_calls": {
+        "Planner": 2,
+        "Worker": 0,
+        "LoggingAgent": 0
+      },
+      "duration_ms": 134.548,
+      "tool_requests": 1,
+      "cache_hits": 0,
+      "worker_recovered": false,
+      "stage_path": [
+        "analyze",
+        "plan",
+        "execute",
+        "verify",
+        "evaluate",
+        "respond"
+      ]
+    },
+    {
+      "scenario": "document_recovery",
+      "architecture": "planner_worker",
+      "worker_llm_enabled": true,
+      "status": "completed",
+      "replans": 0,
+      "llm_calls": 4,
+      "agent_llm_calls": {
+        "Planner": 3,
+        "Worker": 1,
+        "LoggingAgent": 0
+      },
+      "duration_ms": 150.392,
+      "tool_requests": 2,
+      "cache_hits": 0,
+      "worker_recovered": true,
+      "stage_path": [
+        "analyze",
+        "plan",
+        "execute",
+        "verify",
+        "evaluate",
+        "respond"
+      ]
+    },
+    {
+      "scenario": "fatal_failure",
+      "architecture": "baseline",
+      "worker_llm_enabled": false,
+      "status": "completed",
+      "replans": 0,
+      "llm_calls": 2,
+      "agent_llm_calls": {
+        "Planner": 2,
+        "Worker": 0,
+        "LoggingAgent": 0
+      },
+      "duration_ms": 108.664,
+      "tool_requests": 1,
+      "cache_hits": 0,
+      "worker_recovered": false,
+      "stage_path": [
+        "analyze",
+        "plan",
+        "execute",
+        "evaluate",
+        "respond"
+      ]
+    },
+    {
+      "scenario": "fatal_failure",
+      "architecture": "planner_worker",
+      "worker_llm_enabled": false,
+      "status": "completed",
+      "replans": 0,
+      "llm_calls": 2,
+      "agent_llm_calls": {
+        "Planner": 2,
+        "Worker": 0,
+        "LoggingAgent": 0
+      },
+      "duration_ms": 142.989,
+      "tool_requests": 1,
+      "cache_hits": 0,
+      "worker_recovered": false,
+      "stage_path": [
+        "analyze",
+        "plan",
+        "execute",
+        "verify",
+        "evaluate",
+        "respond"
+      ]
+    },
+    {
+      "scenario": "fatal_failure",
+      "architecture": "planner_worker",
+      "worker_llm_enabled": true,
+      "status": "completed",
+      "replans": 0,
+      "llm_calls": 2,
+      "agent_llm_calls": {
+        "Planner": 2,
+        "Worker": 0,
+        "LoggingAgent": 0
+      },
+      "duration_ms": 131.275,
+      "tool_requests": 1,
+      "cache_hits": 0,
+      "worker_recovered": false,
+      "stage_path": [
+        "analyze",
+        "plan",
+        "execute",
+        "verify",
+        "evaluate",
+        "respond"
+      ]
+    }
+  ]
+}

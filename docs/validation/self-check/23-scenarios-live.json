@@ -1,0 +1,331 @@
+{
+  "item": 23,
+  "requirement": "NF3005",
+  "checked_at": "2026-11-20T04:42:31.066715+00:00",
+  "timing_scope": "실제 공개 API·GMS 네트워크 시간을 포함한 Agent 1회 실행 시간(서버 접수 제외)",
+  "scenarios": [
+    {
+      "scenario": "조건 누락 되묻기(자연어)",
+      "type": "추가: 필수 조건 누락",
+      "request": "이더리움 토큰 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 관찰 계획 만들어줘.",
+      "expected": {
+        "status": "needs_input",
+        "tools": 0
+      },
+      "actual": {
+        "status": "needs_input",
+        "replans": 0,
+        "llm_calls": 1,
+        "tools_called": [],
+        "tool_cached": 0,
+        "tool_failures": [],
+        "plan": {}
+      },
+      "final_answer": "다음 조건을 알려주세요: 관찰 시작 날짜·시각, 관찰 종료 날짜·시각, 희망 점검 주기. 입력하지 않은 조건은 추정하지 않습니다.",
+      "difference": "없음",
+      "duration_ms": 1586.7,
+      "run_id": "6694d268ec51484f893b4abc23610484",
+      "session_id": "e9d2291b016a4811b029276ec8cb764b",
+      "stage_path": [
+        "analyze",
+        "respond"
+      ],
+      "event_count": 6
+    },
+    {
+      "scenario": "Tool 불필요(자연어 사용법)",
+      "type": "Tool이 필요 없는 요청",
+      "request": "안녕! 이 서비스 사용법 알려줘.",
+      "expected": {
+        "status": "completed",
+        "tools": 0
+      },
+      "actual": {
+        "status": "completed",
+        "replans": 0,
+        "llm_calls": 1,
+        "tools_called": [],
+        "tool_cached": 0,
+        "tool_failures": [],
+        "plan": {}
+      },
+      "final_answer": "Ethereum 토큰 주소와 관찰 시작·종료 시각, 희망 주기를 알려주세요. 허용 대안 주기와 유동성 조회 상한도 정할 수 있습니다. 지금 상태만 확인하려면 '이 토큰을 분석해줘'라고 요청하세요. 관찰 계획은 저장 후 수정·삭제하거나 '지금 점검'으로 실행할 수 있습니다.",
+      "difference": "없음",
+      "duration_ms": 1007.3,
+      "run_id": "42358700bc0e49c8b0f87796c2d86c17",
+      "session_id": "af9ba99c7f484f0a831966c02d38049f",
+      "stage_path": [
+        "analyze",
+        "respond"
+      ],
+      "event_count": 6
+    },
+    {
+      "scenario": "재계획(자연어 대표 요청)",
+      "type": "재계획이 필요한 요청",
+      "request": "이더리움 토큰 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48를 내일 14시부터 16시까지 관찰하는 계획을 만들어줘. 5분 간격을 선호하지만 유동성 조회는 최대 20회로 제한하고, 부족하면 10분 간격도 허용할게. 유동성이 24시간 전보다 30% 이상 줄면 관찰 필요로 봐줘. 컨트랙트 소스 검증 여부도 확인해줘.",
+      "expected": {
+        "status": "completed",
+        "replans": 1,
+        "interval": 10,
+        "samples": 13
+      },
+      "actual": {
+        "status": "completed",
+        "replans": 1,
+        "llm_calls": 2,
+        "tools_called": [
+          "find_token_pools",
+          "get_token_security",
+          "get_token_transfers",
+          "get_contract_source"
+        ],
+        "tool_cached": 4,
+        "tool_failures": [],
+        "plan": {
+          "interval_minutes": 10,
+          "sample_count": 13,
+          "pool_name": "uniswap · USDC/USDT"
+        }
+      },
+      "final_answer": "관찰 계획의 데이터·조회 횟수 조건을 충족했습니다. 10분 간격으로 13회 점검하는 계획입니다. 재계획 1회. 토큰 관찰 상태는 '판정 불가'입니다. 계획을 저장하면 직접 점검을 실행할 수 있습니다.",
+      "difference": "수정 후 없음. (수정 전 차이와 조치는 fix_history 참조)",
+      "duration_ms": 14963.1,
+      "run_id": "2dc2de7e8d074836a38d71bb269d8ec5",
+      "session_id": "3689743de47f45fe8d9ee4c31b1b0f6c",
+      "stage_path": [
+        "analyze",
+        "plan",
+        "execute",
+        "verify",
+        "evaluate",
+        "replan",
+        "plan",
+        "execute",
+        "verify",
+        "evaluate",
+        "respond"
+      ],
+      "event_count": 49
+    },
+    {
+      "scenario": "Tool 하나 실패(GoPlus 장애 주입)",
+      "type": "Tool 하나가 실패하는 요청",
+      "request": "조건 입력: 내일 14~16시 10분, 상한 20 + GoPlus 실패",
+      "expected": {
+        "status": "completed",
+        "tool_failures": [
+          "get_token_security"
+        ]
+      },
+      "actual": {
+        "status": "completed",
+        "replans": 0,
+        "llm_calls": 0,
+        "tools_called": [
+          "find_token_pools",
+          "get_token_security",
+          "get_token_transfers",
+          "get_contract_source"
+        ],
+        "tool_cached": 0,
+        "tool_failures": [
+          {
+            "tool": "get_token_security",
+            "code": "UPSTREAM_UNAVAILABLE",
+            "message": "공개 데이터 제공자에 연결할 수 없습니다."
+          }
+        ],
+        "plan": {
+          "interval_minutes": 10,
+          "sample_count": 13,
+          "pool_name": "uniswap · USDC/USDT"
+        }
+      },
+      "final_answer": "관찰 계획의 데이터·조회 횟수 조건을 충족했습니다. 10분 간격으로 13회 점검하는 계획입니다. 재계획 0회. 토큰 관찰 상태는 '판정 불가'입니다. 계획을 저장하면 직접 점검을 실행할 수 있습니다.",
+      "difference": "없음",
+      "duration_ms": 10575.8,
+      "run_id": "35d2097b168043a29aead4ba1c3aa168",
+      "session_id": "163655fae429438ba7a5bff28c2b445b",
+      "stage_path": [
+        "analyze",
+        "plan",
+        "execute",
+        "verify",
+        "evaluate",
+        "respond"
+      ],
+      "event_count": 30
+    },
+    {
+      "scenario": "상한 도달",
+      "type": "상한에 도달하는 요청",
+      "request": "조건 입력: 1분 선호, 상한 5회, 허용 2·3·4·5·6분",
+      "expected": {
+        "status": "unsatisfied",
+        "replans": 3
+      },
+      "actual": {
+        "status": "unsatisfied",
+        "replans": 3,
+        "llm_calls": 0,
+        "tools_called": [
+          "find_token_pools",
+          "get_token_security",
+          "get_token_transfers",
+          "get_contract_source"
+        ],
+        "tool_cached": 12,
+        "tool_failures": [],
+        "plan": {}
+      },
+      "final_answer": "재계획 상한 3회에 도달했습니다. 고정 조건을 바꾸지 않고 중단합니다.",
+      "difference": "없음",
+      "duration_ms": 10533.6,
+      "run_id": "114c4af96a2a4d6ab55832a1a54c23e7",
+      "session_id": "90c33fba7d4a4571a133f2aefdcb28b5",
+      "stage_path": [
+        "analyze",
+        "plan",
+        "execute",
+        "verify",
+        "evaluate",
+        "replan",
+        "plan",
+        "execute",
+        "verify",
+        "evaluate",
+        "replan",
+        "plan",
+        "execute",
+        "verify",
+        "evaluate",
+        "replan",
+        "plan",
+        "execute",
+        "verify",
+        "evaluate",
+        "replan",
+        "respond"
+      ],
+      "event_count": 90
+    },
+    {
+      "scenario": "한 번에 충족",
+      "type": "제약을 한 번에 충족하는 요청",
+      "request": "조건 입력: 내일 14~16시, 10분, 상한 20",
+      "expected": {
+        "status": "completed",
+        "replans": 0,
+        "samples": 13
+      },
+      "actual": {
+        "status": "completed",
+        "replans": 0,
+        "llm_calls": 0,
+        "tools_called": [
+          "find_token_pools",
+          "get_token_security",
+          "get_token_transfers",
+          "get_contract_source"
+        ],
+        "tool_cached": 0,
+        "tool_failures": [],
+        "plan": {
+          "interval_minutes": 10,
+          "sample_count": 13,
+          "pool_name": "uniswap · USDC/USDT"
+        }
+      },
+      "final_answer": "관찰 계획의 데이터·조회 횟수 조건을 충족했습니다. 10분 간격으로 13회 점검하는 계획입니다. 재계획 0회. 토큰 관찰 상태는 '판정 불가'입니다. 계획을 저장하면 직접 점검을 실행할 수 있습니다.",
+      "difference": "없음",
+      "duration_ms": 10206.1,
+      "run_id": "949f4526766b4f9fa15420efaf38b2cf",
+      "session_id": "cb67a98d57314a7ba96fb0e6eea7301c",
+      "stage_path": [
+        "analyze",
+        "plan",
+        "execute",
+        "verify",
+        "evaluate",
+        "respond"
+      ],
+      "event_count": 30
+    }
+  ],
+  "fix_history": {
+    "found_at": "2026-11-20 12:35 KST, 수정 전 코드",
+    "difference": "자연어 대표 요청(재계획 유형) 1차 실행이 기대(completed, 재계획 1회)와 달리 failed(INVALID_TOOL_PLAN). 같은 요청의 Tool 선택 5회 중 2회에서 GMS가 get_token_transfers를 빠뜨림.",
+    "cause": "plan 의도에 필수인 세 제공자 조회 중 하나라도 모델이 선택하지 않으면 graph.plan이 실행 전체를 실패 처리했고, 거절한 Tool 계획도 이벤트에 남기지 않았다.",
+    "fix": "app/agent/graph.py plan 단계: 필수 Tool(find_token_pools·get_token_security·get_token_transfers, check_calendar면 get_calendar_events)을 확정 조건(고정 주소·24시간·일정 기간)으로 규칙 보충. decision 이벤트에 llm_selected·supplemented·이유 기록. 잘못된 주소·기간 등 인자 위반은 기존대로 실행 전 차단하되 거절 근거를 decision 이벤트로 기록. 테스트 tests/test_tool_plan.py 4개 추가.",
+    "pre_fix_failed_attempts": [
+      {
+        "run_id": "72e9ab8cb4c147d1933ffb60f6a25c81",
+        "status": "failed",
+        "error": {
+          "code": "INVALID_TOOL_PLAN",
+          "message": "관찰 계획에 필요한 세 제공자의 조회 도구가 누락되었습니다."
+        },
+        "answer": "관찰 계획에 필요한 세 제공자의 조회 도구가 누락되었습니다.",
+        "events": [
+          [
+            "stage_enter",
+            "analyze"
+          ],
+          [
+            "decision",
+            "analyze"
+          ],
+          [
+            "stage_exit",
+            "analyze"
+          ],
+          [
+            "stage_enter",
+            "plan"
+          ],
+          [
+            "stage_exit",
+            "plan"
+          ],
+          [
+            "stage_enter",
+            "respond"
+          ],
+          [
+            "run_completed",
+            "respond"
+          ],
+          [
+            "stage_exit",
+            "respond"
+          ]
+        ],
+        "duration_ms": 4529.2
+      }
+    ],
+    "post_fix_repeat": {
+      "runs": 8,
+      "completed": 8,
+      "llm_omitted_required_tool_and_supplemented": 3,
+      "duration_ms": [
+        13910.7,
+        14628.9,
+        15624.2,
+        15328.9,
+        14954.8,
+        13445.4,
+        14534.4,
+        15083.5
+      ],
+      "evidence": [
+        "06-fix-repeat-runs.json",
+        "06-fix-supplemented-run.json"
+      ]
+    }
+  },
+  "mock_scenarios": {
+    "file": "docs/validation/scenarios.json",
+    "note": "모의 API·LLM 미사용 7개(조건 누락·제외 후보 포함), 로컬 처리 시간 포함, 모두 기대와 일치"
+  }
+}

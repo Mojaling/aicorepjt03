@@ -1,0 +1,72 @@
+{
+  "item": 18,
+  "checked_at": "2026-11-20T03:46:11.332234+00:00",
+  "checks": [
+    {
+      "check": "실행 로그 목록(/api/logs, /api/runs)과 세션 상세(실행 순서대로) 조회",
+      "passed": true,
+      "detail": {
+        "sessions": [
+          {
+            "session_id": "1b7c6dad3b6549c7ad76baa0181b17d1",
+            "run_count": 1,
+            "updated_at": "2026-11-20T03:45:55.823007+00:00"
+          }
+        ],
+        "detail_event_ids_ascending": true,
+        "events": 49
+      }
+    },
+    {
+      "check": "실행 1건 삭제(DELETE /api/runs/{id} → 이후 404), 세션 로그 삭제(DELETE /api/logs/{sid} → 빈 목록), 저장 계획은 유지",
+      "passed": true,
+      "detail": {
+        "delete_run": {
+          "ok": true,
+          "data": {
+            "deleted": true
+          }
+        },
+        "get_after_delete": 404,
+        "delete_session_logs": {
+          "ok": true,
+          "data": {
+            "deleted": true
+          }
+        },
+        "session_after": [],
+        "plans_kept": 1
+      }
+    },
+    {
+      "check": "실행 로그 수정 API 없음: /docs(openapi)에 PUT/PATCH 없음, 호출 시 405",
+      "passed": true,
+      "detail": {
+        "log_paths_methods": {
+          "/api/runs": [
+            "GET"
+          ],
+          "/api/runs/{run_id}": [
+            "DELETE",
+            "GET"
+          ],
+          "/api/runs/{run_id}/outputs/{tool_name}": [
+            "GET"
+          ],
+          "/api/logs": [
+            "GET"
+          ],
+          "/api/logs/{session_id}": [
+            "DELETE",
+            "GET"
+          ],
+          "/api/runs/{run_id}/audit": [
+            "GET"
+          ]
+        },
+        "PUT /api/runs/{id}": 405,
+        "PATCH /api/logs/{sid}": 405
+      }
+    }
+  ]
+}

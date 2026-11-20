@@ -46,6 +46,17 @@ LLM_API_KEY=
 
 기본 탐지·가설 재생은 LLM 0회입니다. GMS는 무제한 무료 서비스라는 뜻이 아닙니다. CoinGecko 로컬 월 8,000회·Graph 80,000회·RPC 체인별 일일 예산을 적용하며, 제공자의 계정 한도와 외부 사용량은 별도입니다. 결제·거래·주문 API는 사용하지 않습니다. [공식 무료 플랜과 상세 출처](docs/DETECTOR.md).
 
+### Agent 과제용 외부 API·키 발급·이용 조건
+
+| 제공자 | 키 | 발급·설정 | 무료 범위·호출 제한 | 이용 조건 |
+|---|---|---|---|---|
+| Etherscan V2 | `ETHERSCAN_API_KEY` | etherscan.io 계정의 [API Keys](https://etherscan.io/myapikey)에서 만든 키를 `.env`에 입력 | Ethereum Free 지원, 문서상 3회/초·10만 회/일. 프로젝트는 요청 1초 간격·페이지 상한 | [한도](https://docs.etherscan.io/rate-limits), [API 약관](https://etherscan.io/apiterms) |
+| GoPlus Security | 필요 없음 | 공개 API | 공식 무료 한도 30회/분. 프로젝트는 2.05초 간격 | [무료 이용 안내](https://docs.gopluslabs.io/reference/support), [개인정보 정책](https://app.gopluslabs.io/privacy-policy) |
+| DEX Screener | 필요 없음 | 공개 API | 풀 조회 문서상 300회/분. 프로젝트는 0.25초 간격 | [API 이용 조건](https://docs.dexscreener.com/api/api-terms-and-conditions) |
+| SSAFY GMS `gpt-4.1-mini` | `LLM_API_KEY` | 과정에서 받은 GMS 키를 `.env`에 입력. `LLM_BASE_URL`·`LLM_MODEL`은 위 예시 | 과제 크레딧·모델 권한 범위. 무제한 무료가 아님 | [모델 가이드](https://gms.ssafy.io/web/public/guide/gpt-4.1-mini) |
+
+확인일·규격·실패 코드는 [Tool 정의서](docs/TOOLS.md)에 있습니다. GoPlus의 별도 일반 이용 약관은 확인하지 못해 공개 한도와 개인정보 정책만 기록했습니다.
+
 ## 과거 사례 비교와 실제 평가
 
 실제 공개 CEX 자료 28개 자산·105,730시간에서 급등 후 급락 사건 37건과 비교 구간 293개를 확보했습니다. 가격·거래량·VWAP, 확보되는 경우 OI·펀딩의 12시간 진행 구간을 비교합니다. 출처·페어·시각·데이터 해시와 원본 자료를 동봉했습니다.
@@ -65,6 +76,23 @@ LLM_API_KEY=
 
 `관찰 필요`는 조건 일치이며 범죄 증거가 아닙니다. `정상`은 확보한 관찰 범위의 기준 미해당이며 안전 인증이 아닙니다. 핵심 자료·시각이 부족하면 `판정 불가`입니다. LP·브리지·거래소 주소 집중, USD 가격 변동 등 다른 설명을 함께 표시합니다. [지표·상태·누락·운영 계약](docs/DETECTOR.md).
 
+## Agent 과제 기능 (필수·심화)
+
+[기존 Agent 플래너·계획·실행 로그 화면](http://127.0.0.1:8001/legacy.html)에서 사용합니다.
+
+| 구분 | 기능 | 상태 |
+|---|---|---|
+| 필수 F3001~F3004 | 외부 API Tool 4개(DEX Screener 풀 후보, GoPlus 보유자·권한, Etherscan 전송·소스 검증)와 공통 성공·실패 응답 | 구현·검증 |
+| 필수 F3005~F3011 | LLM 조건 추출, Tool 선택·호출 순서 계획(필수 조회 누락 시 규칙 보충), 결과 전달, 조회 횟수 계산·제약 비교, 허용 대안 재계획·상한, 대화 Memory, 근거·제외 사유 응답 | 구현·검증 |
+| 필수 F3012~F3014 | 단계·Tool 이벤트 발행, LLM을 쓰지 않는 로깅 Agent, 실행 로그 목록·상세·삭제(수정 API 없음) | 구현·검증 |
+| 필수 F3015~F3019 | 계획 저장·겹침 안내·수정·삭제, FastAPI와 별도 프론트, 실행 과정·재계획·실패 안내 화면 | 구현·검증 |
+| 심화 F3020 | 실행 로그 규칙 검증(반복 호출·과도한 재계획·계획 외 Tool), 경고에만 LLM 원인 분석 | 구현·검증 |
+| 심화 F3021 | Planner·Worker·로깅 Agent 분리, Worker 제한 복구, 구조 변경 전후 비교 | 구현·검증 |
+| 심화 F3022 | Chroma 문서 검색 Tool, 근거·출처 답변, 색인 없음(`NO_INDEX`) | 구현·검증. 2회차 DB 이식은 범위 밖 |
+| 심화 F3023 | 로컬 캘린더 조회·계획 ID 등록·일정 충돌 반영, Google 어댑터 | 로컬 검증. 실제 Google OAuth 연결은 미확인 |
+
+공식 셀프 체크리스트 결과: [점검 결과](docs/validation/self-check/SELF_CHECK_RESULT.md) · [체크리스트 파일](docs/validation/self-check/셀프체크리스트_결과.xlsx).
+
 ## 시연 순서
 
 1. 메인에서 **자동 탐색 시작**. 주소·지표 수치 입력 없이 최대 30개 후보의 순환 수집 상태 확인. **사례·검증**에서 사건·비교 구간과 미탐·오탐 확인.
@@ -81,7 +109,7 @@ node --check frontend/radar.js
 node --check frontend/patterns.js
 ```
 
-162개 테스트 통과. 기존 필수 Agent·계획·로그 테스트를 유지하고, 미래 자료 차단·결측 분리·독립 수집·스트림 공백·PoolKey·TVL 체인 해시·버전 불변성을 추가 검증했습니다. 실제 제공자 검증과 모의 테스트는 [검증 기록](docs/DETECTOR_VERIFICATION.md)에서 구분합니다.
+167개 테스트 통과(2026-11-20). 기존 필수 Agent·계획·로그 테스트를 유지하고, 미래 자료 차단·결측 분리·독립 수집·스트림 공백·PoolKey·TVL 체인 해시·버전 불변성을 추가 검증했습니다. 실제 제공자 검증과 모의 테스트는 [검증 기록](docs/DETECTOR_VERIFICATION.md)에서 구분합니다.
 
 실제 API 검증(네트워크 호출, 자동 수집기와 단독 실행):
 
@@ -92,9 +120,9 @@ node --check frontend/patterns.js
 
 ## 제출 문서·남은 범위
 
-[요구사항 대응표](docs/REQUIREMENTS.md), [자체 점검표](docs/SELF_CHECKLIST.md), [기존 Agent 설계](docs/AGENT_DESIGN.md), [레이더 설계·운영 기준](docs/DETECTOR.md), [사례·유사도·실제 평가](docs/PATTERNS.md), [API 명세](docs/API.md), [이전 기능 설명](LEGACY_README.md).
+[요구사항 대응표](docs/REQUIREMENTS.md), [자체 점검표](docs/SELF_CHECKLIST.md), [기존 Agent 설계](docs/AGENT_DESIGN.md), [레이더 설계·운영 기준](docs/DETECTOR.md), [사례·유사도·실제 평가](docs/PATTERNS.md), [API 명세](docs/API.md), [Tool 정의서·외부 API 이용 조건](docs/TOOLS.md), [심화 설계](docs/ADVANCED.md), [Agent 검증 결과](docs/VERIFICATION.md), [공식 셀프 체크리스트 결과](docs/validation/self-check/SELF_CHECK_RESULT.md), [이전 기능 설명](LEGACY_README.md).
 
-필수 Agent 기능은 유지했습니다. 사용자가 제외한 심화의 실제 Google OAuth·2회차 DB 이식은 미진행입니다. 강사가 별도로 제공할 공식 체크리스트도 아직 받지 않았습니다. 이를 완료했다고 표시하지 않습니다.
+필수 Agent 기능은 유지했습니다. 공식 셀프 체크리스트 32개 항목은 통과 31·미확인 1입니다. 미확인은 F3023의 실제 Google 캘린더 연동입니다. 사용자가 범위에서 제외한 실제 Google OAuth·2회차 DB 이식은 진행하지 않았고 완료로 표시하지 않습니다.
 
 BSC 과거 Graph 예제 배포는 인덱싱 오류/할당 부재가 있어 기본 미설정입니다. BSC는 자체 저장 이력으로 비교합니다. 전체 권한 전수 검증, 전체 거래소 청산·입금 지갑 라벨, Hyperliquid 진행 TWAP 주문, v2/v3 DEX 덤프 분석, 범죄 정답 기반 예측 성능은 확인하지 않았습니다. 시장 사건 사례 유사도와 반복 개발 검증은 구현했습니다. 기능 동작 검증을 범죄 탐지 정확도로 보고하지 않습니다.
 

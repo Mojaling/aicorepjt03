@@ -1,0 +1,235 @@
+{
+  "checked_at": "2026-11-20T04:44:22.544383+00:00",
+  "example_token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "note": "예시 토큰은 USDC 공개 주소이며 투자 추천이 아니다. 키·요청 URL은 저장하지 않는다.",
+  "dex_screener": {
+    "raw_row_keys": [
+      "baseToken",
+      "chainId",
+      "dexId",
+      "fdv",
+      "info",
+      "labels",
+      "liquidity",
+      "marketCap",
+      "pairAddress",
+      "pairCreatedAt",
+      "priceChange",
+      "priceNative",
+      "priceUsd",
+      "quoteToken",
+      "txns",
+      "url",
+      "volume"
+    ],
+    "raw_rows": 30,
+    "ethereum_rows": 30,
+    "raw_rows_missing_liquidity_usd": 0,
+    "raw_rows_missing_volume_h24": 0,
+    "tool_pool_keys": [
+      "base_address",
+      "base_symbol",
+      "created_at",
+      "dex",
+      "labels",
+      "liquidity_usd",
+      "pool_address",
+      "pool_identifier_type",
+      "quote_address",
+      "quote_symbol",
+      "source",
+      "token_address",
+      "token_symbol",
+      "url",
+      "volume_h1",
+      "volume_h24"
+    ],
+    "tool_pools": 15,
+    "mapping": {
+      "pairAddress": "pool_address",
+      "liquidity.usd": "liquidity_usd(제약: 풀 데이터)",
+      "volume.h24": "volume_h24(제약: 풀 데이터)",
+      "volume.h1": "volume_h1",
+      "baseToken/quoteToken": "base_symbol·quote_symbol·token_symbol",
+      "dexId": "dex",
+      "url": "url"
+    },
+    "empty_raw": [],
+    "empty_tool": {
+      "ok": false,
+      "error": {
+        "code": "NO_POOLS",
+        "message": "제공자가 반환한 목록에서 해당 체인·토큰의 풀을 확인하지 못했습니다."
+      }
+    },
+    "note": "원본 행 중 pairAddress가 EVM 주소 형식이고 대상 토큰을 포함하는 행만 후보로 사용(v4 풀 ID 등 제외)"
+  },
+  "goplus": {
+    "raw_top_keys": [
+      "code",
+      "message",
+      "result"
+    ],
+    "raw_token_keys_sample": [
+      "buy_tax",
+      "cannot_buy",
+      "creator_address",
+      "creator_balance",
+      "creator_percent",
+      "holder_count",
+      "holders",
+      "honeypot_with_same_creator",
+      "is_honeypot",
+      "is_in_cex",
+      "is_in_dex",
+      "is_open_source",
+      "is_proxy",
+      "sell_tax",
+      "token_name",
+      "token_symbol",
+      "total_supply",
+      "transfer_tax",
+      "trust_list"
+    ],
+    "raw_holder_keys": [
+      "address",
+      "balance",
+      "is_contract",
+      "is_locked",
+      "percent",
+      "tag"
+    ],
+    "raw_flags_missing": [
+      "is_mintable",
+      "transfer_pausable",
+      "owner_change_balance",
+      "can_take_back_ownership"
+    ],
+    "tool_keys": [
+      "chain_id",
+      "holder_count",
+      "holders",
+      "holders_complete",
+      "limitations",
+      "owner_address",
+      "owner_address_known",
+      "permissions",
+      "queried_at",
+      "source",
+      "token_address",
+      "token_name",
+      "token_symbol",
+      "total_supply"
+    ],
+    "tool_permissions": {
+      "is_open_source": true,
+      "is_proxy": true,
+      "is_mintable": null,
+      "transfer_pausable": null,
+      "owner_change_balance": null,
+      "can_take_back_ownership": null
+    },
+    "mapping": {
+      "holders[].percent": "holders[].share(1=100%)",
+      "holder_count": "holder_count",
+      "is_mintable 등": "permissions(누락은 null)",
+      "owner_address": "owner_address"
+    },
+    "empty_raw": {
+      "code": 1,
+      "result": {}
+    },
+    "empty_tool": {
+      "ok": false,
+      "error": {
+        "code": "NO_SECURITY_DATA",
+        "message": "해당 주소의 보유자·권한 정보를 확인하지 못했습니다."
+      }
+    }
+  },
+  "etherscan": {
+    "tokentx_status": "1",
+    "tokentx_row_keys": [
+      "blockHash",
+      "blockNumber",
+      "confirmations",
+      "contractAddress",
+      "cumulativeGasUsed",
+      "from",
+      "functionName",
+      "gas",
+      "gasPrice",
+      "gasUsed",
+      "hash",
+      "input",
+      "methodId",
+      "nonce",
+      "statusRep",
+      "timeStamp",
+      "to",
+      "tokenDecimal",
+      "tokenName",
+      "tokenSymbol",
+      "transactionIndex",
+      "value"
+    ],
+    "mapping": {
+      "hash": "transfers[].transaction_hash·explorer link",
+      "from/to": "from_address·to_address",
+      "value+tokenDecimal": "정수 수량 문자열(부동소수점 미사용)",
+      "blockNumber/timeStamp": "블록 범위·24시간 경계"
+    },
+    "empty_raw": {
+      "status": "0",
+      "message": "No transactions found",
+      "result": []
+    },
+    "empty_tool": {
+      "transfers": [],
+      "pages_fetched": 1,
+      "complete": true
+    },
+    "getsourcecode_keys": [
+      "ABI",
+      "CompilerType",
+      "CompilerVersion",
+      "ConstructorArguments",
+      "ContractFileName",
+      "ContractName",
+      "EVMVersion",
+      "Implementation",
+      "Library",
+      "LicenseType",
+      "OptimizationUsed",
+      "Proxy",
+      "Runs",
+      "SimilarMatch",
+      "SourceCode",
+      "SwarmSource"
+    ]
+  },
+  "llm_tool_calling": {
+    "model": "gpt-4.1-mini",
+    "tool_specs_sent": 7,
+    "selected": [
+      "get_contract_source"
+    ]
+  },
+  "design_trial": {
+    "representative_run": "self-check/live-representative-run.json",
+    "replan_limit_run": "self-check/10-replan-limit.json",
+    "stage_path": [
+      "analyze",
+      "plan",
+      "execute",
+      "verify",
+      "evaluate",
+      "replan",
+      "plan",
+      "execute",
+      "verify",
+      "evaluate",
+      "respond"
+    ]
+  }
+}
