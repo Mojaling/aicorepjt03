@@ -17,3 +17,8 @@ google-client*.json
 google-token*.json
 client_secret*.json
 
+# Google Calendar OAuth credentials (never commit)
+credentials.json
+token.json
+**/credentials*.json
+**/token*.json
