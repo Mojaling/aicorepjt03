@@ -1,0 +1,45 @@
+{
+  "item": 27,
+  "checked_at": "2026-11-20T04:51:24.271987+00:00",
+  "zip": "tmp/CRIME-COIN-DETECTOR-submission.zip",
+  "zip_sha256": "16c7cf6d8e0c007a7e84edf5b0aa371a14ec5214ff455af8c1e17ac3c125caa1",
+  "checks": [
+    {
+      "check": "제출 압축본이 최신 커밋에서 생성됨",
+      "passed": true,
+      "detail": {
+        "zip_commit": "c15842c6421e5f1115e8245673873d4f1bfd267c",
+        "head": "c15842c6421e5f1115e8245673873d4f1bfd267c",
+        "branch": "self-check-fixes"
+      }
+    },
+    {
+      "check": "압축본에 필수 산출물·셀프 체크리스트·증빙 포함",
+      "passed": true,
+      "detail": {
+        "files": 236,
+        "self_check_files": 59,
+        "missing": []
+      }
+    },
+    {
+      "check": "압축본에 .env·data/·.venv/ 없음, 실제 키 값 없음",
+      "passed": true,
+      "detail": {
+        "members_with_key_values": [],
+        "key_types_checked": 4
+      }
+    },
+    {
+      "check": "README가 셀프 체크리스트 결과와 Tool 정의서를 연결",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "커밋 후 추적 파일에 미커밋 변경 없음(Windows autocrlf 기준)",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "note": "압축본은 git 추적 파일로 만든다(tmp/package_pattern_submission.py). 이 파일을 커밋한 뒤 압축본을 한 번 더 만들어 이 기록도 포함한다."
+}
