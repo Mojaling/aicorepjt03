@@ -1,0 +1,3241 @@
+{
+  "checked_at": 1795140999.2860494,
+  "scope": "Actual public market API observations, re-scored with the current library. Each candidate retains its original observation timestamp. Chain/stream refresh excluded from this check",
+  "library": {
+    "progress": "사례 라이브러리와 시간순 홀드아웃 결과를 저장했습니다.",
+    "version_id": "library-1f392a68ee1690a52fda",
+    "summary": {
+      "assets": 28,
+      "hours": 105730,
+      "market_episodes": 37,
+      "event_assets": 13,
+      "comparison_windows": 293,
+      "reference_pool_episodes": 37,
+      "holdout_episodes": 14,
+      "evaluation_start": 1792544400
+    },
+    "finished_at": 1795140814.297344,
+    "error": null,
+    "building": false,
+    "next_due": 1795227214.297344,
+    "evaluation": {
+      "holdout_events": 14,
+      "assessable_events": 14,
+      "detected_events": 4,
+      "missed_events": 10,
+      "unassessable_events": 0,
+      "event_recall_all": 0.2857142857142857,
+      "event_recall_assessable": 0.2857142857142857,
+      "holdout_controls": 50,
+      "assessable_controls": 50,
+      "false_alerts": 3,
+      "false_alert_rate": 0.06,
+      "unassessable_controls": 0,
+      "median_lead_hours": 12.0,
+      "event_alert_precision_in_this_sample": 0.5714285714285714
+    },
+    "case_policy": {
+      "version": "market-sequence-v3-calendar-controls",
+      "rise_lookback_hours": 24,
+      "rise_pct": 50,
+      "fall_horizon_hours": 48,
+      "fall_pct": -30,
+      "control_confirmation_hours": 84,
+      "episode_gap_hours": 72,
+      "sequence_hours": 12,
+      "control_stride_hours": 336,
+      "control_sampling": "fixed UTC 14-day grid; asset ID hash determines phase, independent of future tape length"
+    },
+    "model_policy": {
+      "version": "causal-sequence-v3-contrastive",
+      "sequence_hours": 12,
+      "min_events": 3,
+      "min_event_assets": 2,
+      "min_controls": 12,
+      "min_control_assets": 3,
+      "calibration_quantile": 0.95,
+      "minimum_score": 65.0,
+      "calibration": "95th percentile of event-minus-control similarity; both neighbours exclude calibration asset",
+      "fit_bucket_seconds": 86400,
+      "distance": "weighted robust normalized 70% level + 30% first-difference absolute distance"
+    }
+  },
+  "candidates": [
+    {
+      "id": "pieverse",
+      "name": "Pieverse",
+      "symbol": "PIEVERSE",
+      "contracts": {
+        "56": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9",
+        "1": "0x0e63b9c287e32a05e6b9ab8ee8df88a2760225a9"
+      },
+      "market_cap_usd": 829131475,
+      "weekly_change_pct": 80.4018,
+      "price_usd": 3.02,
+      "market_updated": 1795134714.0,
+      "volume_24h_usd": 109649772,
+      "weekly_volatile": false,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/pieverse",
+      "venues": [
+        {
+          "venue": "Gate",
+          "base": "PIEVERSE",
+          "quote": "USDT",
+          "volume_usd": 17706093,
+          "observed_trade_at": "2026-11-20T01:29:57+00:00",
+          "url": "https://www.gate.com/trade/PIEVERSE_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Bybit",
+          "base": "PIEVERSE",
+          "quote": "USDT",
+          "volume_usd": 15192928,
+          "observed_trade_at": "2026-11-20T01:29:57+00:00",
+          "url": "https://www.bybit.com/trade/spot/PIEVERSE/USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "MEXC",
+          "base": "PIEVERSE",
+          "quote": "USDT",
+          "volume_usd": 224056,
+          "observed_trade_at": "2026-11-20T01:29:20+00:00",
+          "url": "https://www.mexc.com/exchange/PIEVERSE_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "Gate",
+      "eligible": true,
+      "active": true,
+      "collecting_slot": true,
+      "discovered_at": 1795139923.6241016,
+      "as_of": 1795140715.4096828,
+      "stale": false,
+      "status": "관찰 필요",
+      "feature": {
+        "time": 1795140000,
+        "values": {
+          "price_return_1h_pct": 1.4644793353516983,
+          "price_return_4h_pct": -2.6316678490591605,
+          "volume_ratio_4h": 0.5241940854167336,
+          "distance_vwap_pct": 1.92872223877536,
+          "oi_change_4h_pct": 2.1672102820509576,
+          "oi_rebound_24h_pct": 2.5164313429804075,
+          "funding_8h_bps": 2.3038,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 2.8276622493591543,
+        "twap_close_24h": 2.8839125,
+        "latest_oi": {
+          "time": 1795140000.0,
+          "value": 2977600.0
+        },
+        "latest_funding": {
+          "time": 1795132800.0,
+          "rate": 0.00011519,
+          "interval_hours": 4.0
+        }
+      },
+      "event_count": 1,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [],
+      "pattern": {
+        "profile": "market_derivatives",
+        "threshold": 65.0,
+        "state": "유사 흐름 관찰",
+        "matched": true,
+        "score": 79.7305151113613,
+        "counter_score": 81.04875876134334,
+        "reason": "비교군으로 보정한 유사도 기준과 반대 사례 대비 간격을 충족했습니다.",
+        "reference": {
+          "case_id": "event-4b81b3d494e9c58aa126",
+          "asset_id": "akedo",
+          "symbol": "AKE",
+          "source": "Gate",
+          "pair": "AKE_USDT",
+          "peak_time": 1789502400,
+          "phase_cutoff": 1789444800,
+          "historical_hours_before_peak": 16,
+          "known_at": 1789675200,
+          "rise_pct": 86.17775354416577,
+          "fall_pct": -35.24299584194628
+        }
+      }
+    },
+    {
+      "id": "jagent",
+      "name": "JAGENT",
+      "symbol": "JAGENT",
+      "contracts": {
+        "56": "0x8e6442663a4f8c50b6132c68d42a30e7dfe4ae15"
+      },
+      "market_cap_usd": 13913939,
+      "weekly_change_pct": 88.9836,
+      "price_usd": 3.71e-06,
+      "market_updated": 1795134766.0,
+      "volume_24h_usd": 3839216,
+      "weekly_volatile": false,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/jagent",
+      "venues": [
+        {
+          "venue": "MEXC",
+          "base": "JAGENT",
+          "quote": "USDT",
+          "volume_usd": 69131,
+          "observed_trade_at": "2026-11-20T01:30:48+00:00",
+          "url": "https://www.mexc.com/exchange/JAGENT_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "MEXC",
+      "eligible": true,
+      "active": true,
+      "collecting_slot": true,
+      "discovered_at": 1795139923.6241016,
+      "as_of": 1795140713.8017268,
+      "stale": false,
+      "status": "관찰 필요",
+      "feature": {
+        "time": 1795140000,
+        "values": {
+          "price_return_1h_pct": -3.8076152304609145,
+          "price_return_4h_pct": 6.76835081029552,
+          "volume_ratio_4h": 1.1510371796584618,
+          "distance_vwap_pct": 2.4593380714710067,
+          "oi_change_4h_pct": null,
+          "oi_rebound_24h_pct": null,
+          "funding_8h_bps": null,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 3.279349704227267e-06,
+        "twap_close_24h": 3.2537916666666667e-06,
+        "latest_oi": null,
+        "latest_funding": null
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [
+        {
+          "source": "Bybit",
+          "code": "NO_MATCHING_LINEAR_PERPETUAL"
+        }
+      ],
+      "pattern": {
+        "profile": "market",
+        "threshold": 65.0,
+        "state": "유사 흐름 관찰",
+        "matched": true,
+        "score": 73.9621058050563,
+        "counter_score": 72.83606794237261,
+        "reason": "비교군으로 보정한 유사도 기준과 반대 사례 대비 간격을 충족했습니다.",
+        "reference": {
+          "case_id": "event-2a978cbd0d40bcc82bde",
+          "asset_id": "akedo",
+          "symbol": "AKE",
+          "source": "Gate",
+          "pair": "AKE_USDT",
+          "peak_time": 1785632400,
+          "phase_cutoff": 1785589200,
+          "historical_hours_before_peak": 12,
+          "known_at": 1785805200,
+          "rise_pct": 64.8442798268037,
+          "fall_pct": -37.83031108579385
+        }
+      }
+    },
+    {
+      "id": "bulla-3",
+      "name": "BULLA",
+      "symbol": "BULLA",
+      "contracts": {
+        "56": "0x595e21b20e78674f8a64c1566a20b2b316bc3511"
+      },
+      "market_cap_usd": 5326956,
+      "weekly_change_pct": -76.054,
+      "price_usd": 0.01338766,
+      "market_updated": 1795134766.0,
+      "volume_24h_usd": 1268777,
+      "weekly_volatile": true,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/bulla-3",
+      "venues": [
+        {
+          "venue": "MEXC",
+          "base": "BULLA",
+          "quote": "USDT",
+          "volume_usd": 1026523,
+          "observed_trade_at": "2026-11-20T00:31:41+00:00",
+          "url": "https://www.mexc.com/exchange/BULLA_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "MEXC",
+      "eligible": true,
+      "active": true,
+      "collecting_slot": true,
+      "discovered_at": 1795139923.6241016,
+      "as_of": 1795140716.0634909,
+      "stale": false,
+      "status": "정상",
+      "feature": {
+        "time": 1795140000,
+        "values": {
+          "price_return_1h_pct": -2.208083832335328,
+          "price_return_4h_pct": -0.9927250682024824,
+          "volume_ratio_4h": 0.5073882193461288,
+          "distance_vwap_pct": -3.0014033766025627,
+          "oi_change_4h_pct": null,
+          "oi_rebound_24h_pct": null,
+          "funding_8h_bps": null,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 0.013469267035610428,
+        "twap_close_24h": 0.013643916666666667,
+        "latest_oi": null,
+        "latest_funding": null
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [
+        {
+          "source": "Bybit",
+          "code": "NO_MATCHING_LINEAR_PERPETUAL"
+        }
+      ],
+      "pattern": {
+        "profile": "market",
+        "threshold": 65.0,
+        "state": "유사 기준 미충족",
+        "matched": false,
+        "score": 79.36349035239132,
+        "counter_score": 83.65467248001667,
+        "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+        "reference": {
+          "case_id": "event-fac0f78e8dc26d609a93",
+          "asset_id": "pieverse",
+          "symbol": "PIEVERSE",
+          "source": "Gate",
+          "pair": "PIEVERSE_USDT",
+          "peak_time": 1785052800,
+          "phase_cutoff": 1785024000,
+          "historical_hours_before_peak": 8,
+          "known_at": 1785225600,
+          "rise_pct": 53.98216241589735,
+          "fall_pct": -34.742404227212674
+        }
+      }
+    },
+    {
+      "id": "unitas",
+      "name": "Unitas",
+      "symbol": "UP",
+      "contracts": {
+        "56": "0x000008d2175f9aeaddb2430c26f8a6f73c5a0000",
+        "1": "0x00007ac313f4f4c1ad809e8a4ca42bc613aa0000"
+      },
+      "market_cap_usd": 47776914,
+      "weekly_change_pct": 54.8571,
+      "price_usd": 0.22119,
+      "market_updated": 1795134714.0,
+      "volume_24h_usd": 5771398,
+      "weekly_volatile": false,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/unitas",
+      "venues": [
+        {
+          "venue": "Gate",
+          "base": "UP",
+          "quote": "USDT",
+          "volume_usd": 1261202,
+          "observed_trade_at": "2026-11-20T01:57:45+00:00",
+          "url": "https://www.gate.com/trade/UP_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "MEXC",
+          "base": "UP",
+          "quote": "USDT",
+          "volume_usd": 64397,
+          "observed_trade_at": "2026-11-20T01:57:44+00:00",
+          "url": "https://www.mexc.com/exchange/UP_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "Gate",
+      "eligible": true,
+      "active": true,
+      "collecting_slot": false,
+      "discovered_at": 1795139923.6241016,
+      "as_of": 1795139955.469923,
+      "stale": false,
+      "status": "정상",
+      "feature": {
+        "time": 1795136400,
+        "values": {
+          "price_return_1h_pct": -0.47713359740727546,
+          "price_return_4h_pct": 0.9358593928326941,
+          "volume_ratio_4h": 0.6365497903011148,
+          "distance_vwap_pct": 1.1202242102138493,
+          "oi_change_4h_pct": null,
+          "oi_rebound_24h_pct": null,
+          "funding_8h_bps": null,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 0.21865062278774827,
+        "twap_close_24h": 0.21826625,
+        "latest_oi": null,
+        "latest_funding": null
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [
+        {
+          "source": "Bybit",
+          "code": "NO_MATCHING_LINEAR_PERPETUAL"
+        }
+      ],
+      "pattern": {
+        "profile": "market",
+        "threshold": 65.0,
+        "state": "유사 기준 미충족",
+        "matched": false,
+        "score": 78.91843158445072,
+        "counter_score": 83.43569406054986,
+        "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+        "reference": {
+          "case_id": "event-4b81b3d494e9c58aa126",
+          "asset_id": "akedo",
+          "symbol": "AKE",
+          "source": "Gate",
+          "pair": "AKE_USDT",
+          "peak_time": 1789502400,
+          "phase_cutoff": 1789444800,
+          "historical_hours_before_peak": 16,
+          "known_at": 1789675200,
+          "rise_pct": 86.17775354416577,
+          "fall_pct": -35.24299584194628
+        }
+      }
+    },
+    {
+      "id": "pepe",
+      "name": "Pepe",
+      "symbol": "PEPE",
+      "contracts": {
+        "1": "0x6982508145454ce325ddbe47a25d4ec3d2311933",
+        "56": "0x25d887ce7a35172c62febfd67a1856f20faebb00"
+      },
+      "market_cap_usd": 1560890148,
+      "weekly_change_pct": -18.1297,
+      "price_usd": 3.71e-06,
+      "market_updated": 1795134714.0,
+      "volume_24h_usd": 338997827,
+      "weekly_volatile": false,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/pepe",
+      "venues": [
+        {
+          "venue": "Binance",
+          "base": "PEPE",
+          "quote": "USDT",
+          "volume_usd": 37589999,
+          "observed_trade_at": "2026-11-20T01:28:47+00:00",
+          "url": "https://www.binance.com/en/trade/PEPE_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "KuCoin",
+          "base": "PEPE",
+          "quote": "USDT",
+          "volume_usd": 29718462,
+          "observed_trade_at": "2026-11-20T01:28:46+00:00",
+          "url": "https://www.kucoin.com/trade/PEPE-USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "OKX",
+          "base": "PEPE",
+          "quote": "USDT",
+          "volume_usd": 15815448,
+          "observed_trade_at": "2026-11-20T01:28:46+00:00",
+          "url": "https://www.okx.com/trade-spot/pepe-usdt",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Gate",
+          "base": "PEPE",
+          "quote": "USDT",
+          "volume_usd": 10410375,
+          "observed_trade_at": "2026-11-20T01:28:46+00:00",
+          "url": "https://www.gate.com/trade/PEPE_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Bybit",
+          "base": "PEPE",
+          "quote": "USDT",
+          "volume_usd": 9334236,
+          "observed_trade_at": "2026-11-20T01:28:47+00:00",
+          "url": "https://www.bybit.com/trade/spot/PEPE/USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "MEXC",
+          "base": "PEPE",
+          "quote": "USDT",
+          "volume_usd": 366335,
+          "observed_trade_at": "2026-11-20T01:28:48+00:00",
+          "url": "https://www.mexc.com/exchange/PEPE_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "WEEX",
+          "base": "PEPE",
+          "quote": "USDT",
+          "volume_usd": 354286,
+          "observed_trade_at": "2026-11-20T01:28:47+00:00",
+          "url": "https://www.weex.com/spot/PEPE-USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "Binance",
+      "eligible": true,
+      "active": true,
+      "collecting_slot": false,
+      "discovered_at": 1795139923.6241016,
+      "as_of": 1795139982.2969522,
+      "stale": false,
+      "status": "정상",
+      "feature": {
+        "time": 1795136400,
+        "values": {
+          "price_return_1h_pct": 0.26954177897573484,
+          "price_return_4h_pct": -0.8000000000000007,
+          "volume_ratio_4h": 0.819728660621891,
+          "distance_vwap_pct": -3.1077282604662804,
+          "oi_change_4h_pct": null,
+          "oi_rebound_24h_pct": null,
+          "funding_8h_bps": null,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 3.839315492571092e-06,
+        "twap_close_24h": 3.8008333333333335e-06,
+        "latest_oi": null,
+        "latest_funding": null
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [
+        {
+          "source": "Bybit",
+          "code": "NO_MATCHING_LINEAR_PERPETUAL"
+        }
+      ],
+      "pattern": {
+        "profile": "market",
+        "threshold": 65.0,
+        "state": "유사 기준 미충족",
+        "matched": false,
+        "score": 78.32324443572541,
+        "counter_score": 79.14588192974037,
+        "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+        "reference": {
+          "case_id": "event-fac0f78e8dc26d609a93",
+          "asset_id": "pieverse",
+          "symbol": "PIEVERSE",
+          "source": "Gate",
+          "pair": "PIEVERSE_USDT",
+          "peak_time": 1785052800,
+          "phase_cutoff": 1784995200,
+          "historical_hours_before_peak": 16,
+          "known_at": 1785225600,
+          "rise_pct": 53.98216241589735,
+          "fall_pct": -34.742404227212674
+        }
+      }
+    },
+    {
+      "id": "binancecoin",
+      "name": "BNB",
+      "symbol": "BNB",
+      "contracts": {
+        "1": "0xb8c77482e45f1f44de1745f52c74426c631bdd52"
+      },
+      "market_cap_usd": 76296983772,
+      "weekly_change_pct": -11.2913,
+      "price_usd": 580.16,
+      "market_updated": 1795134714.0,
+      "volume_24h_usd": 560328342,
+      "weekly_volatile": false,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/binancecoin",
+      "venues": [
+        {
+          "venue": "Binance",
+          "base": "BNB",
+          "quote": "USDT",
+          "volume_usd": 62322426,
+          "observed_trade_at": "2026-11-20T01:57:44+00:00",
+          "url": "https://www.binance.com/en/trade/BNB_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "KuCoin",
+          "base": "BNB",
+          "quote": "USDT",
+          "volume_usd": 18862933,
+          "observed_trade_at": "2026-11-20T01:57:45+00:00",
+          "url": "https://www.kucoin.com/trade/BNB-USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Gate",
+          "base": "BNB",
+          "quote": "USDT",
+          "volume_usd": 12451066,
+          "observed_trade_at": "2026-11-20T01:57:45+00:00",
+          "url": "https://www.gate.com/trade/BNB_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "MEXC",
+          "base": "BNB",
+          "quote": "USDT",
+          "volume_usd": 12424350,
+          "observed_trade_at": "2026-11-20T01:57:44+00:00",
+          "url": "https://www.mexc.com/exchange/BNB_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Bybit",
+          "base": "BNB",
+          "quote": "USDT",
+          "volume_usd": 7786536,
+          "observed_trade_at": "2026-11-20T01:57:44+00:00",
+          "url": "https://www.bybit.com/trade/spot/BNB/USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "OKX",
+          "base": "BNB",
+          "quote": "USDT",
+          "volume_usd": 6704016,
+          "observed_trade_at": "2026-11-20T01:57:43+00:00",
+          "url": "https://www.okx.com/trade-spot/bnb-usdt",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "WEEX",
+          "base": "BNB",
+          "quote": "USDT",
+          "volume_usd": 6613978,
+          "observed_trade_at": "2026-11-20T01:57:43+00:00",
+          "url": "https://www.weex.com/spot/BNB-USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "Binance",
+      "eligible": true,
+      "active": true,
+      "collecting_slot": false,
+      "discovered_at": 1795139923.6241016,
+      "as_of": 1795139977.7107341,
+      "stale": false,
+      "status": "정상",
+      "feature": {
+        "time": 1795136400,
+        "values": {
+          "price_return_1h_pct": -0.20336062042222158,
+          "price_return_4h_pct": -0.3956172489120502,
+          "volume_ratio_4h": 1.0513440091009336,
+          "distance_vwap_pct": -1.2240406015794347,
+          "oi_change_4h_pct": 0.8131289433496613,
+          "oi_rebound_24h_pct": 2.6671478755955658,
+          "funding_8h_bps": 0.8490000000000001,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 586.2458876904205,
+        "twap_close_24h": 586.0716666666667,
+        "latest_oi": {
+          "time": 1795136400.0,
+          "value": 67163.38
+        },
+        "latest_funding": {
+          "time": 1795132800.0,
+          "rate": 8.49e-05,
+          "interval_hours": 8.0
+        }
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [],
+      "pattern": {
+        "profile": "market_derivatives",
+        "threshold": 65.0,
+        "state": "유사 기준 미충족",
+        "matched": false,
+        "score": 78.18997866109554,
+        "counter_score": 90.36144518425132,
+        "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+        "reference": {
+          "case_id": "event-4b81b3d494e9c58aa126",
+          "asset_id": "akedo",
+          "symbol": "AKE",
+          "source": "Gate",
+          "pair": "AKE_USDT",
+          "peak_time": 1789502400,
+          "phase_cutoff": 1789444800,
+          "historical_hours_before_peak": 16,
+          "known_at": 1789675200,
+          "rise_pct": 86.17775354416577,
+          "fall_pct": -35.24299584194628
+        }
+      }
+    },
+    {
+      "id": "chainlink",
+      "name": "Chainlink",
+      "symbol": "LINK",
+      "contracts": {
+        "1": "0x514910771af9ca656af840dff83e8264ecf986ca",
+        "56": "0xf8a0bf9cf54bb92f17374d9e9a321e6a111a51bd"
+      },
+      "market_cap_usd": 6896530270,
+      "weekly_change_pct": -10.6566,
+      "price_usd": 8.99,
+      "market_updated": 1795134714.0,
+      "volume_24h_usd": 181084054,
+      "weekly_volatile": false,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/chainlink",
+      "venues": [
+        {
+          "venue": "Bybit",
+          "base": "LINK",
+          "quote": "USDT",
+          "volume_usd": 19093872,
+          "observed_trade_at": "2026-11-20T01:28:47+00:00",
+          "url": "https://www.bybit.com/trade/spot/LINK/USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Binance",
+          "base": "LINK",
+          "quote": "USDT",
+          "volume_usd": 11362651,
+          "observed_trade_at": "2026-11-20T01:28:47+00:00",
+          "url": "https://www.binance.com/en/trade/LINK_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Gate",
+          "base": "LINK",
+          "quote": "USDT",
+          "volume_usd": 10329918,
+          "observed_trade_at": "2026-11-20T01:28:46+00:00",
+          "url": "https://www.gate.com/trade/LINK_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "KuCoin",
+          "base": "LINK",
+          "quote": "USDT",
+          "volume_usd": 9081114,
+          "observed_trade_at": "2026-11-20T01:28:46+00:00",
+          "url": "https://www.kucoin.com/trade/LINK-USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "OKX",
+          "base": "LINK",
+          "quote": "USDT",
+          "volume_usd": 5150279,
+          "observed_trade_at": "2026-11-20T01:28:03+00:00",
+          "url": "https://www.okx.com/trade-spot/link-usdt",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "Bybit",
+      "eligible": true,
+      "active": true,
+      "collecting_slot": false,
+      "discovered_at": 1795139923.6241016,
+      "as_of": 1795140001.3004727,
+      "stale": false,
+      "status": "정상",
+      "feature": {
+        "time": 1795136400,
+        "values": {
+          "price_return_1h_pct": 0.16655562958027836,
+          "price_return_4h_pct": 0.5349381477766535,
+          "volume_ratio_4h": 0.9192237343254153,
+          "distance_vwap_pct": -0.776038892142239,
+          "oi_change_4h_pct": -0.8866066866194511,
+          "oi_rebound_24h_pct": 0.0,
+          "funding_8h_bps": 0.0029,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 9.09155399490054,
+        "twap_close_24h": 9.094708333333333,
+        "latest_oi": {
+          "time": 1795136400.0,
+          "value": 2389647.7
+        },
+        "latest_funding": {
+          "time": 1795132800.0,
+          "rate": 2.9e-07,
+          "interval_hours": 8.0
+        }
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [],
+      "pattern": {
+        "profile": "market_derivatives",
+        "threshold": 65.0,
+        "state": "유사 기준 미충족",
+        "matched": false,
+        "score": 77.65787778283337,
+        "counter_score": 89.16982248663676,
+        "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+        "reference": {
+          "case_id": "event-da4aa3a1d078eabb61c4",
+          "asset_id": "aria-ai",
+          "symbol": "ARIA",
+          "source": "Gate",
+          "pair": "ARIA_USDT",
+          "peak_time": 1792350000,
+          "phase_cutoff": 1792292400,
+          "historical_hours_before_peak": 16,
+          "known_at": 1792522800,
+          "rise_pct": 64.29849220546895,
+          "fall_pct": -37.595271426349356
+        }
+      }
+    },
+    {
+      "id": "akedo",
+      "name": "Akedo",
+      "symbol": "AKE",
+      "contracts": {
+        "56": "0x2c3a8ee94ddd97244a93bc48298f97d2c412f7db"
+      },
+      "market_cap_usd": 240743448,
+      "weekly_change_pct": 288.7388,
+      "price_usd": 0.01056066,
+      "market_updated": 1795134714.0,
+      "volume_24h_usd": 34380020,
+      "weekly_volatile": true,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/akedo",
+      "venues": [
+        {
+          "venue": "Gate",
+          "base": "AKE",
+          "quote": "USDT",
+          "volume_usd": 8575753,
+          "observed_trade_at": "2026-11-20T00:30:46+00:00",
+          "url": "https://www.gate.com/trade/AKE_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "KuCoin",
+          "base": "AKE",
+          "quote": "USDT",
+          "volume_usd": 923448,
+          "observed_trade_at": "2026-11-20T00:30:44+00:00",
+          "url": "https://www.kucoin.com/trade/AKE-USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "MEXC",
+          "base": "AKE",
+          "quote": "USDT",
+          "volume_usd": 189191,
+          "observed_trade_at": "2026-11-20T00:30:47+00:00",
+          "url": "https://www.mexc.com/exchange/AKE_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "Gate",
+      "eligible": true,
+      "active": true,
+      "collecting_slot": false,
+      "discovered_at": 1795139923.6241016,
+      "as_of": 1795140004.1657162,
+      "stale": false,
+      "status": "정상",
+      "feature": {
+        "time": 1795140000,
+        "values": {
+          "price_return_1h_pct": 1.2366983031348866,
+          "price_return_4h_pct": 2.3454157782515805,
+          "volume_ratio_4h": 0.5172421473470559,
+          "distance_vwap_pct": 2.8833260495914725,
+          "oi_change_4h_pct": null,
+          "oi_rebound_24h_pct": 1.3488809029657434,
+          "funding_8h_bps": 1.0,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 0.010264053861273794,
+        "twap_close_24h": 0.010251083333333333,
+        "latest_oi": {
+          "time": 1795136400.0,
+          "value": 459806900.0
+        },
+        "latest_funding": {
+          "time": 1795132800.0,
+          "rate": 5e-05,
+          "interval_hours": 4.0
+        }
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [],
+      "pattern": {
+        "profile": "market",
+        "threshold": 65.0,
+        "state": "유사 기준 미충족",
+        "matched": false,
+        "score": 77.44476214621395,
+        "counter_score": 80.92268472541978,
+        "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+        "reference": {
+          "case_id": "event-0acaf55eda3c009a6128",
+          "asset_id": "gstock",
+          "symbol": "GSTOCK",
+          "source": "MEXC",
+          "pair": "GSTOCKUSDT",
+          "peak_time": 1792602000,
+          "phase_cutoff": 1792544400,
+          "historical_hours_before_peak": 16,
+          "known_at": 1792774800,
+          "rise_pct": 84.90143369175624,
+          "fall_pct": -39.75042403683062
+        }
+      }
+    },
+    {
+      "id": "aave",
+      "name": "Aave",
+      "symbol": "AAVE",
+      "contracts": {
+        "1": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+        "56": "0xfb6115445bff7b52feb98650c87f44907e58f802"
+      },
+      "market_cap_usd": 1605696278,
+      "weekly_change_pct": -8.0601,
+      "price_usd": 103.99,
+      "market_updated": 1795134714.0,
+      "volume_24h_usd": 194412919,
+      "weekly_volatile": false,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/aave",
+      "venues": [
+        {
+          "venue": "Bybit",
+          "base": "AAVE",
+          "quote": "USDT",
+          "volume_usd": 34250958,
+          "observed_trade_at": "2026-11-20T01:28:47+00:00",
+          "url": "https://www.bybit.com/trade/spot/AAVE/USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Binance",
+          "base": "AAVE",
+          "quote": "USDT",
+          "volume_usd": 11860370,
+          "observed_trade_at": "2026-11-20T01:28:47+00:00",
+          "url": "https://www.binance.com/en/trade/AAVE_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Gate",
+          "base": "AAVE",
+          "quote": "USDT",
+          "volume_usd": 10453485,
+          "observed_trade_at": "2026-11-20T01:28:46+00:00",
+          "url": "https://www.gate.com/trade/AAVE_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "KuCoin",
+          "base": "AAVE",
+          "quote": "USDT",
+          "volume_usd": 8034608,
+          "observed_trade_at": "2026-11-20T01:28:46+00:00",
+          "url": "https://www.kucoin.com/trade/AAVE-USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "OKX",
+          "base": "AAVE",
+          "quote": "USDT",
+          "volume_usd": 1874805,
+          "observed_trade_at": "2026-11-20T01:27:27+00:00",
+          "url": "https://www.okx.com/trade-spot/aave-usdt",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "WEEX",
+          "base": "AAVE",
+          "quote": "USDT",
+          "volume_usd": 1873212,
+          "observed_trade_at": "2026-11-20T01:28:47+00:00",
+          "url": "https://www.weex.com/spot/AAVE-USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "MEXC",
+          "base": "AAVE",
+          "quote": "USDT",
+          "volume_usd": 75550,
+          "observed_trade_at": "2026-11-20T01:28:48+00:00",
+          "url": "https://www.mexc.com/exchange/AAVE_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "Bybit",
+      "eligible": true,
+      "active": true,
+      "collecting_slot": false,
+      "discovered_at": 1795139923.6241016,
+      "as_of": 1795139999.462032,
+      "stale": false,
+      "status": "정상",
+      "feature": {
+        "time": 1795136400,
+        "values": {
+          "price_return_1h_pct": -0.2864782276546962,
+          "price_return_4h_pct": -0.11478859766597127,
+          "volume_ratio_4h": 0.8821643122802344,
+          "distance_vwap_pct": -3.0054548840641293,
+          "oi_change_4h_pct": -0.33316965691724265,
+          "oi_rebound_24h_pct": 0.0,
+          "funding_8h_bps": 0.2418,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 107.65553864414603,
+        "twap_close_24h": 107.41125,
+        "latest_oi": {
+          "time": 1795136400.0,
+          "value": 183164.95
+        },
+        "latest_funding": {
+          "time": 1795132800.0,
+          "rate": 2.418e-05,
+          "interval_hours": 8.0
+        }
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 1,
+      "source_errors": [],
+      "pattern": {
+        "profile": "market_derivatives",
+        "threshold": 65.0,
+        "state": "유사 기준 미충족",
+        "matched": false,
+        "score": 77.13525479043659,
+        "counter_score": 86.88775811579843,
+        "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+        "reference": {
+          "case_id": "event-da4aa3a1d078eabb61c4",
+          "asset_id": "aria-ai",
+          "symbol": "ARIA",
+          "source": "Gate",
+          "pair": "ARIA_USDT",
+          "peak_time": 1792350000,
+          "phase_cutoff": 1792292400,
+          "historical_hours_before_peak": 16,
+          "known_at": 1792522800,
+          "rise_pct": 64.29849220546895,
+          "fall_pct": -37.595271426349356
+        }
+      }
+    },
+    {
+      "id": "usd-coin",
+      "name": "USDC",
+      "symbol": "USDC",
+      "contracts": {
+        "1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+      },
+      "market_cap_usd": 68590454098,
+      "weekly_change_pct": 0.0048,
+      "price_usd": 0.999605,
+      "market_updated": 1795134714.0,
+      "volume_24h_usd": 14075400022,
+      "weekly_volatile": false,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/usd-coin",
+      "venues": [
+        {
+          "venue": "Binance",
+          "base": "USDC",
+          "quote": "USDT",
+          "volume_usd": 2061679483,
+          "observed_trade_at": "2026-11-20T01:57:44+00:00",
+          "url": "https://www.binance.com/en/trade/USDC_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "OKX",
+          "base": "USDC",
+          "quote": "USDT",
+          "volume_usd": 368976677,
+          "observed_trade_at": "2026-11-20T01:57:43+00:00",
+          "url": "https://www.okx.com/trade-spot/usdc-usdt",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "WEEX",
+          "base": "USDC",
+          "quote": "USDT",
+          "volume_usd": 366319075,
+          "observed_trade_at": "2026-11-20T01:57:43+00:00",
+          "url": "https://www.weex.com/spot/USDC-USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Bybit",
+          "base": "USDC",
+          "quote": "USDT",
+          "volume_usd": 283492449,
+          "observed_trade_at": "2026-11-20T01:57:44+00:00",
+          "url": "https://www.bybit.com/trade/spot/USDC/USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "MEXC",
+          "base": "USDC",
+          "quote": "USDT",
+          "volume_usd": 140601228,
+          "observed_trade_at": "2026-11-20T01:57:44+00:00",
+          "url": "https://www.mexc.com/exchange/USDC_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Gate",
+          "base": "USDC",
+          "quote": "USDT",
+          "volume_usd": 56251883,
+          "observed_trade_at": "2026-11-20T01:57:45+00:00",
+          "url": "https://www.gate.com/trade/USDC_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "KuCoin",
+          "base": "USDC",
+          "quote": "USDT",
+          "volume_usd": 28368669,
+          "observed_trade_at": "2026-11-20T01:57:45+00:00",
+          "url": "https://www.kucoin.com/trade/USDC-USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "Binance",
+      "eligible": true,
+      "active": true,
+      "collecting_slot": false,
+      "discovered_at": 1795139923.6241016,
+      "as_of": 1795139961.7777257,
+      "stale": false,
+      "status": "정상",
+      "feature": {
+        "time": 1795136400,
+        "values": {
+          "price_return_1h_pct": 0.003996123759963943,
+          "price_return_4h_pct": 0.0019980219582604875,
+          "volume_ratio_4h": 0.7935187006131716,
+          "distance_vwap_pct": 0.008438356119744306,
+          "oi_change_4h_pct": 0.304903984488214,
+          "oi_rebound_24h_pct": 0.9035809051305188,
+          "funding_8h_bps": 1.0,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 1.0009255383385816,
+        "twap_close_24h": 1.0009341666666667,
+        "latest_oi": {
+          "time": 1795136400.0,
+          "value": 3826175.8
+        },
+        "latest_funding": {
+          "time": 1795132800.0,
+          "rate": 0.0001,
+          "interval_hours": 8.0
+        }
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [],
+      "pattern": {
+        "profile": "market_derivatives",
+        "threshold": 65.0,
+        "state": "유사 기준 미충족",
+        "matched": false,
+        "score": 75.91186428047901,
+        "counter_score": 88.6341691002492,
+        "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+        "reference": {
+          "case_id": "event-4b81b3d494e9c58aa126",
+          "asset_id": "akedo",
+          "symbol": "AKE",
+          "source": "Gate",
+          "pair": "AKE_USDT",
+          "peak_time": 1789502400,
+          "phase_cutoff": 1789444800,
+          "historical_hours_before_peak": 16,
+          "known_at": 1789675200,
+          "rise_pct": 86.17775354416577,
+          "fall_pct": -35.24299584194628
+        }
+      }
+    },
+    {
+      "id": "ripple-usd",
+      "name": "Ripple USD",
+      "symbol": "RLUSD",
+      "contracts": {
+        "1": "0x8292bb45bf1ee4d140127049757c2e0ff06317ed"
+      },
+      "market_cap_usd": 2825319386,
+      "weekly_change_pct": -0.0202,
+      "price_usd": 1.0,
+      "market_updated": 1795134714.0,
+      "volume_24h_usd": 387655418,
+      "weekly_volatile": false,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/ripple-usd",
+      "venues": [
+        {
+          "venue": "Binance",
+          "base": "RLUSD",
+          "quote": "USDT",
+          "volume_usd": 82760753,
+          "observed_trade_at": "2026-11-20T01:57:44+00:00",
+          "url": "https://www.binance.com/en/trade/RLUSD_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Bybit",
+          "base": "RLUSD",
+          "quote": "USDT",
+          "volume_usd": 43849049,
+          "observed_trade_at": "2026-11-20T01:57:44+00:00",
+          "url": "https://www.bybit.com/trade/spot/RLUSD/USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "OKX",
+          "base": "RLUSD",
+          "quote": "USDT",
+          "volume_usd": 1288545,
+          "observed_trade_at": "2026-11-20T01:56:58+00:00",
+          "url": "https://www.okx.com/trade-spot/rlusd-usdt",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Gate",
+          "base": "RLUSD",
+          "quote": "USDT",
+          "volume_usd": 34491,
+          "observed_trade_at": "2026-11-20T01:50:14+00:00",
+          "url": "https://www.gate.com/trade/RLUSD_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "Binance",
+      "eligible": true,
+      "active": true,
+      "collecting_slot": false,
+      "discovered_at": 1795139923.6241016,
+      "as_of": 1795139981.2638988,
+      "stale": false,
+      "status": "정상",
+      "feature": {
+        "time": 1795136400,
+        "values": {
+          "price_return_1h_pct": 0.0,
+          "price_return_4h_pct": -0.009988014382744659,
+          "volume_ratio_4h": 1.2230611354656589,
+          "distance_vwap_pct": 0.0023620373469368516,
+          "oi_change_4h_pct": -0.04652411201574447,
+          "oi_rebound_24h_pct": 15.337283971010308,
+          "funding_8h_bps": 1.0,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 1.0010763542026424,
+        "twap_close_24h": 1.0011041666666667,
+        "latest_oi": {
+          "time": 1795136400.0,
+          "value": 167577.0
+        },
+        "latest_funding": {
+          "time": 1795132800.0,
+          "rate": 5e-05,
+          "interval_hours": 4.0
+        }
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [],
+      "pattern": {
+        "profile": "market_derivatives",
+        "threshold": 65.0,
+        "state": "유사 기준 미충족",
+        "matched": false,
+        "score": 75.74817199080638,
+        "counter_score": 87.12280922228543,
+        "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+        "reference": {
+          "case_id": "event-da4aa3a1d078eabb61c4",
+          "asset_id": "aria-ai",
+          "symbol": "ARIA",
+          "source": "Gate",
+          "pair": "ARIA_USDT",
+          "peak_time": 1792350000,
+          "phase_cutoff": 1792306800,
+          "historical_hours_before_peak": 12,
+          "known_at": 1792522800,
+          "rise_pct": 64.29849220546895,
+          "fall_pct": -37.595271426349356
+        }
+      }
+    },
+    {
+      "id": "usd1-wlfi",
+      "name": "USD1",
+      "symbol": "USD1",
+      "contracts": {
+        "56": "0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d",
+        "1": "0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d"
+      },
+      "market_cap_usd": 2896493097,
+      "weekly_change_pct": 0.0635,
+      "price_usd": 0.999132,
+      "market_updated": 1795134714.0,
+      "volume_24h_usd": 1006897709,
+      "weekly_volatile": false,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/usd1-wlfi",
+      "venues": [
+        {
+          "venue": "Binance",
+          "base": "USD1",
+          "quote": "USDT",
+          "volume_usd": 211568775,
+          "observed_trade_at": "2026-11-20T01:56:45+00:00",
+          "url": "https://www.binance.com/en/trade/USD1_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Bybit",
+          "base": "USD1",
+          "quote": "USDT",
+          "volume_usd": 14890706,
+          "observed_trade_at": "2026-11-20T01:56:44+00:00",
+          "url": "https://www.bybit.com/trade/spot/USD1/USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Gate",
+          "base": "USD1",
+          "quote": "USDT",
+          "volume_usd": 4284174,
+          "observed_trade_at": "2026-11-20T01:56:44+00:00",
+          "url": "https://www.gate.com/trade/USD1_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "Binance",
+      "eligible": true,
+      "active": true,
+      "collecting_slot": false,
+      "discovered_at": 1795139923.6241016,
+      "as_of": 1795139969.3551452,
+      "stale": false,
+      "status": "정상",
+      "feature": {
+        "time": 1795136400,
+        "values": {
+          "price_return_1h_pct": 0.0,
+          "price_return_4h_pct": -0.0019996600577831813,
+          "volume_ratio_4h": 1.1616952117846555,
+          "distance_vwap_pct": 0.009603844353600621,
+          "oi_change_4h_pct": 0.2417223743419239,
+          "oi_rebound_24h_pct": 0.9548566339670383,
+          "funding_8h_bps": -0.8098,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 1.0000539563745778,
+        "twap_close_24h": 1.0000466666666668,
+        "latest_oi": {
+          "time": 1795136400.0,
+          "value": 293606.0
+        },
+        "latest_funding": {
+          "time": 1795132800.0,
+          "rate": -4.049e-05,
+          "interval_hours": 4.0
+        }
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [],
+      "pattern": {
+        "profile": "market_derivatives",
+        "threshold": 65.0,
+        "state": "유사 기준 미충족",
+        "matched": false,
+        "score": 74.41173293589647,
+        "counter_score": 88.2205240462454,
+        "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+        "reference": {
+          "case_id": "event-4b81b3d494e9c58aa126",
+          "asset_id": "akedo",
+          "symbol": "AKE",
+          "source": "Gate",
+          "pair": "AKE_USDT",
+          "peak_time": 1789502400,
+          "phase_cutoff": 1789444800,
+          "historical_hours_before_peak": 16,
+          "known_at": 1789675200,
+          "rise_pct": 86.17775354416577,
+          "fall_pct": -35.24299584194628
+        }
+      }
+    },
+    {
+      "id": "united-stables",
+      "name": "United Stables",
+      "symbol": "U",
+      "contracts": {
+        "56": "0xce24439f2d9c6a2289f741120fe202248b666666",
+        "1": "0xce24439f2d9c6a2289f741120fe202248b666666"
+      },
+      "market_cap_usd": 1635703107,
+      "weekly_change_pct": 0.0025,
+      "price_usd": 0.999425,
+      "market_updated": 1795134714.0,
+      "volume_24h_usd": 2501032488,
+      "weekly_volatile": false,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/united-stables",
+      "venues": [
+        {
+          "venue": "Binance",
+          "base": "U",
+          "quote": "USDT",
+          "volume_usd": 19650709,
+          "observed_trade_at": "2026-11-20T01:57:44+00:00",
+          "url": "https://www.binance.com/en/trade/U_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "MEXC",
+          "base": "U",
+          "quote": "USDT",
+          "volume_usd": 53873,
+          "observed_trade_at": "2026-11-20T01:57:44+00:00",
+          "url": "https://www.mexc.com/exchange/U_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Gate",
+          "base": "U",
+          "quote": "USDT",
+          "volume_usd": 323.78,
+          "observed_trade_at": "2026-11-19T18:12:40+00:00",
+          "url": "https://www.gate.com/trade/U_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "Binance",
+      "eligible": true,
+      "active": true,
+      "collecting_slot": false,
+      "discovered_at": 1795139923.6241016,
+      "as_of": 1795139964.06555,
+      "stale": false,
+      "status": "정상",
+      "feature": {
+        "time": 1795136400,
+        "values": {
+          "price_return_1h_pct": 0.0,
+          "price_return_4h_pct": 0.019994001799461536,
+          "volume_ratio_4h": 1.0293505800158942,
+          "distance_vwap_pct": 0.02903902037048045,
+          "oi_change_4h_pct": null,
+          "oi_rebound_24h_pct": null,
+          "funding_8h_bps": null,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 1.0002095489453342,
+        "twap_close_24h": 1.0001416666666667,
+        "latest_oi": null,
+        "latest_funding": null
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [
+        {
+          "source": "Bybit",
+          "code": "NO_MATCHING_LINEAR_PERPETUAL"
+        }
+      ],
+      "pattern": {
+        "profile": "market",
+        "threshold": 65.0,
+        "state": "유사 기준 미충족",
+        "matched": false,
+        "score": 74.25525329076694,
+        "counter_score": 83.25868805929149,
+        "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+        "reference": {
+          "case_id": "event-fac0f78e8dc26d609a93",
+          "asset_id": "pieverse",
+          "symbol": "PIEVERSE",
+          "source": "Gate",
+          "pair": "PIEVERSE_USDT",
+          "peak_time": 1785052800,
+          "phase_cutoff": 1785009600,
+          "historical_hours_before_peak": 12,
+          "known_at": 1785225600,
+          "rise_pct": 53.98216241589735,
+          "fall_pct": -34.742404227212674
+        }
+      }
+    },
+    {
+      "id": "ethena",
+      "name": "Ethena",
+      "symbol": "ENA",
+      "contracts": {
+        "1": "0x57e114b691db790c35207b2e685d4a43181e6061"
+      },
+      "market_cap_usd": 1408686573,
+      "weekly_change_pct": -25.0992,
+      "price_usd": 0.104347,
+      "market_updated": 1795134714.0,
+      "volume_24h_usd": 265852336,
+      "weekly_volatile": false,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/ethena",
+      "venues": [
+        {
+          "venue": "Bybit",
+          "base": "ENA",
+          "quote": "USDT",
+          "volume_usd": 25223805,
+          "observed_trade_at": "2026-11-20T01:28:47+00:00",
+          "url": "https://www.bybit.com/trade/spot/ENA/USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Binance",
+          "base": "ENA",
+          "quote": "USDT",
+          "volume_usd": 22328435,
+          "observed_trade_at": "2026-11-20T01:28:47+00:00",
+          "url": "https://www.binance.com/en/trade/ENA_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "MEXC",
+          "base": "ENA",
+          "quote": "USDT",
+          "volume_usd": 19453931,
+          "observed_trade_at": "2026-11-20T01:28:48+00:00",
+          "url": "https://www.mexc.com/exchange/ENA_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Gate",
+          "base": "ENA",
+          "quote": "USDT",
+          "volume_usd": 8670565,
+          "observed_trade_at": "2026-11-20T01:28:46+00:00",
+          "url": "https://www.gate.com/trade/ENA_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "KuCoin",
+          "base": "ENA",
+          "quote": "USDT",
+          "volume_usd": 6031141,
+          "observed_trade_at": "2026-11-20T01:28:46+00:00",
+          "url": "https://www.kucoin.com/trade/ENA-USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "WEEX",
+          "base": "ENA",
+          "quote": "USDT",
+          "volume_usd": 3434322,
+          "observed_trade_at": "2026-11-20T01:28:47+00:00",
+          "url": "https://www.weex.com/spot/ENA-USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "OKX",
+          "base": "ENA",
+          "quote": "USDT",
+          "volume_usd": 3420349,
+          "observed_trade_at": "2026-11-20T01:28:46+00:00",
+          "url": "https://www.okx.com/trade-spot/ena-usdt",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "Bybit",
+      "eligible": true,
+      "active": true,
+      "collecting_slot": false,
+      "discovered_at": 1795139923.6241016,
+      "as_of": 1795139993.0220416,
+      "stale": false,
+      "status": "정상",
+      "feature": {
+        "time": 1795136400,
+        "values": {
+          "price_return_1h_pct": -1.0675817367267304,
+          "price_return_4h_pct": -1.405908615939977,
+          "volume_ratio_4h": 0.8162161711690686,
+          "distance_vwap_pct": -4.6910456841352755,
+          "oi_change_4h_pct": -0.563743212008494,
+          "oi_rebound_24h_pct": 1.5332446006010247,
+          "funding_8h_bps": 1.0,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 0.10889847732042901,
+        "twap_close_24h": 0.10896375,
+        "latest_oi": {
+          "time": 1795136400.0,
+          "value": 192759615.0
+        },
+        "latest_funding": {
+          "time": 1795132800.0,
+          "rate": 5e-05,
+          "interval_hours": 4.0
+        }
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [],
+      "pattern": {
+        "profile": "market_derivatives",
+        "threshold": 65.0,
+        "state": "유사 기준 미충족",
+        "matched": false,
+        "score": 73.25958485612242,
+        "counter_score": 88.05532847866522,
+        "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+        "reference": {
+          "case_id": "event-da4aa3a1d078eabb61c4",
+          "asset_id": "aria-ai",
+          "symbol": "ARIA",
+          "source": "Gate",
+          "pair": "ARIA_USDT",
+          "peak_time": 1792350000,
+          "phase_cutoff": 1792292400,
+          "historical_hours_before_peak": 16,
+          "known_at": 1792522800,
+          "rise_pct": 64.29849220546895,
+          "fall_pct": -37.595271426349356
+        }
+      }
+    },
+    {
+      "id": "usds",
+      "name": "USDS",
+      "symbol": "USDS",
+      "contracts": {
+        "1": "0xdc035d45d973e3ec169d2276ddab16f1e407384f"
+      },
+      "market_cap_usd": 6435597763,
+      "weekly_change_pct": -0.0788,
+      "price_usd": 1.0,
+      "market_updated": 1795134714.0,
+      "volume_24h_usd": 333935216,
+      "weekly_volatile": false,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/usds",
+      "venues": [
+        {
+          "venue": "Binance",
+          "base": "USDS",
+          "quote": "USDT",
+          "volume_usd": 260500,
+          "observed_trade_at": "2026-11-20T01:57:44+00:00",
+          "url": "https://www.binance.com/en/trade/USDS_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Bybit",
+          "base": "USDS",
+          "quote": "USDT",
+          "volume_usd": 148138,
+          "observed_trade_at": "2026-11-20T01:38:54+00:00",
+          "url": "https://www.bybit.com/trade/spot/USDS/USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "MEXC",
+          "base": "USDS",
+          "quote": "USDT",
+          "volume_usd": 53545,
+          "observed_trade_at": "2026-11-20T01:57:44+00:00",
+          "url": "https://www.mexc.com/exchange/USDS_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Gate",
+          "base": "USDS",
+          "quote": "USDT",
+          "volume_usd": 21458,
+          "observed_trade_at": "2026-11-20T01:01:14+00:00",
+          "url": "https://www.gate.com/trade/USDS_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "OKX",
+          "base": "USDS",
+          "quote": "USDT",
+          "volume_usd": 7302.38,
+          "observed_trade_at": "2026-11-20T01:08:05+00:00",
+          "url": "https://www.okx.com/trade-spot/usds-usdt",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "Binance",
+      "eligible": true,
+      "active": true,
+      "collecting_slot": false,
+      "discovered_at": 1795139923.6241016,
+      "as_of": 1795139987.2099266,
+      "stale": false,
+      "status": "정상",
+      "feature": {
+        "time": 1795136400,
+        "values": {
+          "price_return_1h_pct": -0.009990009990012982,
+          "price_return_4h_pct": 0.0,
+          "volume_ratio_4h": 0.43301090611793325,
+          "distance_vwap_pct": 0.024806476885674833,
+          "oi_change_4h_pct": null,
+          "oi_rebound_24h_pct": null,
+          "funding_8h_bps": null,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 1.0006517735490883,
+        "twap_close_24h": 1.0008249999999999,
+        "latest_oi": null,
+        "latest_funding": null
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [
+        {
+          "source": "Bybit",
+          "code": "NO_MATCHING_LINEAR_PERPETUAL"
+        }
+      ],
+      "pattern": {
+        "profile": "market",
+        "threshold": 65.0,
+        "state": "유사 기준 미충족",
+        "matched": false,
+        "score": 72.11518006466477,
+        "counter_score": 81.72326132597053,
+        "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+        "reference": {
+          "case_id": "event-fac0f78e8dc26d609a93",
+          "asset_id": "pieverse",
+          "symbol": "PIEVERSE",
+          "source": "Gate",
+          "pair": "PIEVERSE_USDT",
+          "peak_time": 1785052800,
+          "phase_cutoff": 1784995200,
+          "historical_hours_before_peak": 16,
+          "known_at": 1785225600,
+          "rise_pct": 53.98216241589735,
+          "fall_pct": -34.742404227212674
+        }
+      }
+    },
+    {
+      "id": "tether-gold",
+      "name": "Tether Gold",
+      "symbol": "XAUT",
+      "contracts": {
+        "1": "0x68749665ff8d2d112fa859aa293f07a622782f38"
+      },
+      "market_cap_usd": 2917578982,
+      "weekly_change_pct": -7.1417,
+      "price_usd": 3606.43,
+      "market_updated": 1795134714.0,
+      "volume_24h_usd": 264153295,
+      "weekly_volatile": false,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/tether-gold",
+      "venues": [
+        {
+          "venue": "Binance",
+          "base": "XAUT",
+          "quote": "USDT",
+          "volume_usd": 46616844,
+          "observed_trade_at": "2026-11-20T01:57:44+00:00",
+          "url": "https://www.binance.com/en/trade/XAUT_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "OKX",
+          "base": "XAUT",
+          "quote": "USDT",
+          "volume_usd": 32336217,
+          "observed_trade_at": "2026-11-20T01:57:43+00:00",
+          "url": "https://www.okx.com/trade-spot/xaut-usdt",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Gate",
+          "base": "XAUT",
+          "quote": "USDT",
+          "volume_usd": 11341726,
+          "observed_trade_at": "2026-11-20T01:57:45+00:00",
+          "url": "https://www.gate.com/trade/XAUT_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Bybit",
+          "base": "XAUT",
+          "quote": "USDT",
+          "volume_usd": 9806058,
+          "observed_trade_at": "2026-11-20T01:57:44+00:00",
+          "url": "https://www.bybit.com/trade/spot/XAUT/USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "KuCoin",
+          "base": "XAUT",
+          "quote": "USDT",
+          "volume_usd": 2014723,
+          "observed_trade_at": "2026-11-20T01:57:45+00:00",
+          "url": "https://www.kucoin.com/trade/XAUT-USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "Binance",
+      "eligible": true,
+      "active": true,
+      "collecting_slot": false,
+      "discovered_at": 1795139923.6241016,
+      "as_of": 1795139996.5399487,
+      "stale": false,
+      "status": "정상",
+      "feature": {
+        "time": 1795136400,
+        "values": {
+          "price_return_1h_pct": -0.307210709914818,
+          "price_return_4h_pct": -1.7329244707536495,
+          "volume_ratio_4h": 1.8785360473548673,
+          "distance_vwap_pct": -2.29881862276754,
+          "oi_change_4h_pct": 1.225917068511606,
+          "oi_rebound_24h_pct": 2.363764415175429,
+          "funding_8h_bps": -0.1376,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 3676.8439740045224,
+        "twap_close_24h": 3690.391666666667,
+        "latest_oi": {
+          "time": 1795136400.0,
+          "value": 19140.424
+        },
+        "latest_funding": {
+          "time": 1795132800.0,
+          "rate": -6.88e-06,
+          "interval_hours": 4.0
+        }
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [],
+      "pattern": {
+        "profile": "market_derivatives",
+        "threshold": 65.0,
+        "state": "유사 기준 미충족",
+        "matched": false,
+        "score": 69.8333026278023,
+        "counter_score": 86.9935065656291,
+        "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+        "reference": {
+          "case_id": "event-da4aa3a1d078eabb61c4",
+          "asset_id": "aria-ai",
+          "symbol": "ARIA",
+          "source": "Gate",
+          "pair": "ARIA_USDT",
+          "peak_time": 1792350000,
+          "phase_cutoff": 1792292400,
+          "historical_hours_before_peak": 16,
+          "known_at": 1792522800,
+          "rise_pct": 64.29849220546895,
+          "fall_pct": -37.595271426349356
+        }
+      }
+    },
+    {
+      "id": "uniswap",
+      "name": "Uniswap",
+      "symbol": "UNI",
+      "contracts": {
+        "1": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+        "56": "0x06e8bde95be4ce5cb1134bd47ad18a79ffb35822"
+      },
+      "market_cap_usd": 2994012506,
+      "weekly_change_pct": -18.1503,
+      "price_usd": 4.93,
+      "market_updated": 1795134714.0,
+      "volume_24h_usd": 284503611,
+      "weekly_volatile": false,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/uniswap",
+      "venues": [
+        {
+          "venue": "Binance",
+          "base": "UNI",
+          "quote": "USDT",
+          "volume_usd": 26941749,
+          "observed_trade_at": "2026-11-20T01:28:47+00:00",
+          "url": "https://www.binance.com/en/trade/UNI_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "KuCoin",
+          "base": "UNI",
+          "quote": "USDT",
+          "volume_usd": 11133087,
+          "observed_trade_at": "2026-11-20T01:28:46+00:00",
+          "url": "https://www.kucoin.com/trade/UNI-USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "WEEX",
+          "base": "UNI",
+          "quote": "USDT",
+          "volume_usd": 8887325,
+          "observed_trade_at": "2026-11-20T01:28:47+00:00",
+          "url": "https://www.weex.com/spot/UNI-USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "OKX",
+          "base": "UNI",
+          "quote": "USDT",
+          "volume_usd": 8865694,
+          "observed_trade_at": "2026-11-20T01:28:03+00:00",
+          "url": "https://www.okx.com/trade-spot/uni-usdt",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Gate",
+          "base": "UNI",
+          "quote": "USDT",
+          "volume_usd": 6617555,
+          "observed_trade_at": "2026-11-20T01:28:46+00:00",
+          "url": "https://www.gate.com/trade/UNI_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Bybit",
+          "base": "UNI",
+          "quote": "USDT",
+          "volume_usd": 2050730,
+          "observed_trade_at": "2026-11-20T01:28:47+00:00",
+          "url": "https://www.bybit.com/trade/spot/UNI/USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "MEXC",
+          "base": "UNI",
+          "quote": "USDT",
+          "volume_usd": 125204,
+          "observed_trade_at": "2026-11-20T01:28:48+00:00",
+          "url": "https://www.mexc.com/exchange/UNI_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "Binance",
+      "eligible": true,
+      "active": true,
+      "collecting_slot": false,
+      "discovered_at": 1795139923.6241016,
+      "as_of": 1795139991.1863034,
+      "stale": false,
+      "status": "정상",
+      "feature": {
+        "time": 1795136400,
+        "values": {
+          "price_return_1h_pct": -0.12158054711244315,
+          "price_return_4h_pct": -0.9047044632086831,
+          "volume_ratio_4h": 0.9066692340435978,
+          "distance_vwap_pct": -2.1956529626639965,
+          "oi_change_4h_pct": 0.3544966961685381,
+          "oi_rebound_24h_pct": 0.3544966961685381,
+          "funding_8h_bps": 0.35209999999999997,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 5.039653296921859,
+        "twap_close_24h": 5.085541666666667,
+        "latest_oi": {
+          "time": 1795136400.0,
+          "value": 2953592.0
+        },
+        "latest_funding": {
+          "time": 1795132800.0,
+          "rate": 3.521e-05,
+          "interval_hours": 8.0
+        }
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [],
+      "pattern": {
+        "profile": "market_derivatives",
+        "threshold": 65.0,
+        "state": "유사 기준 미충족",
+        "matched": false,
+        "score": 68.6135119550927,
+        "counter_score": 82.62595504243556,
+        "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+        "reference": {
+          "case_id": "event-da4aa3a1d078eabb61c4",
+          "asset_id": "aria-ai",
+          "symbol": "ARIA",
+          "source": "Gate",
+          "pair": "ARIA_USDT",
+          "peak_time": 1792350000,
+          "phase_cutoff": 1792292400,
+          "historical_hours_before_peak": 16,
+          "known_at": 1792522800,
+          "rise_pct": 64.29849220546895,
+          "fall_pct": -37.595271426349356
+        }
+      }
+    },
+    {
+      "id": "evaa-protocol",
+      "name": "EVAA Protocol",
+      "symbol": "EVAA",
+      "contracts": {
+        "56": "0xaa036928c9c0df07d525b55ea8ee690bb5a628c1"
+      },
+      "market_cap_usd": 33979858,
+      "weekly_change_pct": 391.2874,
+      "price_usd": 5.13,
+      "market_updated": 1795134714.0,
+      "volume_24h_usd": 36422559,
+      "weekly_volatile": true,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/evaa-protocol",
+      "venues": [
+        {
+          "venue": "Gate",
+          "base": "EVAA",
+          "quote": "USDT",
+          "volume_usd": 18594265,
+          "observed_trade_at": "2026-11-20T00:30:46+00:00",
+          "url": "https://www.gate.com/trade/EVAA_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "Gate",
+      "eligible": true,
+      "active": true,
+      "collecting_slot": false,
+      "discovered_at": 1795139923.6241016,
+      "as_of": 1795140001.7860596,
+      "stale": false,
+      "status": "정상",
+      "feature": {
+        "time": 1795140000,
+        "values": {
+          "price_return_1h_pct": 1.2150389729481903,
+          "price_return_4h_pct": 2.571052427785969,
+          "volume_ratio_4h": 1.2572264809990308,
+          "distance_vwap_pct": 10.036833666932598,
+          "oi_change_4h_pct": null,
+          "oi_rebound_24h_pct": 0.0,
+          "funding_8h_bps": 10.4334,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 4.814751409547432,
+        "twap_close_24h": 4.703591666666667,
+        "latest_oi": {
+          "time": 1795136400.0,
+          "value": 1531179.0
+        },
+        "latest_funding": {
+          "time": 1795132800.0,
+          "rate": 0.00052167,
+          "interval_hours": 4.0
+        }
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [],
+      "pattern": {
+        "profile": "market",
+        "threshold": 65.0,
+        "state": "유사 기준 미충족",
+        "matched": false,
+        "score": 67.48653604556625,
+        "counter_score": 68.90168359515043,
+        "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+        "reference": {
+          "case_id": "event-6bb359fe786bd3e87a18",
+          "asset_id": "aria-ai",
+          "symbol": "ARIA",
+          "source": "Gate",
+          "pair": "ARIA_USDT",
+          "peak_time": 1794398400,
+          "phase_cutoff": 1794355200,
+          "historical_hours_before_peak": 12,
+          "known_at": 1794571200,
+          "rise_pct": 50.01487800039672,
+          "fall_pct": -54.76544679162947
+        }
+      }
+    },
+    {
+      "id": "impossible-cloud-network-token",
+      "name": "Impossible Cloud Network Token",
+      "symbol": "ICNT",
+      "contracts": {
+        "1": "0xe5e0b73380181273abcfd88695f52c4d0c825661"
+      },
+      "market_cap_usd": 109010074,
+      "weekly_change_pct": 55.6077,
+      "price_usd": 0.430859,
+      "market_updated": 1795134714.0,
+      "volume_24h_usd": 36799893,
+      "weekly_volatile": false,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/impossible-cloud-network-token",
+      "venues": [
+        {
+          "venue": "Bybit",
+          "base": "ICNT",
+          "quote": "USDT",
+          "volume_usd": 6956786,
+          "observed_trade_at": "2026-11-20T01:29:57+00:00",
+          "url": "https://www.bybit.com/trade/spot/ICNT/USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Gate",
+          "base": "ICNT",
+          "quote": "USDT",
+          "volume_usd": 2922285,
+          "observed_trade_at": "2026-11-20T01:29:57+00:00",
+          "url": "https://www.gate.com/trade/ICNT_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "KuCoin",
+          "base": "ICNT",
+          "quote": "USDT",
+          "volume_usd": 1146596,
+          "observed_trade_at": "2026-11-20T01:29:19+00:00",
+          "url": "https://www.kucoin.com/trade/ICNT-USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "Bybit",
+      "eligible": true,
+      "active": true,
+      "collecting_slot": false,
+      "discovered_at": 1795139923.6241016,
+      "as_of": 1795139952.173939,
+      "stale": false,
+      "status": "관찰 필요",
+      "feature": {
+        "time": 1795136400,
+        "values": {
+          "price_return_1h_pct": -0.4931892907468316,
+          "price_return_4h_pct": 1.0011918951132293,
+          "volume_ratio_4h": 0.2184799210959351,
+          "distance_vwap_pct": 6.089290750684406,
+          "oi_change_4h_pct": -7.006816354638634,
+          "oi_rebound_24h_pct": 6.543782588746216,
+          "funding_8h_bps": 1.0,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 0.3993805567007871,
+        "twap_close_24h": 0.3868083333333333,
+        "latest_oi": {
+          "time": 1795136400.0,
+          "value": 8064447.0
+        },
+        "latest_funding": {
+          "time": 1795132800.0,
+          "rate": 5e-05,
+          "interval_hours": 4.0
+        }
+      },
+      "event_count": 1,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [],
+      "pattern": {
+        "profile": "market_derivatives",
+        "threshold": 65.0,
+        "state": "유사 기준 미충족",
+        "matched": false,
+        "score": 64.77988139315994,
+        "counter_score": 62.20943779612953,
+        "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+        "reference": {
+          "case_id": "event-da4aa3a1d078eabb61c4",
+          "asset_id": "aria-ai",
+          "symbol": "ARIA",
+          "source": "Gate",
+          "pair": "ARIA_USDT",
+          "peak_time": 1792350000,
+          "phase_cutoff": 1792306800,
+          "historical_hours_before_peak": 12,
+          "known_at": 1792522800,
+          "rise_pct": 64.29849220546895,
+          "fall_pct": -37.595271426349356
+        }
+      }
+    },
+    {
+      "id": "nesa",
+      "name": "Nesa",
+      "symbol": "NES",
+      "contracts": {
+        "56": "0x097acf27503753e77bca940277806156c5925b81",
+        "1": "0x863f08a3d3b14fbd3d42ffd061d0e290f7dbc538"
+      },
+      "market_cap_usd": 90443721,
+      "weekly_change_pct": 112.8349,
+      "price_usd": 0.302932,
+      "market_updated": 1795134714.0,
+      "volume_24h_usd": 9365000,
+      "weekly_volatile": true,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/nesa",
+      "venues": [
+        {
+          "venue": "KuCoin",
+          "base": "NES",
+          "quote": "USDT",
+          "volume_usd": 1221556,
+          "observed_trade_at": "2026-11-20T00:30:44+00:00",
+          "url": "https://www.kucoin.com/trade/NES-USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Gate",
+          "base": "NES",
+          "quote": "USDT",
+          "volume_usd": 981620,
+          "observed_trade_at": "2026-11-20T00:30:46+00:00",
+          "url": "https://www.gate.com/trade/NES_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "OKX",
+          "base": "NES",
+          "quote": "USDT",
+          "volume_usd": 632073,
+          "observed_trade_at": "2026-11-20T00:30:46+00:00",
+          "url": "https://www.okx.com/trade-spot/nes-usdt",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "MEXC",
+          "base": "NES",
+          "quote": "USDT",
+          "volume_usd": 216917,
+          "observed_trade_at": "2026-11-20T00:30:47+00:00",
+          "url": "https://www.mexc.com/exchange/NES_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "KuCoin",
+      "eligible": true,
+      "active": true,
+      "collecting_slot": false,
+      "discovered_at": 1795139923.6241016,
+      "as_of": 1795140009.5205426,
+      "stale": false,
+      "status": "정상",
+      "feature": {
+        "time": 1795140000,
+        "values": {
+          "price_return_1h_pct": -1.974744760881264,
+          "price_return_4h_pct": -0.4298287507675691,
+          "volume_ratio_4h": 1.6949734247758481,
+          "distance_vwap_pct": 10.53703597353568,
+          "oi_change_4h_pct": null,
+          "oi_rebound_24h_pct": null,
+          "funding_8h_bps": null,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 0.2640562933765301,
+        "twap_close_24h": 0.27348625,
+        "latest_oi": null,
+        "latest_funding": null
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [
+        {
+          "source": "Bybit",
+          "code": "NO_MATCHING_LINEAR_PERPETUAL"
+        }
+      ],
+      "pattern": {
+        "profile": "market",
+        "threshold": 65.0,
+        "state": "유사 기준 미충족",
+        "matched": false,
+        "score": 63.72219332933321,
+        "counter_score": 63.03939466768034,
+        "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+        "reference": {
+          "case_id": "event-0506fd65e8200c618908",
+          "asset_id": "aria-ai",
+          "symbol": "ARIA",
+          "source": "Gate",
+          "pair": "ARIA_USDT",
+          "peak_time": 1780189200,
+          "phase_cutoff": 1780146000,
+          "historical_hours_before_peak": 12,
+          "known_at": 1780362000,
+          "rise_pct": 60.058541777541244,
+          "fall_pct": -34.879467996674975
+        }
+      }
+    },
+    {
+      "id": "kava",
+      "name": "Kava",
+      "symbol": "KAVA",
+      "contracts": {
+        "56": "0x9bafc8d4b487cebff201721702507a3e2c67ad79"
+      },
+      "market_cap_usd": 31402621,
+      "weekly_change_pct": -58.0157,
+      "price_usd": 0.02900006,
+      "market_updated": 1795134714.0,
+      "volume_24h_usd": 7076500,
+      "weekly_volatile": true,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/kava",
+      "venues": [
+        {
+          "venue": "Binance",
+          "base": "KAVA",
+          "quote": "USDT",
+          "volume_usd": 2605347,
+          "observed_trade_at": "2026-11-20T01:29:56+00:00",
+          "url": "https://www.binance.com/en/trade/KAVA_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Gate",
+          "base": "KAVA",
+          "quote": "USDT",
+          "volume_usd": 224317,
+          "observed_trade_at": "2026-11-20T01:29:57+00:00",
+          "url": "https://www.gate.com/trade/KAVA_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Bybit",
+          "base": "KAVA",
+          "quote": "USDT",
+          "volume_usd": 72209,
+          "observed_trade_at": "2026-11-20T01:29:18+00:00",
+          "url": "https://www.bybit.com/trade/spot/KAVA/USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "MEXC",
+          "base": "KAVA",
+          "quote": "USDT",
+          "volume_usd": 63508,
+          "observed_trade_at": "2026-11-20T01:29:55+00:00",
+          "url": "https://www.mexc.com/exchange/KAVA_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "KuCoin",
+          "base": "KAVA",
+          "quote": "USDT",
+          "volume_usd": 38337,
+          "observed_trade_at": "2026-11-20T01:29:19+00:00",
+          "url": "https://www.kucoin.com/trade/KAVA-USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "WEEX",
+          "base": "KAVA",
+          "quote": "USDT",
+          "volume_usd": 22126,
+          "observed_trade_at": "2026-11-20T01:29:18+00:00",
+          "url": "https://www.weex.com/spot/KAVA-USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "Binance",
+      "eligible": true,
+      "active": true,
+      "collecting_slot": false,
+      "discovered_at": 1795139923.6241016,
+      "as_of": 1795139944.3473105,
+      "stale": false,
+      "status": "정상",
+      "feature": {
+        "time": 1795136400,
+        "values": {
+          "price_return_1h_pct": -0.27681660899654403,
+          "price_return_4h_pct": 0.4181184668989424,
+          "volume_ratio_4h": 0.37097282656089986,
+          "distance_vwap_pct": -2.3486399307298678,
+          "oi_change_4h_pct": -1.4308563191490764,
+          "oi_rebound_24h_pct": 0.0,
+          "funding_8h_bps": -13.9193,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 0.029513157809124415,
+        "twap_close_24h": 0.029185416666666665,
+        "latest_oi": {
+          "time": 1795136400.0,
+          "value": 33820788.3
+        },
+        "latest_funding": {
+          "time": 1795132800.0,
+          "rate": -0.00139193,
+          "interval_hours": 8.0
+        }
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [],
+      "pattern": {
+        "profile": "market_derivatives",
+        "threshold": 65.0,
+        "state": "유사 기준 미충족",
+        "matched": false,
+        "score": 61.337899302075904,
+        "counter_score": 69.17336458152575,
+        "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+        "reference": {
+          "case_id": "event-da4aa3a1d078eabb61c4",
+          "asset_id": "aria-ai",
+          "symbol": "ARIA",
+          "source": "Gate",
+          "pair": "ARIA_USDT",
+          "peak_time": 1792350000,
+          "phase_cutoff": 1792292400,
+          "historical_hours_before_peak": 16,
+          "known_at": 1792522800,
+          "rise_pct": 64.29849220546895,
+          "fall_pct": -37.595271426349356
+        }
+      }
+    },
+    {
+      "id": "global-dollar",
+      "name": "Global Dollar",
+      "symbol": "USDG",
+      "contracts": {
+        "1": "0xe343167631d89b6ffc58b88d6b7fb0228795491d"
+      },
+      "market_cap_usd": 2642568268,
+      "weekly_change_pct": -0.0041,
+      "price_usd": 0.999873,
+      "market_updated": 1795134714.0,
+      "volume_24h_usd": 635024011,
+      "weekly_volatile": false,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/global-dollar",
+      "venues": [
+        {
+          "venue": "OKX",
+          "base": "USDG",
+          "quote": "USDT",
+          "volume_usd": 7691887,
+          "observed_trade_at": "2026-11-20T01:56:58+00:00",
+          "url": "https://www.okx.com/trade-spot/usdg-usdt",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "OKX",
+      "eligible": true,
+      "active": true,
+      "collecting_slot": false,
+      "discovered_at": 1795139923.6241016,
+      "as_of": 1795139972.0955384,
+      "stale": false,
+      "status": "정상",
+      "feature": {
+        "time": 1795136400,
+        "values": {
+          "price_return_1h_pct": -0.009988014382744659,
+          "price_return_4h_pct": 0.0,
+          "volume_ratio_4h": 0.23458394545545289,
+          "distance_vwap_pct": 0.0033702045206362996,
+          "oi_change_4h_pct": null,
+          "oi_rebound_24h_pct": null,
+          "funding_8h_bps": null,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 1.001066262019583,
+        "twap_close_24h": 1.0010625,
+        "latest_oi": null,
+        "latest_funding": null
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [
+        {
+          "source": "Bybit",
+          "code": "NO_MATCHING_LINEAR_PERPETUAL"
+        }
+      ],
+      "pattern": {
+        "profile": "market",
+        "threshold": 65.0,
+        "state": "유사 기준 미충족",
+        "matched": false,
+        "score": 60.252753967921294,
+        "counter_score": 71.06752418197007,
+        "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+        "reference": {
+          "case_id": "event-fac0f78e8dc26d609a93",
+          "asset_id": "pieverse",
+          "symbol": "PIEVERSE",
+          "source": "Gate",
+          "pair": "PIEVERSE_USDT",
+          "peak_time": 1785052800,
+          "phase_cutoff": 1785024000,
+          "historical_hours_before_peak": 8,
+          "known_at": 1785225600,
+          "rise_pct": 53.98216241589735,
+          "fall_pct": -34.742404227212674
+        }
+      }
+    },
+    {
+      "id": "gang",
+      "name": "Gang",
+      "symbol": "GANG",
+      "contracts": {
+        "56": "0x0c6302401aa5325c2e36f170f52c00b1d220b405"
+      },
+      "market_cap_usd": 1677299,
+      "weekly_change_pct": -56.2694,
+      "price_usd": 0.00167841,
+      "market_updated": 1795134766.0,
+      "volume_24h_usd": 662423,
+      "weekly_volatile": true,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/gang",
+      "venues": [
+        {
+          "venue": "MEXC",
+          "base": "GANG",
+          "quote": "USDT",
+          "volume_usd": 67947,
+          "observed_trade_at": "2026-11-20T01:30:48+00:00",
+          "url": "https://www.mexc.com/exchange/GANG_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "MEXC",
+      "eligible": true,
+      "active": true,
+      "collecting_slot": false,
+      "discovered_at": 1795139923.6241016,
+      "as_of": 1795139948.3011749,
+      "stale": false,
+      "status": "정상",
+      "feature": {
+        "time": 1795136400,
+        "values": {
+          "price_return_1h_pct": -0.6296508299942882,
+          "price_return_4h_pct": -7.5612353567625075,
+          "volume_ratio_4h": 1.1803174392485163,
+          "distance_vwap_pct": -18.397666929814772,
+          "oi_change_4h_pct": null,
+          "oi_rebound_24h_pct": null,
+          "funding_8h_bps": null,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 0.002127390155017855,
+        "twap_close_24h": 0.0021759166666666667,
+        "latest_oi": null,
+        "latest_funding": null
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [
+        {
+          "source": "Bybit",
+          "code": "NO_MATCHING_LINEAR_PERPETUAL"
+        }
+      ],
+      "pattern": {
+        "profile": "market",
+        "threshold": 65.0,
+        "state": "유사 기준 미충족",
+        "matched": false,
+        "score": 59.994358925733636,
+        "counter_score": 70.85916805432683,
+        "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+        "reference": {
+          "case_id": "event-2a978cbd0d40bcc82bde",
+          "asset_id": "akedo",
+          "symbol": "AKE",
+          "source": "Gate",
+          "pair": "AKE_USDT",
+          "peak_time": 1785632400,
+          "phase_cutoff": 1785574800,
+          "historical_hours_before_peak": 16,
+          "known_at": 1785805200,
+          "rise_pct": 64.8442798268037,
+          "fall_pct": -37.83031108579385
+        }
+      }
+    },
+    {
+      "id": "gstock",
+      "name": "Gstock",
+      "symbol": "GSTOCK",
+      "contracts": {
+        "56": "0xcafdbce93477261db8250e42bdae6e66733f9e20"
+      },
+      "market_cap_usd": 1710500,
+      "weekly_change_pct": -56.7771,
+      "price_usd": 0.00173104,
+      "market_updated": 1795134766.0,
+      "volume_24h_usd": 1169545,
+      "weekly_volatile": true,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/gstock",
+      "venues": [
+        {
+          "venue": "MEXC",
+          "base": "GSTOCK",
+          "quote": "USDT",
+          "volume_usd": 51888,
+          "observed_trade_at": "2026-11-20T01:30:48+00:00",
+          "url": "https://www.mexc.com/exchange/GSTOCK_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "MEXC",
+      "eligible": true,
+      "active": true,
+      "collecting_slot": false,
+      "discovered_at": 1795139923.6241016,
+      "as_of": 1795139945.2648892,
+      "stale": false,
+      "status": "정상",
+      "feature": {
+        "time": 1795136400,
+        "values": {
+          "price_return_1h_pct": -0.22688598979013763,
+          "price_return_4h_pct": -1.290684624017957,
+          "volume_ratio_4h": 1.045441020874123,
+          "distance_vwap_pct": -14.05843151820515,
+          "oi_change_4h_pct": null,
+          "oi_rebound_24h_pct": null,
+          "funding_8h_bps": null,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 0.0020467394662137357,
+        "twap_close_24h": 0.0020517083333333333,
+        "latest_oi": null,
+        "latest_funding": null
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [
+        {
+          "source": "Bybit",
+          "code": "NO_MATCHING_LINEAR_PERPETUAL"
+        }
+      ],
+      "pattern": {
+        "profile": "market",
+        "threshold": 65.0,
+        "state": "유사 기준 미충족",
+        "matched": false,
+        "score": 54.77433617192947,
+        "counter_score": 64.7339524427004,
+        "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+        "reference": {
+          "case_id": "event-9233d305321c6078e6f4",
+          "asset_id": "jagent",
+          "symbol": "JAGENT",
+          "source": "MEXC",
+          "pair": "JAGENTUSDT",
+          "peak_time": 1793934000,
+          "phase_cutoff": 1793905200,
+          "historical_hours_before_peak": 8,
+          "known_at": 1794106800,
+          "rise_pct": 53.29260013577732,
+          "fall_pct": -34.76527900797165
+        }
+      }
+    },
+    {
+      "id": "depinsim",
+      "name": "Depinsim",
+      "symbol": "ESIM",
+      "contracts": {
+        "56": "0x7765a659c5b0cfbfd9fbc2ef2298b75a598f2d2d"
+      },
+      "market_cap_usd": 3461906,
+      "weekly_change_pct": -69.8123,
+      "price_usd": 0.02573908,
+      "market_updated": 1795134766.0,
+      "volume_24h_usd": 351264,
+      "weekly_volatile": true,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/depinsim",
+      "venues": [
+        {
+          "venue": "KuCoin",
+          "base": "ESIM",
+          "quote": "USDT",
+          "volume_usd": 164913,
+          "observed_trade_at": "2026-11-20T00:31:41+00:00",
+          "url": "https://www.kucoin.com/trade/ESIM-USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "KuCoin",
+      "eligible": true,
+      "active": true,
+      "collecting_slot": true,
+      "discovered_at": 1795139923.6241016,
+      "as_of": 1795140716.6852765,
+      "stale": false,
+      "status": "정상",
+      "feature": {
+        "time": 1795140000,
+        "values": {
+          "price_return_1h_pct": -0.6692913385826782,
+          "price_return_4h_pct": -13.298969072164956,
+          "volume_ratio_4h": 1.0314638964760348,
+          "distance_vwap_pct": 13.260166191139945,
+          "oi_change_4h_pct": null,
+          "oi_rebound_24h_pct": null,
+          "funding_8h_bps": null,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 0.022276146017145504,
+        "twap_close_24h": 0.02148375,
+        "latest_oi": null,
+        "latest_funding": null
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [
+        {
+          "source": "Bybit",
+          "code": "NO_MATCHING_LINEAR_PERPETUAL"
+        }
+      ],
+      "pattern": {
+        "profile": "market",
+        "threshold": 65.0,
+        "state": "유사 기준 미충족",
+        "matched": false,
+        "score": 52.937625442561455,
+        "counter_score": 44.89996646320129,
+        "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+        "reference": {
+          "case_id": "event-d97a2c375190cafdaa92",
+          "asset_id": "gang",
+          "symbol": "GANG",
+          "source": "MEXC",
+          "pair": "GANGUSDT",
+          "peak_time": 1794236400,
+          "phase_cutoff": 1794222000,
+          "historical_hours_before_peak": 4,
+          "known_at": 1794409200,
+          "rise_pct": 56.60919540229885,
+          "fall_pct": -34.816513761467895
+        }
+      }
+    },
+    {
+      "id": "momentum-3",
+      "name": "Momentum",
+      "symbol": "MMT",
+      "contracts": {
+        "56": "0xac246674dd88dd08f9c6dd0ab5e2115988bff34a"
+      },
+      "market_cap_usd": 54233592,
+      "weekly_change_pct": 127.7528,
+      "price_usd": 0.265727,
+      "market_updated": 1795134714.0,
+      "volume_24h_usd": 201484241,
+      "weekly_volatile": true,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/momentum-3",
+      "venues": [
+        {
+          "venue": "Binance",
+          "base": "MMT",
+          "quote": "USDT",
+          "volume_usd": 59814052,
+          "observed_trade_at": "2026-11-20T00:30:44+00:00",
+          "url": "https://www.binance.com/en/trade/MMT_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "OKX",
+          "base": "MMT",
+          "quote": "USDT",
+          "volume_usd": 17684679,
+          "observed_trade_at": "2026-11-20T00:30:46+00:00",
+          "url": "https://www.okx.com/trade-spot/mmt-usdt",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Gate",
+          "base": "MMT",
+          "quote": "USDT",
+          "volume_usd": 9283990,
+          "observed_trade_at": "2026-11-20T00:30:46+00:00",
+          "url": "https://www.gate.com/trade/MMT_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "KuCoin",
+          "base": "MMT",
+          "quote": "USDT",
+          "volume_usd": 5065046,
+          "observed_trade_at": "2026-11-20T00:30:44+00:00",
+          "url": "https://www.kucoin.com/trade/MMT-USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Bybit",
+          "base": "MMT",
+          "quote": "USDT",
+          "volume_usd": 4811938,
+          "observed_trade_at": "2026-11-20T00:30:45+00:00",
+          "url": "https://www.bybit.com/trade/spot/MMT/USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "MEXC",
+          "base": "MMT",
+          "quote": "USDT",
+          "volume_usd": 199486,
+          "observed_trade_at": "2026-11-20T00:30:47+00:00",
+          "url": "https://www.mexc.com/exchange/MMT_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "Binance",
+      "eligible": true,
+      "active": true,
+      "collecting_slot": false,
+      "discovered_at": 1795139923.6241016,
+      "as_of": 1795140006.5238318,
+      "stale": false,
+      "status": "관찰 필요",
+      "feature": {
+        "time": 1795140000,
+        "values": {
+          "price_return_1h_pct": -1.726726726726746,
+          "price_return_4h_pct": -4.312865497076035,
+          "volume_ratio_4h": 0.40342184514527324,
+          "distance_vwap_pct": 4.077263064436387,
+          "oi_change_4h_pct": null,
+          "oi_rebound_24h_pct": 3.6462155849814604,
+          "funding_8h_bps": 0.7346,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 0.2515438937300976,
+        "twap_close_24h": 0.24034583333333334,
+        "latest_oi": {
+          "time": 1795136400.0,
+          "value": 14191415.0
+        },
+        "latest_funding": {
+          "time": 1795132800.0,
+          "rate": 3.673e-05,
+          "interval_hours": 4.0
+        }
+      },
+      "event_count": 1,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [],
+      "pattern": {
+        "profile": "market",
+        "threshold": 65.0,
+        "state": "유사 기준 미충족",
+        "matched": false,
+        "score": 49.474739677738455,
+        "counter_score": 45.5511520433406,
+        "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+        "reference": {
+          "case_id": "event-78e05aa616d6f299e0ff",
+          "asset_id": "siren-2",
+          "symbol": "SIREN",
+          "source": "MEXC",
+          "pair": "SIRENUSDT",
+          "peak_time": 1792137600,
+          "phase_cutoff": 1792108800,
+          "historical_hours_before_peak": 8,
+          "known_at": 1792310400,
+          "rise_pct": 163.01123595505624,
+          "fall_pct": -39.71291866028709
+        }
+      }
+    },
+    {
+      "id": "persistence",
+      "name": "Persistence One",
+      "symbol": "XPRT",
+      "contracts": {
+        "1": "0xd454b59f16d42667be2fa55292d16647e27f40c4"
+      },
+      "market_cap_usd": 1611986,
+      "weekly_change_pct": 130.0278,
+      "price_usd": 0.00582493,
+      "market_updated": 1795078315.0,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/persistence",
+      "venues": [
+        {
+          "venue": "KuCoin",
+          "base": "XPRT",
+          "quote": "USDT",
+          "volume_usd": 12309.28,
+          "url": "https://www.kucoin.com/trade/XPRT-USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "KuCoin",
+      "eligible": false,
+      "discovered_at": 1795078399.5127923,
+      "active": false,
+      "collecting_slot": false,
+      "as_of": 1795078604.104924,
+      "stale": true,
+      "status": "판정 불가",
+      "feature": {
+        "time": 1795075200,
+        "values": {
+          "price_return_1h_pct": -1.1244339670640868,
+          "price_return_4h_pct": -3.9870884866850087,
+          "volume_ratio_4h": 0.010335489594484762,
+          "distance_vwap_pct": -3.8299311699611205,
+          "oi_change_4h_pct": null,
+          "oi_rebound_24h_pct": null,
+          "funding_8h_bps": null,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 0.006062177214725035,
+        "twap_close_24h": 0.006168341666666667,
+        "latest_oi": null,
+        "latest_funding": null
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [
+        {
+          "source": "Bybit",
+          "code": "NO_MATCHING_LINEAR_PERPETUAL"
+        }
+      ],
+      "pattern": {
+        "state": "판정 불가",
+        "matched": false,
+        "score": null,
+        "reason": "현재 시계열이 오래되어 과거 관측과 현재 상태를 섞지 않습니다."
+      }
+    },
+    {
+      "id": "czr-token",
+      "name": "CZR Token",
+      "symbol": "CZR",
+      "contracts": {
+        "1": "0xfed863b6a995be69c2bbc5089bcda5414793ce24"
+      },
+      "market_cap_usd": 1145875,
+      "weekly_change_pct": 111.0517,
+      "price_usd": 0.01228294,
+      "market_updated": 1795078369.0,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/czr-token",
+      "venues": [
+        {
+          "venue": "WEEX",
+          "base": "CZR",
+          "quote": "USDT",
+          "volume_usd": 143442,
+          "url": "https://www.weex.com/spot/CZR-USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "WEEX",
+      "eligible": false,
+      "discovered_at": 1795078399.5127923,
+      "active": false,
+      "collecting_slot": false,
+      "as_of": 1795078605.7663653,
+      "stale": true,
+      "status": "판정 불가",
+      "feature": {
+        "time": 1795075200,
+        "values": {
+          "price_return_1h_pct": -0.008070373658297658,
+          "price_return_4h_pct": 3.2586048837403236,
+          "volume_ratio_4h": 0.7608818808870128,
+          "distance_vwap_pct": 2.587309449358677,
+          "oi_change_4h_pct": null,
+          "oi_rebound_24h_pct": null,
+          "funding_8h_bps": null,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 0.012077517254818164,
+        "twap_close_24h": 0.012227708333333333,
+        "latest_oi": null,
+        "latest_funding": null
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [
+        {
+          "source": "Bybit",
+          "code": "NO_MATCHING_LINEAR_PERPETUAL"
+        }
+      ],
+      "pattern": {
+        "state": "판정 불가",
+        "matched": false,
+        "score": null,
+        "reason": "현재 시계열이 오래되어 과거 관측과 현재 상태를 섞지 않습니다."
+      }
+    },
+    {
+      "id": "kyo",
+      "name": "Kyo",
+      "symbol": "KYO",
+      "contracts": {
+        "1": "0xb8f28c60dd8240141185a192fa4156a23e189305"
+      },
+      "market_cap_usd": 1913858,
+      "weekly_change_pct": -81.8486,
+      "price_usd": 0.01170051,
+      "market_updated": 1795078315.0,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/kyo",
+      "venues": [
+        {
+          "venue": "KuCoin",
+          "base": "KYO",
+          "quote": "USDT",
+          "volume_usd": 11326.12,
+          "url": "https://www.kucoin.com/trade/KYO-USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "Gate",
+          "base": "KYO",
+          "quote": "USDT",
+          "volume_usd": 3952.6,
+          "url": "https://www.gate.com/trade/KYO_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "KuCoin",
+      "eligible": false,
+      "discovered_at": 1795078399.5127923,
+      "active": false,
+      "collecting_slot": false,
+      "as_of": 1795078608.1203742,
+      "stale": true,
+      "status": "판정 불가",
+      "feature": {
+        "time": 1795075200,
+        "values": {
+          "price_return_1h_pct": 1.2048192771084265,
+          "price_return_4h_pct": -0.6369426751592466,
+          "volume_ratio_4h": 0.0008100948172120775,
+          "distance_vwap_pct": -8.908381761107476,
+          "oi_change_4h_pct": null,
+          "oi_rebound_24h_pct": null,
+          "funding_8h_bps": null,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 0.011987930625364157,
+        "twap_close_24h": 0.01101125,
+        "latest_oi": null,
+        "latest_funding": null
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [
+        {
+          "source": "Bybit",
+          "code": "NO_MATCHING_LINEAR_PERPETUAL"
+        }
+      ],
+      "pattern": {
+        "state": "판정 불가",
+        "matched": false,
+        "score": null,
+        "reason": "현재 시계열이 오래되어 과거 관측과 현재 상태를 섞지 않습니다."
+      }
+    },
+    {
+      "id": "okzoo",
+      "name": "OKZOO",
+      "symbol": "AIOT",
+      "contracts": {
+        "56": "0x55ad16bd573b3365f43a9daeb0cc66a73821b4a5"
+      },
+      "market_cap_usd": 42573032,
+      "weekly_change_pct": -50.222,
+      "price_usd": 0.081053,
+      "market_updated": 1795077598.0,
+      "identity_source": "CoinGecko platforms + markets",
+      "url": "https://www.coingecko.com/en/coins/okzoo",
+      "venues": [
+        {
+          "venue": "Gate",
+          "base": "AIOT",
+          "quote": "USDT",
+          "volume_usd": 228152,
+          "url": "https://www.gate.com/trade/AIOT_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "MEXC",
+          "base": "AIOT",
+          "quote": "USDT",
+          "volume_usd": 60575,
+          "url": "https://www.mexc.com/exchange/AIOT_USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        },
+        {
+          "venue": "WEEX",
+          "base": "AIOT",
+          "quote": "USDT",
+          "volume_usd": 9326.29,
+          "url": "https://www.weex.com/spot/AIOT-USDT",
+          "identity": "CoinGecko asset-specific ticker; exact base symbol; exchange active-market check"
+        }
+      ],
+      "verified_venue": "Gate",
+      "eligible": false,
+      "discovered_at": 1795077657.1859593,
+      "active": false,
+      "collecting_slot": false,
+      "as_of": 1795078253.3903565,
+      "stale": true,
+      "status": "판정 불가",
+      "feature": {
+        "time": 1795075200,
+        "values": {
+          "price_return_1h_pct": 0.281414413312131,
+          "price_return_4h_pct": -0.24342745861731796,
+          "volume_ratio_4h": 1.231504402204588,
+          "distance_vwap_pct": -0.4909050244672364,
+          "oi_change_4h_pct": null,
+          "oi_rebound_24h_pct": null,
+          "funding_8h_bps": null,
+          "short_liquidation_1h_usdt": null
+        },
+        "vwap_24h": 0.08236433063746815,
+        "twap_close_24h": 0.08239458333333334,
+        "latest_oi": null,
+        "latest_funding": null
+      },
+      "event_count": 0,
+      "current_match_count": 0,
+      "onchain_count": 0,
+      "source_errors": [
+        {
+          "source": "Bybit",
+          "code": "NO_MATCHING_LINEAR_PERPETUAL"
+        }
+      ],
+      "pattern": {
+        "state": "판정 불가",
+        "matched": false,
+        "score": null,
+        "reason": "현재 시계열이 오래되어 과거 관측과 현재 상태를 섞지 않습니다."
+      }
+    }
+  ],
+  "control": {
+    "discovery": {
+      "as_of": 1795139923.6241016,
+      "scanned": 3000,
+      "pages": 12,
+      "errors": [],
+      "screening_scope": "시총 USD 1M 이상·24h 제공자 거래량 USD 100k 이상·ETH/BSC 매핑. 최근 변동폭과 거래량 상위 혼합 최대 30개. 이미 +100%가 된 종목만 기다리지 않고 6개씩 순환 확인합니다.",
+      "scope": "CoinGecko 시총 순 조회 페이지 범위. 시총 USD 1M 이상, 7일 +100% 이상 또는 -50% 이하, Ethereum/BSC 주소 매핑. 시총은 자산 전체 값입니다."
+    },
+    "eligible_count": 19,
+    "screening_count": 30,
+    "scan_cursor": 10,
+    "inspected_candidates": 5,
+    "selected_count": 4,
+    "errors": [],
+    "finished_at": 1795140716.7853456,
+    "progress": "GSTOCK 현물·선물 이력 확인 중 · 확보 1/6",
+    "error": null,
+    "id": 1,
+    "enabled": true,
+    "next_due": 0.0,
+    "lease_until": 1795141598.4328725,
+    "collecting": true
+  }
+}

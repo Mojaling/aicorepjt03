@@ -2,7 +2,7 @@
 import math
 import re
 import time
-from datetime import datetime
+from datetime import datetime,timezone
 from threading import Lock
 from functools import wraps
 
@@ -103,10 +103,10 @@ class MarketProviders:
     @validated("CoinGecko")
     def discover(self,progress=lambda value:None):
         cached=self.g.store.cache("detector:discovery",self.g.settings.detector_discovery_hours*3600)
-        if cached and not cached.get("errors"):return cached
+        if cached and not cached.get("errors") and 'screening_assets' in cached:return cached
         platforms=self.g.get("CoinGecko","https://api.coingecko.com/api/v3/coins/list",{"include_platform":"true"},ttl=86400)
         mapping={row["id"]:{str(cid):address.lower() for name,address in (row.get("platforms") or {}).items() if (cid:=CHAINS.get(name)) and isinstance(address,str) and ADDRESS.fullmatch(address)} for row in platforms}
-        found=[];scanned=0;pages=0;errors=[]
+        found=[];screening=[];scanned=0;pages=0;errors=[]
         for page in range(1,self.g.settings.detector_market_pages+1):
             progress(f"시총 순 후보 탐색 {page}/{self.g.settings.detector_market_pages} 페이지")
             try:rows=self.g.get("CoinGecko","https://api.coingecko.com/api/v3/coins/markets",{"vs_currency":"usd","order":"market_cap_desc","per_page":250,"page":page,"sparkline":"false","price_change_percentage":"7d"},ttl=6*3600)
@@ -116,17 +116,31 @@ class MarketProviders:
             for row in rows:
                 cap=row.get("market_cap");weekly=row.get("price_change_percentage_7d_in_currency")
                 contracts=mapping.get(row.get("id"),{})
+                base_eligible=False
                 try:
                     updated=datetime.fromisoformat(row["last_updated"].replace("Z","+00:00")).timestamp()
-                    eligible=contracts and numeric(cap)>=1e6 and (numeric(weekly)>=100 or numeric(weekly)<=-50) and 0<=time.time()-updated<=86400
-                except (TypeError,ValueError,KeyError):eligible=False
+                    base_eligible=contracts and numeric(cap)>=1e6 and 0<=time.time()-updated<=86400
+                    eligible=base_eligible and weekly is not None and (numeric(weekly)>=100 or numeric(weekly)<=-50)
+                except (TypeError,ValueError,KeyError):eligible=False;base_eligible=False
                 if eligible:
                     found.append({"id":row["id"],"name":row["name"],"symbol":str(row["symbol"]).upper(),"contracts":contracts,
                                   "market_cap_usd":cap,"weekly_change_pct":weekly,"price_usd":row.get("current_price"),"market_updated":updated,
                                   "identity_source":"CoinGecko platforms + markets","url":"https://www.coingecko.com/en/coins/"+row["id"]})
+                if base_eligible and (row.get('total_volume') or 0)>=100000:
+                    screening.append({'id':row['id'],'name':row['name'],'symbol':str(row['symbol']).upper(),'contracts':contracts,'market_cap_usd':cap,
+                                      'weekly_change_pct':weekly,'price_usd':row.get('current_price'),'market_updated':updated,'volume_24h_usd':row['total_volume'],
+                                      'weekly_volatile':bool(eligible),'identity_source':'CoinGecko platforms + markets','url':'https://www.coingecko.com/en/coins/'+row['id']})
             if not rows or (rows[-1].get("market_cap") is not None and rows[-1]["market_cap"]<1e6):break
         found=list({r["id"]:r for r in sorted(found,key=lambda r:r["market_updated"])}.values())
+        count=self.g.settings.pattern_universe_size
+        diverse=sorted(screening,key=lambda r:abs(r.get('weekly_change_pct') or 0),reverse=True)[:count//2]
+        diverse+=sorted(screening,key=lambda r:r['volume_24h_usd'],reverse=True)
+        chosen=[];seen=set()
+        for item in diverse:
+            if item['id'] not in seen:chosen.append(item);seen.add(item['id'])
+        diverse=chosen[:count]
         result={"as_of":time.time(),"assets":sorted(found,key=lambda r:abs(r["weekly_change_pct"]),reverse=True),"scanned":scanned,"pages":pages,"errors":errors,
+                'screening_assets':diverse,'screening_scope':'시총 USD 1M 이상·24h 제공자 거래량 USD 100k 이상·ETH/BSC 매핑. 최근 변동폭과 거래량 상위 혼합 최대 30개. 이미 +100%가 된 종목만 기다리지 않고 6개씩 순환 확인합니다.',
                 "scope":"CoinGecko 시총 순 조회 페이지 범위. 시총 USD 1M 이상, 7일 +100% 이상 또는 -50% 이하, Ethereum/BSC 주소 매핑. 시총은 자산 전체 값입니다."}
         if not errors:self.g.store.put_cache("detector:discovery",result)
         return result
@@ -146,7 +160,7 @@ class MarketProviders:
         return result
 
     @validated("CEX spot")
-    def candles(self,venue):
+    def candles(self,venue,*,start=None,end=None,limit=200):
         name,base=venue["venue"],venue["base"]
         symbol=base+"USDT";now=time.time();kind="standard"
         if name=="Gate":
@@ -182,10 +196,21 @@ class MarketProviders:
             if not any(r.get("symbol")==symbol and r.get("baseCurrency")==base and r.get("enableTrading") for r in meta.get("data",[])):raise SourceError(name,"INACTIVE_OR_WRONG_MARKET")
             url="https://api.kucoin.com/api/v1/market/candles";params={"symbol":symbol,"type":"1hour","startAt":int(now)-200*3600,"endAt":int(now)};kind="kucoin"
         else:raise SourceError(name,"NO_DOCUMENTED_ADAPTER")
-        body=self.g.get(name,url,params,ttl=180)
+        historical=start is not None and end is not None
+        if historical:
+            if not 0<=start<end<=now or end-start>1000*3600:raise SourceError(name,'INVALID_HISTORY_WINDOW')
+            if kind=='gate':params={'currency_pair':symbol,'interval':'1h','from':int(start),'to':int(end)-1}
+            elif kind=='bybit':params.update(start=int(start*1000),end=int(end*1000)-1,limit=min(1000,limit))
+            elif kind=='kucoin':params.update(startAt=int(start),endAt=int(end)-1)
+            elif kind=='upbit':params.update(to=datetime.fromtimestamp(end,timezone.utc).isoformat(),count=200)
+            elif kind=='okx':
+                url='https://www.okx.com/api/v5/market/history-candles';params.update(after=str(int(end*1000)),before=str(int(start*1000)-1),limit=100)
+            else:params.update(startTime=int(start*1000),endTime=int(end*1000)-1,limit=min(100 if name=='WEEX' else 1000,limit))
+        body=self.g.get(name,url,params,ttl=86400 if historical else 180)
         try:
             rows=body.get("result",{}).get("list",[]) if kind=="bybit" else body.get("data",[]) if kind in ("kucoin","okx") else body
             bars=normalize_candles(rows,kind,now)
+            if historical:bars=[r for r in bars if start<=r['time'] and r['time']+3600<=end]
         except (KeyError,TypeError,ValueError,IndexError):raise SourceError(name,"INVALID_CANDLES") from None
         if not bars:raise SourceError(name,"NO_CLOSED_CANDLES")
         gaps=sum((b["time"]-a["time"])//3600-1 for a,b in zip(bars,bars[1:]))
@@ -193,7 +218,7 @@ class MarketProviders:
                 "scope":"단일 거래소 현물. 시간당 실제 quote/base 거래량으로 VWAP를 계산하며 종가 시간 평균은 TWAP 근사입니다. USDT 가격은 USD와 구분합니다."}
 
     @validated("Bybit")
-    def derivatives(self,asset):
+    def derivatives(self,asset,*,start=None,end=None):
         symbol=asset["symbol"]+"USDT"
         meta=self.g.get("Bybit","https://api.bybit.com/v5/market/instruments-info",{"category":"linear","symbol":symbol},ttl=86400)
         items=meta.get("result",{}).get("list",[])
@@ -201,17 +226,35 @@ class MarketProviders:
         if not instrument:raise SourceError("Bybit","NO_MATCHING_LINEAR_PERPETUAL")
         points=[];payments=[];errors=[];basis=None
         try:
-            oi=self.g.get("Bybit","https://api.bybit.com/v5/market/open-interest",{"category":"linear","symbol":symbol,"intervalTime":"1h","limit":200},ttl=180)
-            if oi.get("retCode")!=0:raise ValueError("OI provider error")
-            raw=oi["result"]["list"];basis="singleOpenInterest" if raw and all(r.get("singleOpenInterest") is not None for r in raw) else "openInterest"
+            raw=[];cursor=None;seen=set();historical=start is not None and end is not None
+            for _ in range(9 if historical else 1):
+                params={"category":"linear","symbol":symbol,"intervalTime":"1h","limit":200}
+                if historical:params.update(startTime=int(start*1000),endTime=int(end*1000))
+                if cursor:params['cursor']=cursor
+                oi=self.g.get("Bybit","https://api.bybit.com/v5/market/open-interest",params,ttl=86400 if historical else 180)
+                if oi.get("retCode")!=0:raise ValueError("OI provider error")
+                raw.extend(oi['result']['list']);cursor=oi['result'].get('nextPageCursor')
+                if not cursor:break
+                if cursor in seen:raise ValueError('repeated OI page')
+                seen.add(cursor)
+            basis="singleOpenInterest" if raw and all(r.get("singleOpenInterest") is not None for r in raw) else "openInterest"
             points=sorted([{"time":int(r["timestamp"])/1000,"value":numeric(r[basis])} for r in raw],key=lambda r:r["time"])
             if len({p['time'] for p in points})!=len(points) or any(p["value"]<0 or p['time']>time.time()+2 for p in points):raise ValueError("invalid OI series")
         except (SourceError,KeyError,TypeError,ValueError,AttributeError):
             points=[];errors.append({'source':'Bybit OI','code':'OI_UNAVAILABLE'})
         try:
-            funding=self.g.get("Bybit","https://api.bybit.com/v5/market/funding/history",{"category":"linear","symbol":symbol,"limit":200},ttl=180)
-            if funding.get("retCode")!=0:raise ValueError("funding provider error")
-            payments=sorted([{"time":int(r["fundingRateTimestamp"])/1000,"rate":numeric(r["fundingRate"]),"interval_hours":None} for r in funding["result"]["list"]],key=lambda r:r["time"])
+            raw=[];until=end;historical=start is not None and end is not None
+            for _ in range(9 if historical else 1):
+                params={"category":"linear","symbol":symbol,"limit":200}
+                if historical:params.update(startTime=int(start*1000),endTime=int(until*1000))
+                funding=self.g.get("Bybit","https://api.bybit.com/v5/market/funding/history",params,ttl=86400 if historical else 180)
+                if funding.get("retCode")!=0:raise ValueError("funding provider error")
+                page=funding['result']['list'];raw.extend(page)
+                if not historical or len(page)<200:break
+                earliest=min(int(r['fundingRateTimestamp'])/1000 for r in page)
+                if earliest<=start or earliest>=until:break
+                until=earliest-.001
+            payments=sorted([{"time":int(r["fundingRateTimestamp"])/1000,"rate":numeric(r["fundingRate"]),"interval_hours":None} for r in raw],key=lambda r:r["time"])
             if len({p['time'] for p in payments})!=len(payments) or any(p['time']>time.time()+2 for p in payments):raise ValueError("invalid funding series")
             for i in range(3,len(payments)):
                 gaps=[payments[j]["time"]-payments[j-1]["time"] for j in range(i-2,i+1)]

@@ -1,0 +1,238 @@
+{
+  "checked_at": 1795138798.0983286,
+  "requested_days": 180,
+  "assets": [
+    {
+      "asset": "chainlink",
+      "source": "Bybit",
+      "hours": 4320,
+      "oi": 1800,
+      "funding": 540,
+      "sha256": "d8a7c1a24594dd8dcb9b952b2a5bf41ef176b2f1d233623815a83a8e75e08540"
+    },
+    {
+      "asset": "uniswap",
+      "source": "Binance",
+      "hours": 4320,
+      "oi": 1800,
+      "funding": 540,
+      "sha256": "93834717eb13aae7a676ac3af9d4d36e259b2a7f09932a8d0a4b4687165ad762"
+    },
+    {
+      "asset": "aave",
+      "source": "Bybit",
+      "hours": 4320,
+      "oi": 1800,
+      "funding": 540,
+      "sha256": "b15d24cedff57d8ef17d2446f7724c7de86b2253a8e51152e50f455fc959df64"
+    },
+    {
+      "asset": "pepe",
+      "source": "Binance",
+      "hours": 4320,
+      "oi": 0,
+      "funding": 0,
+      "sha256": "9eddecb4cad9a1d8c023368e40bdede7448177800bdc5375fe784f9e7b40c3fe"
+    },
+    {
+      "asset": "shiba-inu",
+      "source": "KuCoin",
+      "hours": 4320,
+      "oi": 0,
+      "funding": 0,
+      "sha256": "b75ea49c5993c40916f70907cb15b0d4ec99781a64425b65d72d3b0ed1bbc97b"
+    },
+    {
+      "asset": "ethena",
+      "source": "Bybit",
+      "hours": 4320,
+      "oi": 1800,
+      "funding": 1080,
+      "sha256": "a1934a189242134c9538484aefe0168a2a41dda0b3c18f22ff0bb338dad184b8"
+    },
+    {
+      "asset": "pendle",
+      "source": "Binance",
+      "hours": 4320,
+      "oi": 1800,
+      "funding": 540,
+      "sha256": "ca0ab700f45b4e521c67c4debf03e6057f50fb8bedde865509ad0de104c3e8c2"
+    },
+    {
+      "asset": "worldcoin-wld",
+      "source": "Binance",
+      "hours": 4320,
+      "oi": 1800,
+      "funding": 540,
+      "sha256": "e7db4ac1f7a090fc320f49ad06654b53aa7cf9a9d72cb25f124b5631a9756953"
+    },
+    {
+      "asset": "arbitrum",
+      "source": "KuCoin",
+      "hours": 4320,
+      "oi": 1800,
+      "funding": 540,
+      "sha256": "41389ab5dfcc538f01c33303fc61ab0508fd2f06d30ea43ccb7135f9c7f9e472"
+    },
+    {
+      "asset": "floki",
+      "source": "Binance",
+      "hours": 4320,
+      "oi": 0,
+      "funding": 0,
+      "sha256": "ddda26bb9e58e046105ffcc0f8bbd9b2138fe5d4cecf50500f14ceac691f26fe"
+    },
+    {
+      "asset": "ondo-finance",
+      "source": "Binance",
+      "hours": 4320,
+      "oi": 1800,
+      "funding": 1080,
+      "sha256": "cde58a354eb7f4d720e5bcc6a810fd732f160d3e40a36748538e05e852a5d0d2"
+    },
+    {
+      "asset": "aria-ai",
+      "source": "Gate",
+      "hours": 4320,
+      "oi": 1800,
+      "funding": 1080,
+      "sha256": "4dc75dc4a0cfbbaee6681b4968f7b008b432fc37085c57d5ab7231a0aac1fbf8"
+    },
+    {
+      "asset": "siren-2",
+      "source": "MEXC",
+      "hours": 4320,
+      "oi": 1800,
+      "funding": 1080,
+      "sha256": "355629bd3b13992fb58511006d6e2ee552cbfc4165356eae6775cc001a3edde2"
+    },
+    {
+      "asset": "depinsim",
+      "source": "KuCoin",
+      "hours": 4320,
+      "oi": 0,
+      "funding": 0,
+      "sha256": "60d7871003133b9ae190dda7009bdc4b8577a93a5b2a1128bfc5966bf5483f41"
+    },
+    {
+      "asset": "bulla-3",
+      "source": "MEXC",
+      "hours": 4320,
+      "oi": 0,
+      "funding": 0,
+      "sha256": "06839ab14e118adce5a9809042b846f31499c5662cfa3048cefacbc597970888"
+    },
+    {
+      "asset": "nesa",
+      "source": "KuCoin",
+      "hours": 3564,
+      "oi": 0,
+      "funding": 0,
+      "sha256": "2446cc192c78066d6ad74e42bd40c40dda1660dcf6dec6e755285bb20881da72"
+    },
+    {
+      "asset": "momentum-3",
+      "source": "Binance",
+      "hours": 4320,
+      "oi": 1800,
+      "funding": 1080,
+      "sha256": "2ca9530da630ce0cb39644a55fd36d9ef4bc170003514685e65c4f90ece3649c"
+    },
+    {
+      "asset": "akedo",
+      "source": "Gate",
+      "hours": 4320,
+      "oi": 1800,
+      "funding": 1123,
+      "sha256": "37f9a8329409dd33ded12593a09d59e288b975220603914cba4cb5e4c9a17fcf"
+    },
+    {
+      "asset": "evaa-protocol",
+      "source": "Gate",
+      "hours": 4320,
+      "oi": 1800,
+      "funding": 1080,
+      "sha256": "465fd583c23d8b9eaf6eee7d109a28df70f6011a0a8c8ba260196511dde2034f"
+    },
+    {
+      "asset": "kava",
+      "source": "Binance",
+      "hours": 4320,
+      "oi": 1800,
+      "funding": 540,
+      "sha256": "a26a40ae452938968aab336443798001506a561d071e7879ce9cac40bb162d0a"
+    },
+    {
+      "asset": "okzoo",
+      "source": "Gate",
+      "hours": 4320,
+      "oi": 0,
+      "funding": 0,
+      "sha256": "8483872f237ab646e6e73b3e9e73d736bde216e4ebe5d80b4f7d991c1c1ff910"
+    },
+    {
+      "asset": "czr-token",
+      "source": "WEEX",
+      "hours": 185,
+      "oi": 0,
+      "funding": 0,
+      "sha256": "c9ce3905f0583a1f4f306d227d795272ef29f9e61d59c799be46679a00bb753e"
+    },
+    {
+      "asset": "kyo",
+      "source": "KuCoin",
+      "hours": 4320,
+      "oi": 0,
+      "funding": 0,
+      "sha256": "d5b0acc42825a11b0c9377bfb503a0b6450166529ddc23afc439a5faed00a557"
+    },
+    {
+      "asset": "talex",
+      "error": "NO_SUFFICIENT_VERIFIED_HISTORY"
+    },
+    {
+      "asset": "ni-hao-cat",
+      "error": "NO_SUFFICIENT_VERIFIED_HISTORY"
+    },
+    {
+      "asset": "jagent",
+      "source": "MEXC",
+      "hours": 517,
+      "oi": 0,
+      "funding": 0,
+      "sha256": "b378a7446ea4401c8783a8d04bfde7d1e866029f0f86befc544035e88d45800c"
+    },
+    {
+      "asset": "pieverse",
+      "source": "Gate",
+      "hours": 4320,
+      "oi": 1800,
+      "funding": 1080,
+      "sha256": "8991491d57b077351c50606fd0a17b4fba77c8d199e44cf5a50945c19709e4fa"
+    },
+    {
+      "asset": "gstock",
+      "source": "MEXC",
+      "hours": 1511,
+      "oi": 0,
+      "funding": 0,
+      "sha256": "99eb8e3de6e6f57603e6a661a510593eabd570d82e15f7e33e4028791021acaa"
+    },
+    {
+      "asset": "gang",
+      "source": "MEXC",
+      "hours": 593,
+      "oi": 0,
+      "funding": 0,
+      "sha256": "3e0ab3a80e5617b21e9103bcc19eb7df7e5e7c61ff3d125162ec5b48ee2dfbad"
+    },
+    {
+      "asset": "impossible-cloud-network-token",
+      "source": "Bybit",
+      "hours": 4320,
+      "oi": 1800,
+      "funding": 1080,
+      "sha256": "df38adc28d5e3608f338266b1e7b908ace5bc85e1adfc6c1009193067bfe4a2d"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "checked_at": 1795141110.2192438,
+  "fresh_db_restore": true,
+  "duplicate_restore_skipped": true,
+  "all_public_tape_hashes_valid": true,
+  "library_id": "library-1f392a68ee1690a52fda",
+  "assets": 28,
+  "case_count": 330,
+  "current_input_symbol": "JAGENT",
+  "current_input_as_of": 1795140713.8017268,
+  "score": 73.9621058050563,
+  "state": "유사 흐름 관찰",
+  "network_calls": 0
+}

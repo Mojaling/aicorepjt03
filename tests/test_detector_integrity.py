@@ -129,7 +129,7 @@ class DurableCollectionTests(unittest.TestCase):
         service.providers.venues.return_value=[{'venue':'Gate','base':'X'}]
         service.providers.candles.return_value={'candles':bars(),'source':'Gate','to':80*3600}
         service.providers.derivatives.return_value={'oi':[],'funding':[]}
-        service.onchain=Mock();service.stream=Mock();service.stream.window.return_value=None
+        service.onchain=Mock();service.stream=Mock();service.stream.connected=False;service.stream.window.return_value=None
         service.cycle(include_chain=False)
         service.onchain.inspect.assert_not_called()
         self.assertEqual(service.store.chain_jobs()[0]['asset_id'],'sample')

@@ -10,6 +10,7 @@ from app.detector.engine import analyze_market,replay
 from app.detector.evidence import combine
 from app.detector.models import FEATURES,Hypothesis
 from app.agent.llm import LLMGateway,LLMFailure
+from app.detector.patterns import PatternService
 
 
 class DetectorService:
@@ -19,6 +20,7 @@ class DetectorService:
         self.providers=MarketProviders(PublicGateway(self.settings,self.store))
         self.onchain=ChainInspector(runtime,self.store)
         self.stream=LiquidationStream(self.store)
+        self.patterns=PatternService(self.settings,runtime.store,self.providers,self.store)
         self.stopped=Event();self.changed=Event();self.thread=None;self.chain_thread=None
 
     def start(self):
@@ -27,9 +29,11 @@ class DetectorService:
         self.thread=Thread(target=self._loop,name="crime-market",daemon=True)
         self.chain_thread=Thread(target=self._chain_loop,name="crime-onchain",daemon=True)
         self.thread.start();self.chain_thread.start()
+        self.patterns.start()
 
     def stop(self):
         self.stopped.set();self.changed.set();self.stream.stop()
+        self.patterns.stop()
         for thread in (self.thread,self.chain_thread):
             if thread:thread.join(timeout=20)
 
@@ -43,6 +47,7 @@ class DetectorService:
         return {**self.store.control(),"stream":self.stream.status(),"chain_jobs":self.store.chain_jobs(),
                 "interval_seconds":self.settings.detector_interval_seconds,"chains":[1,56],"max_assets":self.settings.detector_max_assets,
                 "llm_configured":self.settings.llm_configured,"coingecko_key_configured":bool(self.settings.coingecko_demo_key.get_secret_value()),
+                'pattern_library':self.patterns.status(),'universe_limit':self.settings.pattern_universe_size,
                 "notice":"CRIME는 서비스 이름입니다. 공개 데이터 기반 패턴 관찰이며 범죄 판단·투자 조언이 아닙니다."}
 
     def cancelled(self):return self.stopped.is_set() or not self.store.control()["enabled"]
@@ -90,9 +95,11 @@ class DetectorService:
     def cycle(self,include_chain=True):
         discovery=self.providers.discover(self.store.progress)
         errors=list(discovery["errors"]);selected=[];inspected=0
-        eligible={a["id"] for a in discovery["assets"]}
-        for old in self.store.assets():self.store.save_asset({**old,"eligible":old["id"] in eligible,"active":False})
-        for asset in discovery["assets"]:
+        pool=discovery.get('screening_assets',discovery['assets']);eligible={a['id'] for a in pool}
+        previous_control=self.store.control();cursor=int(previous_control.get('scan_cursor',0))%max(1,len(pool))
+        for old in self.store.assets():self.store.save_asset({**old,"eligible":old["id"] in eligible,"active":old['id'] in eligible,'collecting_slot':False})
+        ordered=pool[cursor:]+pool[:cursor]
+        for asset in ordered:
             if self.cancelled():break
             self.store.progress(f"{asset['symbol']} 현물·선물 이력 확인 중 · 확보 {len(selected)}/{self.settings.detector_max_assets}")
             inspected+=1
@@ -108,22 +115,28 @@ class DetectorService:
             try:derivatives=self.providers.derivatives(asset)
             except SourceError as exc:source_errors.append({"source":exc.source,"code":exc.code})
             source_errors.extend(derivatives.get('errors',[]))
-            asset={**asset,"venues":venues,"verified_venue":spot["source"],"eligible":True,"active":True,"discovered_at":discovery["as_of"]}
+            asset={**asset,"venues":venues,"verified_venue":spot["source"],"eligible":True,"active":True,'collecting_slot':True,"discovered_at":discovery["as_of"]}
             self.store.save_asset(asset)
             at=time.time();liq=self.stream.window(derivatives.get("symbol"),spot["to"]-3600,spot["to"])
             analysis=analyze_market(spot["candles"],derivatives,self.store.rules(),at,liq)
             previous=self.store.latest(asset["id"])
             value=combine({"asset":asset,"as_of":at,"spot":spot,"derivatives":derivatives,"analysis":analysis,
                            "onchain":previous.get("onchain",[]) if previous else [],"source_errors":source_errors,"liquidations":liq})
+            self.attach_pattern(value)
             self.store.observe(asset["id"],value);selected.append(value)
             if len(selected)>=self.settings.detector_max_assets:break
         if not self.cancelled():
-            self.stream.configure([v["derivatives"]["symbol"] for v in selected if v["derivatives"].get("symbol")])
+            # Preserve subscriptions while rotating market batches, so a complete
+            # observed hour can accumulate. Bound the stable stream cohort to six.
+            symbols=[v["derivatives"]["symbol"] for v in selected if v["derivatives"].get("symbol")]
+            if self.stream.connected and self.stream.since and time.time()-self.stream.since<3600:
+                symbols=self.stream.symbols
+            self.stream.configure(symbols)
             self.store.sync_chain_jobs([v["asset"]["id"] for v in selected])
         if include_chain:
             for _ in selected:
                 if self.cancelled() or not self.collect_chain():break
-        self.store.finish({"discovery":{k:v for k,v in discovery.items() if k!="assets"},"eligible_count":len(discovery["assets"]),
+        self.store.finish({"discovery":{k:v for k,v in discovery.items() if k not in ('assets','screening_assets')},"eligible_count":len(discovery["assets"]),'screening_count':len(pool),'scan_cursor':(cursor+inspected)%max(1,len(pool)),
                            "inspected_candidates":inspected,"selected_count":len(selected),"errors":errors,"finished_at":time.time(),
                            "progress":"현물 수집 완료 · 온체인은 별도 작업으로 수집합니다.","error":None},self.settings.detector_interval_seconds)
 
@@ -132,7 +145,13 @@ class DetectorService:
         if not value:return None
         # Recalculate current rules on stored, timestamped input; never refresh the source time.
         value["analysis"]=analyze_market(value["spot"]["candles"],value["derivatives"],self.store.rules(),value["as_of"],value.get("liquidations"))
-        return combine(value)
+        combine(value);self.attach_pattern(value)
+        return value
+
+    def attach_pattern(self,value):
+        value['pattern']=self.patterns.score(value)
+        if value['pattern'].get('matched') and not value.get('stale'):
+            value['analysis']['status']='관찰 필요';value['analysis']['reason']='과거 시장 사례의 진행 구간과 보정된 유사 기준을 충족했습니다. 범죄·미래 가격 판정은 아닙니다.'
 
     def candidates(self):
         values=[]
@@ -143,7 +162,8 @@ class DetectorService:
                            "feature":latest["analysis"]["feature"],"event_count":len(latest["analysis"]["events"]),
                            "current_match_count":len(latest["analysis"].get("current_matches",[])),
                            "onchain_count":sum(not c["stale"] for c in latest["onchain"]),"source_errors":latest["source_errors"]})
-        return sorted(values,key=lambda r:(not r.get("active",False),r["status"]!="관찰 필요",-r["event_count"],-abs(r["weekly_change_pct"])))
+            values[-1]['pattern']={k:v for k,v in latest['pattern'].items() if k in ('state','matched','score','threshold','profile','reference','reason','counter_score')}
+        return sorted(values,key=lambda r:(not r.get("active",False),not r['pattern'].get('matched'),-(r['pattern'].get('score') or 0),r["status"]!="관찰 필요",-r["event_count"],-abs(r["weekly_change_pct"] or 0)))
 
     def compile(self,narrative):
         if not re.search(r"\d",narrative):raise LLMFailure("HYPOTHESIS_NEEDS_THRESHOLD","가설의 측정 지표와 숫자 기준을 적어주세요. 수치 없는 생각을 임의 조건으로 저장하지 않습니다.")

@@ -1,0 +1,4648 @@
+{
+  "id": "library-810205c8b6376bdfb581",
+  "created_at": 1795138536.8591342,
+  "case_policy": {
+    "version": "market-sequence-v1",
+    "rise_lookback_hours": 24,
+    "rise_pct": 50,
+    "fall_horizon_hours": 48,
+    "fall_pct": -30,
+    "episode_gap_hours": 72,
+    "sequence_hours": 12,
+    "control_stride_hours": 24,
+    "max_controls_per_asset": 12
+  },
+  "model_policy": {
+    "version": "causal-sequence-v1",
+    "sequence_hours": 12,
+    "min_events": 3,
+    "min_event_assets": 2,
+    "min_controls": 12,
+    "min_control_assets": 3,
+    "calibration_quantile": 0.95,
+    "minimum_score": 65.0,
+    "minimum_control_margin": 2.0,
+    "fit_bucket_seconds": 86400,
+    "distance": "weighted robust normalized 70% level + 30% first-difference absolute distance"
+  },
+  "selection_scope": "현재 시총·상장·조회 가능 자산 30개까지의 명시적 표본. 전체 과거 시장이 아닙니다.",
+  "summary": {
+    "assets": 28,
+    "hours": 36495,
+    "market_episodes": 12,
+    "event_assets": 7,
+    "comparison_windows": 319,
+    "reference_episodes": 12,
+    "holdout_episodes": 0
+  },
+  "manifest": [
+    {
+      "asset_id": "aave",
+      "symbol": "AAVE",
+      "source": "Bybit",
+      "pair": "AAVEUSDT",
+      "hours": 1440,
+      "sha256": "9592941f22329ccb6493d10869ca7a682ed643d058d954fb598f276dbdb55cce",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1789952400,
+      "observed_end": 1795136400,
+      "selection_reason": "유동성 있는 비교 자산. 정상/사건 라벨은 이후 같은 기준으로 계산",
+      "source_url": "https://api.bybit.com/v5/market/kline"
+    },
+    {
+      "asset_id": "akedo",
+      "symbol": "AKE",
+      "source": "Gate",
+      "pair": "AKE_USDT",
+      "hours": 1440,
+      "sha256": "e2a38b6fad43d0a8649b994ad76a39f15bd875a21d82b2798f038c066469b668",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1789952400,
+      "observed_end": 1795136400,
+      "selection_reason": "기존 관찰 대상. 사건 라벨 없음",
+      "source_url": "https://api.gateio.ws/api/v4/spot/candlesticks"
+    },
+    {
+      "asset_id": "arbitrum",
+      "symbol": "ARB",
+      "source": "KuCoin",
+      "pair": "ARB-USDT",
+      "hours": 1440,
+      "sha256": "0ef84f0141114acdbc87ba07a769ce68fea14c6a6def37ee7bf095b678dc4380",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1789952400,
+      "observed_end": 1795136400,
+      "selection_reason": "유동성 있는 비교 자산. 정상/사건 라벨은 이후 같은 기준으로 계산",
+      "source_url": "https://api.kucoin.com/api/v1/market/candles"
+    },
+    {
+      "asset_id": "aria-ai",
+      "symbol": "ARIA",
+      "source": "Gate",
+      "pair": "ARIA_USDT",
+      "hours": 1440,
+      "sha256": "f0a28ec447e85d83dbc62577f9c1a9f914600b2b70929da79307a01f095892a6",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1789952400,
+      "observed_end": 1795136400,
+      "selection_reason": "사용자가 언급한 심볼의 검증 가능한 ETH/BSC 매핑. 범죄 라벨 없음",
+      "source_url": "https://api.gateio.ws/api/v4/spot/candlesticks"
+    },
+    {
+      "asset_id": "bulla-3",
+      "symbol": "BULLA",
+      "source": "MEXC",
+      "pair": "BULLAUSDT",
+      "hours": 1240,
+      "sha256": "6e43dd919d8b5f0243fa7accc96b792b2a6949ee903a07167f6835ab2156fff2",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1789952400,
+      "observed_end": 1794776400,
+      "selection_reason": "기존 관찰 대상. 사건 라벨 없음",
+      "source_url": "https://api.mexc.com/api/v3/klines"
+    },
+    {
+      "asset_id": "chainlink",
+      "symbol": "LINK",
+      "source": "Bybit",
+      "pair": "LINKUSDT",
+      "hours": 1440,
+      "sha256": "5815a2e44084713285396c7b5f4d265501dcae98ec7e75bf306bcaaa69d16d3f",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1789952400,
+      "observed_end": 1795136400,
+      "selection_reason": "유동성 있는 비교 자산. 정상/사건 라벨은 이후 같은 기준으로 계산",
+      "source_url": "https://api.bybit.com/v5/market/kline"
+    },
+    {
+      "asset_id": "czr-token",
+      "symbol": "CZR",
+      "source": "WEEX",
+      "pair": "CZRUSDT",
+      "hours": 185,
+      "sha256": "c9ce3905f0583a1f4f306d227d795272ef29f9e61d59c799be46679a00bb753e",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1794470400,
+      "observed_end": 1795136400,
+      "selection_reason": "기존 관찰 대상. 사건 라벨 없음",
+      "source_url": "https://api-spot.weex.com/api/v3/market/historyKlines"
+    },
+    {
+      "asset_id": "depinsim",
+      "symbol": "ESIM",
+      "source": "KuCoin",
+      "pair": "ESIM-USDT",
+      "hours": 1440,
+      "sha256": "9df78dc4cf1eb3388b98751b1fdd9eec55e40a59a7229e5a4dfe7a71827b634a",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1789952400,
+      "observed_end": 1795136400,
+      "selection_reason": "기존 관찰 대상. 사건 라벨 없음",
+      "source_url": "https://api.kucoin.com/api/v1/market/candles"
+    },
+    {
+      "asset_id": "ethena",
+      "symbol": "ENA",
+      "source": "Bybit",
+      "pair": "ENAUSDT",
+      "hours": 1440,
+      "sha256": "dc469d19b71d53ece84e2bfc43817d68a9e91d20ca27c5b6bc1f4e654f882299",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1789952400,
+      "observed_end": 1795136400,
+      "selection_reason": "유동성 있는 비교 자산. 정상/사건 라벨은 이후 같은 기준으로 계산",
+      "source_url": "https://api.bybit.com/v5/market/kline"
+    },
+    {
+      "asset_id": "evaa-protocol",
+      "symbol": "EVAA",
+      "source": "Gate",
+      "pair": "EVAA_USDT",
+      "hours": 1440,
+      "sha256": "d7a0468e785b407ac33c2e225c9f12d06343c4eaa89a89901b0084abe0d24f29",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1789952400,
+      "observed_end": 1795136400,
+      "selection_reason": "기존 관찰 대상. 사건 라벨 없음",
+      "source_url": "https://api.gateio.ws/api/v4/spot/candlesticks"
+    },
+    {
+      "asset_id": "floki",
+      "symbol": "FLOKI",
+      "source": "Binance",
+      "pair": "FLOKIUSDT",
+      "hours": 1440,
+      "sha256": "42ea446870bfc66cae34988fd0d99fc56c2cbd5d3de113b49979a314db5a1c7f",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1789952400,
+      "observed_end": 1795136400,
+      "selection_reason": "유동성 있는 비교 자산. 정상/사건 라벨은 이후 같은 기준으로 계산",
+      "source_url": "https://api.binance.com/api/v3/klines"
+    },
+    {
+      "asset_id": "gang",
+      "symbol": "GANG",
+      "source": "MEXC",
+      "pair": "GANGUSDT",
+      "hours": 493,
+      "sha256": "e71d8b69d54f2df203f11eca1fce8a34ba2c50b40c7a4e564350a944f142b288",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1793001600,
+      "observed_end": 1794776400,
+      "selection_reason": "주간 변동폭 후보. 사건 라벨은 과거 시계열로 별도 계산",
+      "source_url": "https://api.mexc.com/api/v3/klines"
+    },
+    {
+      "asset_id": "gstock",
+      "symbol": "GSTOCK",
+      "source": "MEXC",
+      "pair": "GSTOCKUSDT",
+      "hours": 1240,
+      "sha256": "0bef1058408e284897d032d00aab76943405ff1448b83ddfff01281b33dc50f0",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1789952400,
+      "observed_end": 1794776400,
+      "selection_reason": "주간 변동폭 후보. 사건 라벨은 과거 시계열로 별도 계산",
+      "source_url": "https://api.mexc.com/api/v3/klines"
+    },
+    {
+      "asset_id": "impossible-cloud-network-token",
+      "symbol": "ICNT",
+      "source": "Bybit",
+      "pair": "ICNTUSDT",
+      "hours": 1440,
+      "sha256": "6bb489b059a958518f2f4fed275ac41fb402ecb9038107df5d2eead331e3e61e",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1789952400,
+      "observed_end": 1795136400,
+      "selection_reason": "주간 변동폭 후보. 사건 라벨은 과거 시계열로 별도 계산",
+      "source_url": "https://api.bybit.com/v5/market/kline"
+    },
+    {
+      "asset_id": "jagent",
+      "symbol": "JAGENT",
+      "source": "MEXC",
+      "pair": "JAGENTUSDT",
+      "hours": 417,
+      "sha256": "811b12e1b37c4c1dab939d8b418fb9941fa9f1896c40d876f73f6f2bb76951f8",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1793275200,
+      "observed_end": 1794776400,
+      "selection_reason": "주간 변동폭 후보. 사건 라벨은 과거 시계열로 별도 계산",
+      "source_url": "https://api.mexc.com/api/v3/klines"
+    },
+    {
+      "asset_id": "kava",
+      "symbol": "KAVA",
+      "source": "Binance",
+      "pair": "KAVAUSDT",
+      "hours": 1440,
+      "sha256": "4963e94d019ecd78c4a95802e023d8f3076be9538f22f7adb5978f2c1e696bdd",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1789952400,
+      "observed_end": 1795136400,
+      "selection_reason": "기존 관찰 대상. 사건 라벨 없음",
+      "source_url": "https://api.binance.com/api/v3/klines"
+    },
+    {
+      "asset_id": "kyo",
+      "symbol": "KYO",
+      "source": "KuCoin",
+      "pair": "KYO-USDT",
+      "hours": 1440,
+      "sha256": "da6cb699c39841a505a7c2903626ab22f4e0a98a05ad5d7bb311304f1ca75e54",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1789952400,
+      "observed_end": 1795136400,
+      "selection_reason": "기존 관찰 대상. 사건 라벨 없음",
+      "source_url": "https://api.kucoin.com/api/v1/market/candles"
+    },
+    {
+      "asset_id": "momentum-3",
+      "symbol": "MMT",
+      "source": "Binance",
+      "pair": "MMTUSDT",
+      "hours": 1440,
+      "sha256": "14a312428635672048d77e064eb0d0448a1f041f6a74c1f789bbc2fd4d618755",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1789952400,
+      "observed_end": 1795136400,
+      "selection_reason": "기존 관찰 대상. 사건 라벨 없음",
+      "source_url": "https://api.binance.com/api/v3/klines"
+    },
+    {
+      "asset_id": "nesa",
+      "symbol": "NES",
+      "source": "KuCoin",
+      "pair": "NES-USDT",
+      "hours": 1440,
+      "sha256": "2a9451d5fe84a8fb72f494bc5f84a7caa97301b7b52fced3d5aacb59106e08c6",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1789952400,
+      "observed_end": 1795136400,
+      "selection_reason": "기존 관찰 대상. 사건 라벨 없음",
+      "source_url": "https://api.kucoin.com/api/v1/market/candles"
+    },
+    {
+      "asset_id": "okzoo",
+      "symbol": "AIOT",
+      "source": "Gate",
+      "pair": "AIOT_USDT",
+      "hours": 1440,
+      "sha256": "2fdbffe4bb2472b289a04a2be9eac4935d50f48ccebbbc16a455a7d0c4d7faf7",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1789952400,
+      "observed_end": 1795136400,
+      "selection_reason": "기존 관찰 대상. 사건 라벨 없음",
+      "source_url": "https://api.gateio.ws/api/v4/spot/candlesticks"
+    },
+    {
+      "asset_id": "ondo-finance",
+      "symbol": "ONDO",
+      "source": "Binance",
+      "pair": "ONDOUSDT",
+      "hours": 1440,
+      "sha256": "3ec87445a76f4a940319986cc6508f1f0bbcaaf3f673ed186fdfc33dcb0c45c6",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1789952400,
+      "observed_end": 1795136400,
+      "selection_reason": "유동성 있는 비교 자산. 정상/사건 라벨은 이후 같은 기준으로 계산",
+      "source_url": "https://api.binance.com/api/v3/klines"
+    },
+    {
+      "asset_id": "pendle",
+      "symbol": "PENDLE",
+      "source": "Binance",
+      "pair": "PENDLEUSDT",
+      "hours": 1440,
+      "sha256": "6afa66cb15236718c1bec83dc2b82d08b541adbaebfcf28f8d54b44ad1a1e914",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1789952400,
+      "observed_end": 1795136400,
+      "selection_reason": "유동성 있는 비교 자산. 정상/사건 라벨은 이후 같은 기준으로 계산",
+      "source_url": "https://api.binance.com/api/v3/klines"
+    },
+    {
+      "asset_id": "pepe",
+      "symbol": "PEPE",
+      "source": "Binance",
+      "pair": "PEPEUSDT",
+      "hours": 1440,
+      "sha256": "f1740a3b566c09e5ef483a6ade91fa66f8b06e6815725ad36860d203913dc80a",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1789952400,
+      "observed_end": 1795136400,
+      "selection_reason": "유동성 있는 비교 자산. 정상/사건 라벨은 이후 같은 기준으로 계산",
+      "source_url": "https://api.binance.com/api/v3/klines"
+    },
+    {
+      "asset_id": "pieverse",
+      "symbol": "PIEVERSE",
+      "source": "Gate",
+      "pair": "PIEVERSE_USDT",
+      "hours": 1440,
+      "sha256": "a624d9d9d31152ade903fe65143d59c7ec76bbc3a906e24e4f83330b74e2b37a",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1789952400,
+      "observed_end": 1795136400,
+      "selection_reason": "주간 변동폭 후보. 사건 라벨은 과거 시계열로 별도 계산",
+      "source_url": "https://api.gateio.ws/api/v4/spot/candlesticks"
+    },
+    {
+      "asset_id": "shiba-inu",
+      "symbol": "SHIB",
+      "source": "KuCoin",
+      "pair": "SHIB-USDT",
+      "hours": 1440,
+      "sha256": "60e38f5d56e57a24479f83f0f0657c3e2e50c2863e05214d2e69d9a9c0c552b6",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1789952400,
+      "observed_end": 1795136400,
+      "selection_reason": "유동성 있는 비교 자산. 정상/사건 라벨은 이후 같은 기준으로 계산",
+      "source_url": "https://api.kucoin.com/api/v1/market/candles"
+    },
+    {
+      "asset_id": "siren-2",
+      "symbol": "SIREN",
+      "source": "MEXC",
+      "pair": "SIRENUSDT",
+      "hours": 1240,
+      "sha256": "fcf958256000988a61ec97538c61723def2b2d30d03de676e8d791eb931f77bf",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1789952400,
+      "observed_end": 1794776400,
+      "selection_reason": "사용자가 언급한 심볼의 검증 가능한 ETH/BSC 매핑. 범죄 라벨 없음",
+      "source_url": "https://api.mexc.com/api/v3/klines"
+    },
+    {
+      "asset_id": "uniswap",
+      "symbol": "UNI",
+      "source": "Binance",
+      "pair": "UNIUSDT",
+      "hours": 1440,
+      "sha256": "c858adc5f81b3b4b1e93a959ec63cd287ad4262a81df5f288c3b3c491f7dcda2",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1789952400,
+      "observed_end": 1795136400,
+      "selection_reason": "유동성 있는 비교 자산. 정상/사건 라벨은 이후 같은 기준으로 계산",
+      "source_url": "https://api.binance.com/api/v3/klines"
+    },
+    {
+      "asset_id": "worldcoin-wld",
+      "symbol": "WLD",
+      "source": "Binance",
+      "pair": "WLDUSDT",
+      "hours": 1440,
+      "sha256": "12ccc50e2e80cf8635eecce03b31f435a6c317df0a624638239c2aa96949c2a8",
+      "requested_start": 1789952400,
+      "requested_end": 1795136400,
+      "observed_start": 1789952400,
+      "observed_end": 1795136400,
+      "selection_reason": "유동성 있는 비교 자산. 정상/사건 라벨은 이후 같은 기준으로 계산",
+      "source_url": "https://api.binance.com/api/v3/klines"
+    }
+  ],
+  "evaluation": {
+    "policy": {
+      "version": "causal-sequence-v1",
+      "sequence_hours": 12,
+      "min_events": 3,
+      "min_event_assets": 2,
+      "min_controls": 12,
+      "min_control_assets": 3,
+      "calibration_quantile": 0.95,
+      "minimum_score": 65.0,
+      "minimum_control_margin": 2.0,
+      "fit_bucket_seconds": 86400,
+      "distance": "weighted robust normalized 70% level + 30% first-difference absolute distance"
+    },
+    "summary": {
+      "holdout_events": 0,
+      "assessable_events": 0,
+      "detected_events": 0,
+      "missed_events": 0,
+      "unassessable_events": 0,
+      "event_recall_all": null,
+      "event_recall_assessable": null,
+      "holdout_controls": 64,
+      "assessable_controls": 24,
+      "false_alerts": 0,
+      "false_alert_rate": 0.0,
+      "unassessable_controls": 40,
+      "median_lead_hours": null,
+      "event_alert_precision_in_this_sample": null
+    },
+    "events": [],
+    "controls": [
+      {
+        "case_id": "control-4b24cce53ed8e3304335",
+        "asset_id": "czr-token",
+        "cutoff": 1794646800,
+        "alert": false,
+        "assessable": true,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 10,
+            "reference_assets": 6,
+            "reference_phases": 43,
+            "calibration_windows": 219,
+            "calibration_assets": 22,
+            "fit_cutoff": 1794614400
+          },
+          "threshold": 75.07728929336405,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "유사 기준 미충족",
+          "matched": false,
+          "score": 65.04526628510271,
+          "counter_score": 79.4003220308017,
+          "margin": -14.35505574569899,
+          "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+          "reference": {
+            "case_id": "event-107c5d06e03cd304b5de",
+            "asset_id": "gstock",
+            "symbol": "GSTOCK",
+            "source": "MEXC",
+            "pair": "GSTOCKUSDT",
+            "peak_time": 1793217600,
+            "phase_cutoff": 1793203200,
+            "historical_hours_before_peak": 4,
+            "known_at": 1793390400,
+            "rise_pct": 62.30628988149496,
+            "fall_pct": -47.16371805672564
+          },
+          "counter_reference": {
+            "case_id": "control-e98693754b8f2b8261c7",
+            "asset_id": "arbitrum",
+            "symbol": "ARB",
+            "cutoff": 1790992800
+          },
+          "dimensions": [
+            {
+              "feature": "price_return_4h_pct",
+              "normalized_distance": 1.2158508209217678,
+              "similarity": 54.44792691823691,
+              "current_mean": -2.2942262142018195,
+              "reference_mean": 1.4043703151590075
+            },
+            {
+              "feature": "volume_ratio_4h",
+              "normalized_distance": 0.42220112423164213,
+              "similarity": 80.96926383821533,
+              "current_mean": 1.1406928587369851,
+              "reference_mean": 1.2539698650469504
+            },
+            {
+              "feature": "distance_vwap_pct",
+              "normalized_distance": 1.0247636505258957,
+              "similarity": 59.90670052540269,
+              "current_mean": -2.8918213229433003,
+              "reference_mean": -0.04040978924647798
+            }
+          ],
+          "overlay": [
+            {
+              "relative_hour": -11,
+              "current": 100.0,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -10,
+              "current": 99.03063557384544,
+              "reference": 99.67205946655005
+            },
+            {
+              "relative_hour": -9,
+              "current": 99.94513031550068,
+              "reference": 103.43244425010931
+            },
+            {
+              "relative_hour": -8,
+              "current": 100.20118884316416,
+              "reference": 100.83078268473984
+            },
+            {
+              "relative_hour": -7,
+              "current": 99.81710105166894,
+              "reference": 102.38303454306951
+            },
+            {
+              "relative_hour": -6,
+              "current": 93.7448559670782,
+              "reference": 98.0104940970704
+            },
+            {
+              "relative_hour": -5,
+              "current": 94.53132144490169,
+              "reference": 96.74245736773065
+            },
+            {
+              "relative_hour": -4,
+              "current": 96.49748513946045,
+              "reference": 111.12811543506777
+            },
+            {
+              "relative_hour": -3,
+              "current": 97.19250114311842,
+              "reference": 111.12811543506777
+            },
+            {
+              "relative_hour": -2,
+              "current": 96.0859625057156,
+              "reference": 103.5854831657193
+            },
+            {
+              "relative_hour": -1,
+              "current": 91.35802469135803,
+              "reference": 100.17490161783998
+            },
+            {
+              "relative_hour": 0,
+              "current": 96.92729766803842,
+              "reference": 107.19282903366856
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "control-1bde819ef923469322c0",
+        "asset_id": "czr-token",
+        "cutoff": 1794733200,
+        "alert": false,
+        "assessable": true,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 10,
+            "reference_assets": 6,
+            "reference_phases": 43,
+            "calibration_windows": 235,
+            "calibration_assets": 22,
+            "fit_cutoff": 1794700800
+          },
+          "threshold": 75.1269467997399,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "유사 기준 미충족",
+          "matched": false,
+          "score": 57.73171136165932,
+          "counter_score": 66.81346270887013,
+          "margin": -9.081751347210812,
+          "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+          "reference": {
+            "case_id": "event-861720bab221797728fd",
+            "asset_id": "aria-ai",
+            "symbol": "ARIA",
+            "source": "Gate",
+            "pair": "ARIA_USDT",
+            "peak_time": 1792350000,
+            "phase_cutoff": 1792306800,
+            "historical_hours_before_peak": 12,
+            "known_at": 1792522800,
+            "rise_pct": 64.29849220546895,
+            "fall_pct": -37.595271426349356
+          },
+          "counter_reference": {
+            "case_id": "control-9c10127758897af8865b",
+            "asset_id": "akedo",
+            "symbol": "AKE",
+            "cutoff": 1790128800
+          },
+          "dimensions": [
+            {
+              "feature": "price_return_4h_pct",
+              "normalized_distance": 0.9669648705625733,
+              "similarity": 61.66322664424262,
+              "current_mean": -0.8872904260843141,
+              "reference_mean": 1.4399046656205716
+            },
+            {
+              "feature": "volume_ratio_4h",
+              "normalized_distance": 0.2003165367077246,
+              "similarity": 90.46942222392744,
+              "current_mean": 0.44512589993262464,
+              "reference_mean": 0.44904394883819704
+            },
+            {
+              "feature": "distance_vwap_pct",
+              "normalized_distance": 3.159072916660428,
+              "similarity": 20.60705983782846,
+              "current_mean": -9.754431853557723,
+              "reference_mean": 2.7744407179275807
+            }
+          ],
+          "overlay": [
+            {
+              "relative_hour": -11,
+              "current": 100.0,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -10,
+              "current": 96.52258693532661,
+              "reference": 99.57157258064517
+            },
+            {
+              "relative_hour": -9,
+              "current": 99.50167912468856,
+              "reference": 98.61391129032258
+            },
+            {
+              "relative_hour": -8,
+              "current": 96.12176362257611,
+              "reference": 102.36895161290323
+            },
+            {
+              "relative_hour": -7,
+              "current": 95.26595168454122,
+              "reference": 104.5866935483871
+            },
+            {
+              "relative_hour": -6,
+              "current": 105.38403206586504,
+              "reference": 109.67741935483872
+            },
+            {
+              "relative_hour": -5,
+              "current": 105.38403206586504,
+              "reference": 106.82963709677418
+            },
+            {
+              "relative_hour": -4,
+              "current": 104.76654750297911,
+              "reference": 105.69556451612902
+            },
+            {
+              "relative_hour": -3,
+              "current": 103.34741631459214,
+              "reference": 104.1834677419355
+            },
+            {
+              "relative_hour": -2,
+              "current": 102.41577293900987,
+              "reference": 102.9233870967742
+            },
+            {
+              "relative_hour": -1,
+              "current": 100.7691474379807,
+              "reference": 103.3266129032258
+            },
+            {
+              "relative_hour": 0,
+              "current": 104.83154587801972,
+              "reference": 105.89717741935485
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "control-cb82cd82a2b321fb1fa5",
+        "asset_id": "czr-token",
+        "cutoff": 1794819600,
+        "alert": false,
+        "assessable": true,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 11,
+            "reference_assets": 6,
+            "reference_phases": 48,
+            "calibration_windows": 239,
+            "calibration_assets": 22,
+            "fit_cutoff": 1794787200
+          },
+          "threshold": 75.28880413626577,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "유사 기준 미충족",
+          "matched": false,
+          "score": 70.24900022836967,
+          "counter_score": 86.85382462326403,
+          "margin": -16.604824394894365,
+          "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+          "reference": {
+            "case_id": "event-b92a7e5ec6b3bb262a47",
+            "asset_id": "kyo",
+            "symbol": "KYO",
+            "source": "KuCoin",
+            "pair": "KYO-USDT",
+            "peak_time": 1793905200,
+            "phase_cutoff": 1793869200,
+            "historical_hours_before_peak": 10,
+            "known_at": 1794078000,
+            "rise_pct": 148.77365101611773,
+            "fall_pct": -64.74647887323943
+          },
+          "counter_reference": {
+            "case_id": "control-0772a2083d42aab79b15",
+            "asset_id": "chainlink",
+            "symbol": "LINK",
+            "cutoff": 1794016800
+          },
+          "dimensions": [
+            {
+              "feature": "price_return_4h_pct",
+              "normalized_distance": 0.23649963771951188,
+              "similarity": 88.8474067309296,
+              "current_mean": -0.3012489330745216,
+              "reference_mean": -0.12940356067154546
+            },
+            {
+              "feature": "volume_ratio_4h",
+              "normalized_distance": 1.3366897553430044,
+              "similarity": 51.25562193610646,
+              "current_mean": 1.3276298305959389,
+              "reference_mean": 1.2328063061807666
+            },
+            {
+              "feature": "distance_vwap_pct",
+              "normalized_distance": 0.3848623088763454,
+              "similarity": 82.49511104713136,
+              "current_mean": 0.14258387740552678,
+              "reference_mean": -0.10666787767306767
+            }
+          ],
+          "overlay": [
+            {
+              "relative_hour": -11,
+              "current": 100.0,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -10,
+              "current": 100.94728171334432,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -9,
+              "current": 101.95634266886327,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -8,
+              "current": 99.05271828665569,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -7,
+              "current": 97.8480230642504,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -6,
+              "current": 101.02965403624383,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -5,
+              "current": 101.01935749588138,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -4,
+              "current": 99.84555189456343,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -3,
+              "current": 98.88797364085666,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -2,
+              "current": 98.7335255354201,
+              "reference": 99.33867037939437
+            },
+            {
+              "relative_hour": -1,
+              "current": 100.164744645799,
+              "reference": 99.33867037939437
+            },
+            {
+              "relative_hour": 0,
+              "current": 98.22899505766063,
+              "reference": 99.33867037939437
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "control-314d2a8fd883ef8ed445",
+        "asset_id": "czr-token",
+        "cutoff": 1794906000,
+        "alert": false,
+        "assessable": true,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 12,
+            "reference_assets": 7,
+            "reference_phases": 53,
+            "calibration_windows": 239,
+            "calibration_assets": 22,
+            "fit_cutoff": 1794873600
+          },
+          "threshold": 75.40557822322677,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "유사 기준 미충족",
+          "matched": false,
+          "score": 42.021032553658905,
+          "counter_score": 42.46866278216059,
+          "margin": -0.4476302285016871,
+          "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+          "reference": {
+            "case_id": "event-366696d3aeee708493a9",
+            "asset_id": "gang",
+            "symbol": "GANG",
+            "source": "MEXC",
+            "pair": "GANGUSDT",
+            "peak_time": 1793444400,
+            "phase_cutoff": 1793430000,
+            "historical_hours_before_peak": 4,
+            "known_at": 1793617200,
+            "rise_pct": 72.10724365004704,
+            "fall_pct": -38.50778901339164
+          },
+          "counter_reference": {
+            "case_id": "control-7a987cbb41f2cef7ed46",
+            "asset_id": "jagent",
+            "symbol": "JAGENT",
+            "cutoff": 1794402000
+          },
+          "dimensions": [
+            {
+              "feature": "price_return_4h_pct",
+              "normalized_distance": 2.5100241649566444,
+              "similarity": 28.507240382250572,
+              "current_mean": 6.429899955451268,
+              "reference_mean": 7.097818611723952
+            },
+            {
+              "feature": "volume_ratio_4h",
+              "normalized_distance": 0.5249810055097963,
+              "similarity": 76.9133668984854,
+              "current_mean": 1.06775059231657,
+              "reference_mean": 0.8218800192062727
+            },
+            {
+              "feature": "distance_vwap_pct",
+              "normalized_distance": 2.5999888387031707,
+              "similarity": 27.253331394237517,
+              "current_mean": 12.014086093581286,
+              "reference_mean": 12.285745103120496
+            }
+          ],
+          "overlay": [
+            {
+              "relative_hour": -11,
+              "current": 100.0,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -10,
+              "current": 95.12532252119425,
+              "reference": 101.16148370176097
+            },
+            {
+              "relative_hour": -9,
+              "current": 94.48028013269443,
+              "reference": 91.30760584488571
+            },
+            {
+              "relative_hour": -8,
+              "current": 89.5963877626244,
+              "reference": 98.23904083926566
+            },
+            {
+              "relative_hour": -7,
+              "current": 89.20936232952451,
+              "reference": 91.27013862869988
+            },
+            {
+              "relative_hour": -6,
+              "current": 88.89605602653887,
+              "reference": 100.63694267515923
+            },
+            {
+              "relative_hour": -5,
+              "current": 113.96977515665314,
+              "reference": 98.76358186586737
+            },
+            {
+              "relative_hour": -4,
+              "current": 134.88757832657575,
+              "reference": 118.433870363432
+            },
+            {
+              "relative_hour": -3,
+              "current": 115.87725764835974,
+              "reference": 123.86661671037842
+            },
+            {
+              "relative_hour": -2,
+              "current": 115.28750460744561,
+              "reference": 118.17159985013114
+            },
+            {
+              "relative_hour": -1,
+              "current": 118.45742720235901,
+              "reference": 126.82652678905957
+            },
+            {
+              "relative_hour": 0,
+              "current": 115.76667895318835,
+              "reference": 122.63019857624577
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "control-8dba4b4c4b97c7ff812f",
+        "asset_id": "okzoo",
+        "cutoff": 1790128800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 0,
+            "calibration_assets": 0,
+            "fit_cutoff": 1790121600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-79733154246a79db06e9",
+        "asset_id": "okzoo",
+        "cutoff": 1790560800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 20,
+            "calibration_assets": 20,
+            "fit_cutoff": 1790553600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-848aeed55d4c0109009b",
+        "asset_id": "okzoo",
+        "cutoff": 1790992800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 42,
+            "calibration_assets": 20,
+            "fit_cutoff": 1790985600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-8afa4e5a1ed862108c63",
+        "asset_id": "okzoo",
+        "cutoff": 1791424800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 63,
+            "calibration_assets": 20,
+            "fit_cutoff": 1791417600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-9d16400b98c08f09cf39",
+        "asset_id": "okzoo",
+        "cutoff": 1791856800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 86,
+            "calibration_assets": 20,
+            "fit_cutoff": 1791849600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-88a094fb57dc0f97eb67",
+        "asset_id": "okzoo",
+        "cutoff": 1792288800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 107,
+            "calibration_assets": 20,
+            "fit_cutoff": 1792281600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-f01f05f4f9b42abd5cff",
+        "asset_id": "okzoo",
+        "cutoff": 1792720800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 2,
+            "reference_assets": 2,
+            "reference_phases": 10,
+            "calibration_windows": 126,
+            "calibration_assets": 20,
+            "fit_cutoff": 1792713600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-ad10622f243b811e01c7",
+        "asset_id": "okzoo",
+        "cutoff": 1793152800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 2,
+            "reference_assets": 2,
+            "reference_phases": 10,
+            "calibration_windows": 143,
+            "calibration_assets": 20,
+            "fit_cutoff": 1793145600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-9fe7bbb3350cf073c138",
+        "asset_id": "okzoo",
+        "cutoff": 1793584800,
+        "alert": false,
+        "assessable": true,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 4,
+            "reference_assets": 4,
+            "reference_phases": 17,
+            "calibration_windows": 163,
+            "calibration_assets": 20,
+            "fit_cutoff": 1793577600
+          },
+          "threshold": 74.24106074024547,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "유사 기준 미충족",
+          "matched": false,
+          "score": 71.70181808485194,
+          "counter_score": 88.1810899725455,
+          "margin": -16.479271887693557,
+          "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+          "reference": {
+            "case_id": "event-861720bab221797728fd",
+            "asset_id": "aria-ai",
+            "symbol": "ARIA",
+            "source": "Gate",
+            "pair": "ARIA_USDT",
+            "peak_time": 1792350000,
+            "phase_cutoff": 1792292400,
+            "historical_hours_before_peak": 16,
+            "known_at": 1792522800,
+            "rise_pct": 64.29849220546895,
+            "fall_pct": -37.595271426349356
+          },
+          "counter_reference": {
+            "case_id": "control-537317bed8b36c9275d0",
+            "asset_id": "uniswap",
+            "symbol": "UNI",
+            "cutoff": 1792720800
+          },
+          "dimensions": [
+            {
+              "feature": "price_return_4h_pct",
+              "normalized_distance": 0.6008942514757014,
+              "similarity": 74.0487055829864,
+              "current_mean": -0.12028733484727716,
+              "reference_mean": 2.6042833957189546
+            },
+            {
+              "feature": "volume_ratio_4h",
+              "normalized_distance": 0.5797855363106097,
+              "similarity": 74.8343809563406,
+              "current_mean": 0.6366316346515352,
+              "reference_mean": 0.5286907037317717
+            },
+            {
+              "feature": "distance_vwap_pct",
+              "normalized_distance": 0.9651812431476782,
+              "similarity": 61.71824328365961,
+              "current_mean": -0.9230534899783667,
+              "reference_mean": 0.683057644567763
+            }
+          ],
+          "overlay": [
+            {
+              "relative_hour": -11,
+              "current": 100.0,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -10,
+              "current": 96.9707020453289,
+              "reference": 99.42643391521199
+            },
+            {
+              "relative_hour": -9,
+              "current": 95.75456053067994,
+              "reference": 98.30423940149626
+            },
+            {
+              "relative_hour": -8,
+              "current": 96.08623548922056,
+              "reference": 98.07980049875312
+            },
+            {
+              "relative_hour": -7,
+              "current": 95.95356550580432,
+              "reference": 98.95261845386536
+            },
+            {
+              "relative_hour": -6,
+              "current": 95.72139303482588,
+              "reference": 98.52867830423942
+            },
+            {
+              "relative_hour": -5,
+              "current": 96.25207296849088,
+              "reference": 97.58104738154614
+            },
+            {
+              "relative_hour": -4,
+              "current": 96.93753454947483,
+              "reference": 101.29675810473817
+            },
+            {
+              "relative_hour": -3,
+              "current": 95.71033720287451,
+              "reference": 103.49127182044889
+            },
+            {
+              "relative_hour": -2,
+              "current": 96.69430624654505,
+              "reference": 108.52867830423942
+            },
+            {
+              "relative_hour": -1,
+              "current": 99.31453841901602,
+              "reference": 105.71072319201996
+            },
+            {
+              "relative_hour": 0,
+              "current": 98.19789939192923,
+              "reference": 104.58852867830424
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "control-a53a2b747489701e600a",
+        "asset_id": "okzoo",
+        "cutoff": 1794016800,
+        "alert": false,
+        "assessable": true,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 5,
+            "reference_assets": 4,
+            "reference_phases": 22,
+            "calibration_windows": 189,
+            "calibration_assets": 22,
+            "fit_cutoff": 1794009600
+          },
+          "threshold": 74.21713998413345,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "유사 기준 미충족",
+          "matched": false,
+          "score": 72.6397209929047,
+          "counter_score": 88.846911504659,
+          "margin": -16.207190511754305,
+          "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+          "reference": {
+            "case_id": "event-861720bab221797728fd",
+            "asset_id": "aria-ai",
+            "symbol": "ARIA",
+            "source": "Gate",
+            "pair": "ARIA_USDT",
+            "peak_time": 1792350000,
+            "phase_cutoff": 1792292400,
+            "historical_hours_before_peak": 16,
+            "known_at": 1792522800,
+            "rise_pct": 64.29849220546895,
+            "fall_pct": -37.595271426349356
+          },
+          "counter_reference": {
+            "case_id": "control-2d0dd1e08ef13edf7358",
+            "asset_id": "akedo",
+            "symbol": "AKE",
+            "cutoff": 1792461600
+          },
+          "dimensions": [
+            {
+              "feature": "price_return_4h_pct",
+              "normalized_distance": 0.554273545541695,
+              "similarity": 75.79508229865453,
+              "current_mean": 0.7370133332920276,
+              "reference_mean": 2.6042833957189546
+            },
+            {
+              "feature": "volume_ratio_4h",
+              "normalized_distance": 0.4408660260656424,
+              "similarity": 80.21713720892708,
+              "current_mean": 0.6618030187044116,
+              "reference_mean": 0.5286907037317717
+            },
+            {
+              "feature": "distance_vwap_pct",
+              "normalized_distance": 1.20630378337671,
+              "similarity": 54.70845644608998,
+              "current_mean": 2.502833130148206,
+              "reference_mean": 0.683057644567763
+            }
+          ],
+          "overlay": [
+            {
+              "relative_hour": -11,
+              "current": 100.0,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -10,
+              "current": 100.27540080653094,
+              "reference": 99.42643391521199
+            },
+            {
+              "relative_hour": -9,
+              "current": 101.1606176846661,
+              "reference": 98.30423940149626
+            },
+            {
+              "relative_hour": -8,
+              "current": 100.70817350250812,
+              "reference": 98.07980049875312
+            },
+            {
+              "relative_hour": -7,
+              "current": 99.83279236746337,
+              "reference": 98.95261845386536
+            },
+            {
+              "relative_hour": -6,
+              "current": 100.03934297236157,
+              "reference": 98.52867830423942
+            },
+            {
+              "relative_hour": -5,
+              "current": 98.99675420478017,
+              "reference": 97.58104738154614
+            },
+            {
+              "relative_hour": -4,
+              "current": 99.2819907544015,
+              "reference": 101.29675810473817
+            },
+            {
+              "relative_hour": -3,
+              "current": 100.82620241959282,
+              "reference": 103.49127182044889
+            },
+            {
+              "relative_hour": -2,
+              "current": 100.73768073177929,
+              "reference": 108.52867830423942
+            },
+            {
+              "relative_hour": -1,
+              "current": 100.31474377889249,
+              "reference": 105.71072319201996
+            },
+            {
+              "relative_hour": 0,
+              "current": 100.50162289760993,
+              "reference": 104.58852867830424
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "control-669251620f1c770cf2a0",
+        "asset_id": "okzoo",
+        "cutoff": 1794448800,
+        "alert": false,
+        "assessable": true,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 8,
+            "reference_assets": 6,
+            "reference_phases": 35,
+            "calibration_windows": 216,
+            "calibration_assets": 22,
+            "fit_cutoff": 1794441600
+          },
+          "threshold": 75.05002828664547,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "유사 기준 미충족",
+          "matched": false,
+          "score": 63.752076934764,
+          "counter_score": 78.54380176206857,
+          "margin": -14.79172482730457,
+          "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+          "reference": {
+            "case_id": "event-49f4651f5743e5692873",
+            "asset_id": "gang",
+            "symbol": "GANG",
+            "source": "MEXC",
+            "pair": "GANGUSDT",
+            "peak_time": 1794236400,
+            "phase_cutoff": 1794193200,
+            "historical_hours_before_peak": 12,
+            "known_at": 1794409200,
+            "rise_pct": 56.60919540229885,
+            "fall_pct": -34.816513761467895
+          },
+          "counter_reference": {
+            "case_id": "control-2d0dd1e08ef13edf7358",
+            "asset_id": "akedo",
+            "symbol": "AKE",
+            "cutoff": 1792461600
+          },
+          "dimensions": [
+            {
+              "feature": "price_return_4h_pct",
+              "normalized_distance": 0.8071063715448088,
+              "similarity": 66.79425008164318,
+              "current_mean": -0.40508972080971395,
+              "reference_mean": 0.07667777059694647
+            },
+            {
+              "feature": "volume_ratio_4h",
+              "normalized_distance": 0.7973686480610733,
+              "similarity": 67.12025504296686,
+              "current_mean": 0.9572296826123923,
+              "reference_mean": 0.94156718203379
+            },
+            {
+              "feature": "distance_vwap_pct",
+              "normalized_distance": 1.2927341919022843,
+              "similarity": 52.39457681305979,
+              "current_mean": 0.7354893350325641,
+              "reference_mean": 5.25648448942889
+            }
+          ],
+          "overlay": [
+            {
+              "relative_hour": -11,
+              "current": 100.0,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -10,
+              "current": 99.50991831971994,
+              "reference": 100.16880486158001
+            },
+            {
+              "relative_hour": -9,
+              "current": 99.78413068844807,
+              "reference": 103.34233625928427
+            },
+            {
+              "relative_hour": -8,
+              "current": 100.97432905484247,
+              "reference": 102.83592167454422
+            },
+            {
+              "relative_hour": -7,
+              "current": 96.87864644107351,
+              "reference": 99.56110735989196
+            },
+            {
+              "relative_hour": -6,
+              "current": 96.69194865810968,
+              "reference": 103.00472653612425
+            },
+            {
+              "relative_hour": -5,
+              "current": 96.45857642940491,
+              "reference": 99.35854152599595
+            },
+            {
+              "relative_hour": -4,
+              "current": 95.24504084014002,
+              "reference": 95.10465901417962
+            },
+            {
+              "relative_hour": -3,
+              "current": 95.37339556592765,
+              "reference": 96.92775151924376
+            },
+            {
+              "relative_hour": -2,
+              "current": 95.49591598599766,
+              "reference": 95.17218095881161
+            },
+            {
+              "relative_hour": -1,
+              "current": 95.536756126021,
+              "reference": 93.99054692775152
+            },
+            {
+              "relative_hour": 0,
+              "current": 96.15519253208869,
+              "reference": 98.34571235651588
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "control-b4f204b047720cad4651",
+        "asset_id": "okzoo",
+        "cutoff": 1794880800,
+        "alert": false,
+        "assessable": true,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 12,
+            "reference_assets": 7,
+            "reference_phases": 53,
+            "calibration_windows": 239,
+            "calibration_assets": 22,
+            "fit_cutoff": 1794873600
+          },
+          "threshold": 75.40557822322677,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "유사 기준 미충족",
+          "matched": false,
+          "score": 35.515746279743574,
+          "counter_score": 35.67697574602582,
+          "margin": -0.16122946628224355,
+          "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+          "reference": {
+            "case_id": "event-5e13baaf69219353f068",
+            "asset_id": "jagent",
+            "symbol": "JAGENT",
+            "source": "MEXC",
+            "pair": "JAGENTUSDT",
+            "peak_time": 1793934000,
+            "phase_cutoff": 1793901600,
+            "historical_hours_before_peak": 9,
+            "known_at": 1794106800,
+            "rise_pct": 53.29260013577732,
+            "fall_pct": -34.76527900797165
+          },
+          "counter_reference": {
+            "case_id": "control-7540d7a8163d471b394b",
+            "asset_id": "bulla-3",
+            "symbol": "BULLA",
+            "cutoff": 1790474400
+          },
+          "dimensions": [
+            {
+              "feature": "price_return_4h_pct",
+              "normalized_distance": 2.2111966454122207,
+              "similarity": 33.10127705239046,
+              "current_mean": -10.751662088996738,
+              "reference_mean": -10.695526369745705
+            },
+            {
+              "feature": "volume_ratio_4h",
+              "normalized_distance": 1.789007727654853,
+              "similarity": 40.88103739488457,
+              "current_mean": 4.092263957153436,
+              "reference_mean": 1.1411384488208818
+            },
+            {
+              "feature": "distance_vwap_pct",
+              "normalized_distance": 2.35153156059836,
+              "similarity": 30.85825827229835,
+              "current_mean": -17.952290176530873,
+              "reference_mean": -26.519321928575422
+            }
+          ],
+          "overlay": [
+            {
+              "relative_hour": -11,
+              "current": 100.0,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -10,
+              "current": 99.86233796030744,
+              "reference": 100.1628664495114
+            },
+            {
+              "relative_hour": -9,
+              "current": 101.05540897097627,
+              "reference": 98.91422366992401
+            },
+            {
+              "relative_hour": -8,
+              "current": 96.35195594814729,
+              "reference": 101.0314875135722
+            },
+            {
+              "relative_hour": -7,
+              "current": 95.76689227945394,
+              "reference": 97.06840390879479
+            },
+            {
+              "relative_hour": -6,
+              "current": 88.4363886658254,
+              "reference": 98.0456026058632
+            },
+            {
+              "relative_hour": -5,
+              "current": 87.839853160491,
+              "reference": 91.63952225841477
+            },
+            {
+              "relative_hour": -4,
+              "current": 89.37707927039118,
+              "reference": 102.0629750271444
+            },
+            {
+              "relative_hour": -3,
+              "current": 84.62773890099805,
+              "reference": 86.31921824104235
+            },
+            {
+              "relative_hour": -2,
+              "current": 91.82058047493405,
+              "reference": 79.96742671009773
+            },
+            {
+              "relative_hour": -1,
+              "current": 105.49500975106115,
+              "reference": 93.37676438653638
+            },
+            {
+              "relative_hour": 0,
+              "current": 107.85820809911668,
+              "reference": 90.17372421281216
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "control-b98d413537f782b3f8b8",
+        "asset_id": "ondo-finance",
+        "cutoff": 1790128800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 0,
+            "calibration_assets": 0,
+            "fit_cutoff": 1790121600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-e154058299af12ce5233",
+        "asset_id": "ondo-finance",
+        "cutoff": 1790560800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 20,
+            "calibration_assets": 20,
+            "fit_cutoff": 1790553600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-267b64ced4013794a49e",
+        "asset_id": "ondo-finance",
+        "cutoff": 1790992800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 42,
+            "calibration_assets": 20,
+            "fit_cutoff": 1790985600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-0eb67dd4a5d4a27f7bd6",
+        "asset_id": "ondo-finance",
+        "cutoff": 1791424800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 63,
+            "calibration_assets": 20,
+            "fit_cutoff": 1791417600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-a503e0f31a91f008599b",
+        "asset_id": "ondo-finance",
+        "cutoff": 1791856800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 86,
+            "calibration_assets": 20,
+            "fit_cutoff": 1791849600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-933c160d226ba9f51dc8",
+        "asset_id": "ondo-finance",
+        "cutoff": 1792288800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 107,
+            "calibration_assets": 20,
+            "fit_cutoff": 1792281600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-1c9ba9927a3542cb2c9f",
+        "asset_id": "ondo-finance",
+        "cutoff": 1792720800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 2,
+            "reference_assets": 2,
+            "reference_phases": 10,
+            "calibration_windows": 126,
+            "calibration_assets": 20,
+            "fit_cutoff": 1792713600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-2cc93cc112a57d0f2986",
+        "asset_id": "ondo-finance",
+        "cutoff": 1793152800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 2,
+            "reference_assets": 2,
+            "reference_phases": 10,
+            "calibration_windows": 143,
+            "calibration_assets": 20,
+            "fit_cutoff": 1793145600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-87396cf5b1c621b1879a",
+        "asset_id": "ondo-finance",
+        "cutoff": 1793584800,
+        "alert": false,
+        "assessable": true,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 4,
+            "reference_assets": 4,
+            "reference_phases": 17,
+            "calibration_windows": 163,
+            "calibration_assets": 20,
+            "fit_cutoff": 1793577600
+          },
+          "threshold": 74.24106074024547,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "유사 기준 미충족",
+          "matched": false,
+          "score": 71.64227455338809,
+          "counter_score": 90.53247679870843,
+          "margin": -18.89020224532034,
+          "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+          "reference": {
+            "case_id": "event-861720bab221797728fd",
+            "asset_id": "aria-ai",
+            "symbol": "ARIA",
+            "source": "Gate",
+            "pair": "ARIA_USDT",
+            "peak_time": 1792350000,
+            "phase_cutoff": 1792292400,
+            "historical_hours_before_peak": 16,
+            "known_at": 1792522800,
+            "rise_pct": 64.29849220546895,
+            "fall_pct": -37.595271426349356
+          },
+          "counter_reference": {
+            "case_id": "control-44a286ec680f82be099e",
+            "asset_id": "chainlink",
+            "symbol": "LINK",
+            "cutoff": 1791424800
+          },
+          "dimensions": [
+            {
+              "feature": "price_return_4h_pct",
+              "normalized_distance": 0.5830018532321932,
+              "similarity": 74.7141321289475,
+              "current_mean": -0.6434177546380334,
+              "reference_mean": 2.6042833957189546
+            },
+            {
+              "feature": "volume_ratio_4h",
+              "normalized_distance": 0.5909701640017453,
+              "similarity": 74.41705161754206,
+              "current_mean": 0.9203838184720454,
+              "reference_mean": 0.5286907037317717
+            },
+            {
+              "feature": "distance_vwap_pct",
+              "normalized_distance": 0.9869045608468638,
+              "similarity": 61.0515082593658,
+              "current_mean": -1.5408338663507362,
+              "reference_mean": 0.683057644567763
+            }
+          ],
+          "overlay": [
+            {
+              "relative_hour": -11,
+              "current": 100.0,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -10,
+              "current": 99.58343543249202,
+              "reference": 99.42643391521199
+            },
+            {
+              "relative_hour": -9,
+              "current": 99.41190884587111,
+              "reference": 98.30423940149626
+            },
+            {
+              "relative_hour": -8,
+              "current": 99.01984807645185,
+              "reference": 98.07980049875312
+            },
+            {
+              "relative_hour": -7,
+              "current": 98.30923793187944,
+              "reference": 98.95261845386536
+            },
+            {
+              "relative_hour": -6,
+              "current": 98.23572653761332,
+              "reference": 98.52867830423942
+            },
+            {
+              "relative_hour": -5,
+              "current": 98.6522911051213,
+              "reference": 97.58104738154614
+            },
+            {
+              "relative_hour": -4,
+              "current": 98.77481009556482,
+              "reference": 101.29675810473817
+            },
+            {
+              "relative_hour": -3,
+              "current": 98.015192354815,
+              "reference": 103.49127182044889
+            },
+            {
+              "relative_hour": -2,
+              "current": 99.16687086498406,
+              "reference": 108.52867830423942
+            },
+            {
+              "relative_hour": -1,
+              "current": 97.96618475863758,
+              "reference": 105.71072319201996
+            },
+            {
+              "relative_hour": 0,
+              "current": 98.45626072041166,
+              "reference": 104.58852867830424
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "control-df9b1eac83f6353e86c1",
+        "asset_id": "ondo-finance",
+        "cutoff": 1794016800,
+        "alert": false,
+        "assessable": true,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 5,
+            "reference_assets": 4,
+            "reference_phases": 22,
+            "calibration_windows": 189,
+            "calibration_assets": 22,
+            "fit_cutoff": 1794009600
+          },
+          "threshold": 74.21713998413345,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "유사 기준 미충족",
+          "matched": false,
+          "score": 71.42735481075945,
+          "counter_score": 91.08406470367493,
+          "margin": -19.656709892915472,
+          "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+          "reference": {
+            "case_id": "event-861720bab221797728fd",
+            "asset_id": "aria-ai",
+            "symbol": "ARIA",
+            "source": "Gate",
+            "pair": "ARIA_USDT",
+            "peak_time": 1792350000,
+            "phase_cutoff": 1792292400,
+            "historical_hours_before_peak": 16,
+            "known_at": 1792522800,
+            "rise_pct": 64.29849220546895,
+            "fall_pct": -37.595271426349356
+          },
+          "counter_reference": {
+            "case_id": "control-3bd251d627830118df8a",
+            "asset_id": "uniswap",
+            "symbol": "UNI",
+            "cutoff": 1793152800
+          },
+          "dimensions": [
+            {
+              "feature": "price_return_4h_pct",
+              "normalized_distance": 0.6599342514297776,
+              "similarity": 71.89473679241937,
+              "current_mean": -0.40541820880897567,
+              "reference_mean": 2.6042833957189546
+            },
+            {
+              "feature": "volume_ratio_4h",
+              "normalized_distance": 0.4054032590344057,
+              "similarity": 81.65218310967776,
+              "current_mean": 0.5489758260578843,
+              "reference_mean": 0.5286907037317717
+            },
+            {
+              "feature": "distance_vwap_pct",
+              "normalized_distance": 1.2342176732280132,
+              "similarity": 53.9501973316542,
+              "current_mean": 0.21718672113012297,
+              "reference_mean": 0.683057644567763
+            }
+          ],
+          "overlay": [
+            {
+              "relative_hour": -11,
+              "current": 100.0,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -10,
+              "current": 100.18607123870282,
+              "reference": 99.42643391521199
+            },
+            {
+              "relative_hour": -9,
+              "current": 100.47846889952154,
+              "reference": 98.30423940149626
+            },
+            {
+              "relative_hour": -8,
+              "current": 99.57469431153642,
+              "reference": 98.07980049875312
+            },
+            {
+              "relative_hour": -7,
+              "current": 99.89367357788412,
+              "reference": 98.95261845386536
+            },
+            {
+              "relative_hour": -6,
+              "current": 99.68102073365232,
+              "reference": 98.52867830423942
+            },
+            {
+              "relative_hour": -5,
+              "current": 99.14938862307284,
+              "reference": 97.58104738154614
+            },
+            {
+              "relative_hour": -4,
+              "current": 99.49494949494951,
+              "reference": 101.29675810473817
+            },
+            {
+              "relative_hour": -3,
+              "current": 98.6709197235513,
+              "reference": 103.49127182044889
+            },
+            {
+              "relative_hour": -2,
+              "current": 98.59117490696438,
+              "reference": 108.52867830423942
+            },
+            {
+              "relative_hour": -1,
+              "current": 98.75066454013823,
+              "reference": 105.71072319201996
+            },
+            {
+              "relative_hour": 0,
+              "current": 98.77724614566719,
+              "reference": 104.58852867830424
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "control-e4505a51803b5b6f3286",
+        "asset_id": "ondo-finance",
+        "cutoff": 1794448800,
+        "alert": false,
+        "assessable": true,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 8,
+            "reference_assets": 6,
+            "reference_phases": 35,
+            "calibration_windows": 216,
+            "calibration_assets": 22,
+            "fit_cutoff": 1794441600
+          },
+          "threshold": 75.05002828664547,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "유사 기준 미충족",
+          "matched": false,
+          "score": 72.22606305010451,
+          "counter_score": 87.1719621785646,
+          "margin": -14.945899128460084,
+          "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+          "reference": {
+            "case_id": "event-b92a7e5ec6b3bb262a47",
+            "asset_id": "kyo",
+            "symbol": "KYO",
+            "source": "KuCoin",
+            "pair": "KYO-USDT",
+            "peak_time": 1793905200,
+            "phase_cutoff": 1793869200,
+            "historical_hours_before_peak": 10,
+            "known_at": 1794078000,
+            "rise_pct": 148.77365101611773,
+            "fall_pct": -64.74647887323943
+          },
+          "counter_reference": {
+            "case_id": "control-1da3cacdde765a1eaa36",
+            "asset_id": "siren-2",
+            "symbol": "SIREN",
+            "cutoff": 1791338400
+          },
+          "dimensions": [
+            {
+              "feature": "price_return_4h_pct",
+              "normalized_distance": 0.2180259424236018,
+              "similarity": 89.67187858935,
+              "current_mean": -0.9942077463611745,
+              "reference_mean": -0.12940356067154546
+            },
+            {
+              "feature": "volume_ratio_4h",
+              "normalized_distance": 1.213351764552911,
+              "similarity": 54.51600366055159,
+              "current_mean": 1.1454839204783576,
+              "reference_mean": 1.2328063061807666
+            },
+            {
+              "feature": "distance_vwap_pct",
+              "normalized_distance": 0.3909367975961347,
+              "similarity": 82.24493335409916,
+              "current_mean": -0.6696695828565432,
+              "reference_mean": -0.10666787767306767
+            }
+          ],
+          "overlay": [
+            {
+              "relative_hour": -11,
+              "current": 100.0,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -10,
+              "current": 101.27717391304347,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -9,
+              "current": 102.09239130434781,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -8,
+              "current": 101.03260869565219,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -7,
+              "current": 100.13586956521738,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -6,
+              "current": 99.83695652173913,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -5,
+              "current": 99.89130434782608,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -4,
+              "current": 99.29347826086958,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -3,
+              "current": 97.52717391304347,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -2,
+              "current": 97.44565217391303,
+              "reference": 99.33867037939437
+            },
+            {
+              "relative_hour": -1,
+              "current": 97.82608695652173,
+              "reference": 99.33867037939437
+            },
+            {
+              "relative_hour": 0,
+              "current": 97.09239130434783,
+              "reference": 99.33867037939437
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "control-4cfedeb48c4e513f6d49",
+        "asset_id": "ondo-finance",
+        "cutoff": 1794880800,
+        "alert": false,
+        "assessable": true,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market_derivatives",
+          "support": {
+            "reference_events": 4,
+            "reference_assets": 3,
+            "reference_phases": 20,
+            "calibration_windows": 155,
+            "calibration_assets": 14,
+            "fit_cutoff": 1794873600
+          },
+          "threshold": 80.37100279330592,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "유사 기준 미충족",
+          "matched": false,
+          "score": 72.58173918605574,
+          "counter_score": 86.24029662835491,
+          "margin": -13.65855744229917,
+          "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+          "reference": {
+            "case_id": "event-861720bab221797728fd",
+            "asset_id": "aria-ai",
+            "symbol": "ARIA",
+            "source": "Gate",
+            "pair": "ARIA_USDT",
+            "peak_time": 1792350000,
+            "phase_cutoff": 1792292400,
+            "historical_hours_before_peak": 16,
+            "known_at": 1792522800,
+            "rise_pct": 64.29849220546895,
+            "fall_pct": -37.595271426349356
+          },
+          "counter_reference": {
+            "case_id": "control-5a637f930993f44b237f",
+            "asset_id": "uniswap",
+            "symbol": "UNI",
+            "cutoff": 1793584800
+          },
+          "dimensions": [
+            {
+              "feature": "price_return_4h_pct",
+              "normalized_distance": 0.683204864977232,
+              "similarity": 71.06306722233724,
+              "current_mean": 0.3329326976563666,
+              "reference_mean": 2.6042833957189546
+            },
+            {
+              "feature": "volume_ratio_4h",
+              "normalized_distance": 0.9264869177404007,
+              "similarity": 62.92394199401762,
+              "current_mean": 1.3126238942363784,
+              "reference_mean": 0.5286907037317717
+            },
+            {
+              "feature": "distance_vwap_pct",
+              "normalized_distance": 1.0716265914461698,
+              "similarity": 58.51931614589334,
+              "current_mean": 0.3714233625387216,
+              "reference_mean": 0.683057644567763
+            },
+            {
+              "feature": "oi_change_4h_pct",
+              "normalized_distance": 0.1727130846840328,
+              "similarity": 91.72671283404095,
+              "current_mean": -0.22785927511795498,
+              "reference_mean": -0.5947003917840569
+            },
+            {
+              "feature": "funding_8h_bps",
+              "normalized_distance": 0.4908728282828283,
+              "similarity": 78.23630294378864,
+              "current_mean": -0.9017666666666667,
+              "reference_mean": 1.0
+            }
+          ],
+          "overlay": [
+            {
+              "relative_hour": -11,
+              "current": 100.0,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -10,
+              "current": 99.05782975958414,
+              "reference": 99.42643391521199
+            },
+            {
+              "relative_hour": -9,
+              "current": 99.96751137102012,
+              "reference": 98.30423940149626
+            },
+            {
+              "relative_hour": -8,
+              "current": 99.48018193632228,
+              "reference": 98.07980049875312
+            },
+            {
+              "relative_hour": -7,
+              "current": 100.2923976608187,
+              "reference": 98.95261845386536
+            },
+            {
+              "relative_hour": -6,
+              "current": 100.48732943469784,
+              "reference": 98.52867830423942
+            },
+            {
+              "relative_hour": -5,
+              "current": 99.51267056530214,
+              "reference": 97.58104738154614
+            },
+            {
+              "relative_hour": -4,
+              "current": 99.83755685510071,
+              "reference": 101.29675810473817
+            },
+            {
+              "relative_hour": -3,
+              "current": 99.51267056530214,
+              "reference": 103.49127182044889
+            },
+            {
+              "relative_hour": -2,
+              "current": 99.87004548408058,
+              "reference": 108.52867830423942
+            },
+            {
+              "relative_hour": -1,
+              "current": 98.99285250162443,
+              "reference": 105.71072319201996
+            },
+            {
+              "relative_hour": 0,
+              "current": 99.44769330734242,
+              "reference": 104.58852867830424
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "control-56c465f2a319e95b9ab9",
+        "asset_id": "pepe",
+        "cutoff": 1790128800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 0,
+            "calibration_assets": 0,
+            "fit_cutoff": 1790121600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-38966a9fd13d25f62bad",
+        "asset_id": "pepe",
+        "cutoff": 1790560800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 20,
+            "calibration_assets": 20,
+            "fit_cutoff": 1790553600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-aad14e948bc7aa075104",
+        "asset_id": "pepe",
+        "cutoff": 1790992800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 42,
+            "calibration_assets": 20,
+            "fit_cutoff": 1790985600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-fa3298cc7b1585544841",
+        "asset_id": "pepe",
+        "cutoff": 1791424800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 63,
+            "calibration_assets": 20,
+            "fit_cutoff": 1791417600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-67aee8ba3888c60de471",
+        "asset_id": "pepe",
+        "cutoff": 1791856800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 86,
+            "calibration_assets": 20,
+            "fit_cutoff": 1791849600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-1f62ac0b8e1f51d5b422",
+        "asset_id": "pepe",
+        "cutoff": 1792288800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 107,
+            "calibration_assets": 20,
+            "fit_cutoff": 1792281600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-4c17f620c8de0280d634",
+        "asset_id": "pepe",
+        "cutoff": 1792720800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 2,
+            "reference_assets": 2,
+            "reference_phases": 10,
+            "calibration_windows": 126,
+            "calibration_assets": 20,
+            "fit_cutoff": 1792713600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-9dc41f80f05e82b70149",
+        "asset_id": "pepe",
+        "cutoff": 1793152800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 2,
+            "reference_assets": 2,
+            "reference_phases": 10,
+            "calibration_windows": 143,
+            "calibration_assets": 20,
+            "fit_cutoff": 1793145600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-c901e3828ee8d2c0b15e",
+        "asset_id": "pepe",
+        "cutoff": 1793584800,
+        "alert": false,
+        "assessable": true,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 4,
+            "reference_assets": 4,
+            "reference_phases": 17,
+            "calibration_windows": 163,
+            "calibration_assets": 20,
+            "fit_cutoff": 1793577600
+          },
+          "threshold": 74.24106074024547,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "유사 기준 미충족",
+          "matched": false,
+          "score": 72.85138518978268,
+          "counter_score": 88.09121187616786,
+          "margin": -15.239826686385186,
+          "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+          "reference": {
+            "case_id": "event-861720bab221797728fd",
+            "asset_id": "aria-ai",
+            "symbol": "ARIA",
+            "source": "Gate",
+            "pair": "ARIA_USDT",
+            "peak_time": 1792350000,
+            "phase_cutoff": 1792292400,
+            "historical_hours_before_peak": 16,
+            "known_at": 1792522800,
+            "rise_pct": 64.29849220546895,
+            "fall_pct": -37.595271426349356
+          },
+          "counter_reference": {
+            "case_id": "control-3ef1a990c9b8cab80278",
+            "asset_id": "impossible-cloud-network-token",
+            "symbol": "ICNT",
+            "cutoff": 1791424800
+          },
+          "dimensions": [
+            {
+              "feature": "price_return_4h_pct",
+              "normalized_distance": 0.6943387036546359,
+              "similarity": 70.66856396188818,
+              "current_mean": -0.23334509073202428,
+              "reference_mean": 2.6042833957189546
+            },
+            {
+              "feature": "volume_ratio_4h",
+              "normalized_distance": 0.3728423145600916,
+              "similarity": 82.9923992836888,
+              "current_mean": 0.6569691076375394,
+              "reference_mean": 0.5286907037317717
+            },
+            {
+              "feature": "distance_vwap_pct",
+              "normalized_distance": 1.0331243561177488,
+              "similarity": 59.656792098997435,
+              "current_mean": -1.6766434416242175,
+              "reference_mean": 0.683057644567763
+            }
+          ],
+          "overlay": [
+            {
+              "relative_hour": -11,
+              "current": 100.0,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -10,
+              "current": 98.56850715746421,
+              "reference": 99.42643391521199
+            },
+            {
+              "relative_hour": -9,
+              "current": 99.59100204498978,
+              "reference": 98.30423940149626
+            },
+            {
+              "relative_hour": -8,
+              "current": 99.79550102249489,
+              "reference": 98.07980049875312
+            },
+            {
+              "relative_hour": -7,
+              "current": 100.0,
+              "reference": 98.95261845386536
+            },
+            {
+              "relative_hour": -6,
+              "current": 100.20449897750512,
+              "reference": 98.52867830423942
+            },
+            {
+              "relative_hour": -5,
+              "current": 101.02249488752557,
+              "reference": 97.58104738154614
+            },
+            {
+              "relative_hour": -4,
+              "current": 100.0,
+              "reference": 101.29675810473817
+            },
+            {
+              "relative_hour": -3,
+              "current": 99.38650306748467,
+              "reference": 103.49127182044889
+            },
+            {
+              "relative_hour": -2,
+              "current": 99.79550102249489,
+              "reference": 108.52867830423942
+            },
+            {
+              "relative_hour": -1,
+              "current": 99.79550102249489,
+              "reference": 105.71072319201996
+            },
+            {
+              "relative_hour": 0,
+              "current": 100.0,
+              "reference": 104.58852867830424
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "control-21f4d93be6f2c5c618d4",
+        "asset_id": "pepe",
+        "cutoff": 1794016800,
+        "alert": false,
+        "assessable": true,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 5,
+            "reference_assets": 4,
+            "reference_phases": 22,
+            "calibration_windows": 189,
+            "calibration_assets": 22,
+            "fit_cutoff": 1794009600
+          },
+          "threshold": 74.21713998413345,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "유사 기준 미충족",
+          "matched": false,
+          "score": 67.0107335286023,
+          "counter_score": 86.64404108076343,
+          "margin": -19.633307552161128,
+          "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+          "reference": {
+            "case_id": "event-861720bab221797728fd",
+            "asset_id": "aria-ai",
+            "symbol": "ARIA",
+            "source": "Gate",
+            "pair": "ARIA_USDT",
+            "peak_time": 1792350000,
+            "phase_cutoff": 1792292400,
+            "historical_hours_before_peak": 16,
+            "known_at": 1792522800,
+            "rise_pct": 64.29849220546895,
+            "fall_pct": -37.595271426349356
+          },
+          "counter_reference": {
+            "case_id": "control-de4f2e1dbf0bab080980",
+            "asset_id": "kava",
+            "symbol": "KAVA",
+            "cutoff": 1792720800
+          },
+          "dimensions": [
+            {
+              "feature": "price_return_4h_pct",
+              "normalized_distance": 0.6483922874643414,
+              "similarity": 72.31083952896724,
+              "current_mean": -0.4738122988400706,
+              "reference_mean": 2.6042833957189546
+            },
+            {
+              "feature": "volume_ratio_4h",
+              "normalized_distance": 0.6350756835652446,
+              "similarity": 72.79391337386393,
+              "current_mean": 0.8873804663088115,
+              "reference_mean": 0.5286907037317717
+            },
+            {
+              "feature": "distance_vwap_pct",
+              "normalized_distance": 1.436237833027279,
+              "similarity": 48.766873931120934,
+              "current_mean": 0.8961666140860275,
+              "reference_mean": 0.683057644567763
+            }
+          ],
+          "overlay": [
+            {
+              "relative_hour": -11,
+              "current": 100.0,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -10,
+              "current": 99.41406250000001,
+              "reference": 99.42643391521199
+            },
+            {
+              "relative_hour": -9,
+              "current": 100.0,
+              "reference": 98.30423940149626
+            },
+            {
+              "relative_hour": -8,
+              "current": 98.828125,
+              "reference": 98.07980049875312
+            },
+            {
+              "relative_hour": -7,
+              "current": 98.828125,
+              "reference": 98.95261845386536
+            },
+            {
+              "relative_hour": -6,
+              "current": 99.02343749999999,
+              "reference": 98.52867830423942
+            },
+            {
+              "relative_hour": -5,
+              "current": 98.6328125,
+              "reference": 97.58104738154614
+            },
+            {
+              "relative_hour": -4,
+              "current": 97.46093749999999,
+              "reference": 101.29675810473817
+            },
+            {
+              "relative_hour": -3,
+              "current": 96.875,
+              "reference": 103.49127182044889
+            },
+            {
+              "relative_hour": -2,
+              "current": 97.46093749999999,
+              "reference": 108.52867830423942
+            },
+            {
+              "relative_hour": -1,
+              "current": 97.65625000000001,
+              "reference": 105.71072319201996
+            },
+            {
+              "relative_hour": 0,
+              "current": 97.8515625,
+              "reference": 104.58852867830424
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "control-200775620330c76e38e7",
+        "asset_id": "pepe",
+        "cutoff": 1794448800,
+        "alert": false,
+        "assessable": true,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 8,
+            "reference_assets": 6,
+            "reference_phases": 35,
+            "calibration_windows": 216,
+            "calibration_assets": 22,
+            "fit_cutoff": 1794441600
+          },
+          "threshold": 75.05002828664547,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "유사 기준 미충족",
+          "matched": false,
+          "score": 61.93941928182699,
+          "counter_score": 84.98503559955866,
+          "margin": -23.045616317731664,
+          "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+          "reference": {
+            "case_id": "event-107c5d06e03cd304b5de",
+            "asset_id": "gstock",
+            "symbol": "GSTOCK",
+            "source": "MEXC",
+            "pair": "GSTOCKUSDT",
+            "peak_time": 1793217600,
+            "phase_cutoff": 1793174400,
+            "historical_hours_before_peak": 12,
+            "known_at": 1793390400,
+            "rise_pct": 62.30628988149496,
+            "fall_pct": -47.16371805672564
+          },
+          "counter_reference": {
+            "case_id": "control-12e1851d051e0f1059f9",
+            "asset_id": "aave",
+            "symbol": "AAVE",
+            "cutoff": 1791856800
+          },
+          "dimensions": [
+            {
+              "feature": "price_return_4h_pct",
+              "normalized_distance": 0.8198242634142501,
+              "similarity": 66.37085665129075,
+              "current_mean": -2.9364626221806147,
+              "reference_mean": -4.022512350210581
+            },
+            {
+              "feature": "volume_ratio_4h",
+              "normalized_distance": 0.24160783575398556,
+              "similarity": 88.62077120470474,
+              "current_mean": 0.9180925988618608,
+              "reference_mean": 0.8652518187503335
+            },
+            {
+              "feature": "distance_vwap_pct",
+              "normalized_distance": 2.6672696714854287,
+              "similarity": 26.35176749232529,
+              "current_mean": -6.4601072765466085,
+              "reference_mean": 3.9164122707521956
+            }
+          ],
+          "overlay": [
+            {
+              "relative_hour": -11,
+              "current": 100.0,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -10,
+              "current": 100.20242914979758,
+              "reference": 98.7281399046105
+            },
+            {
+              "relative_hour": -9,
+              "current": 100.40485829959513,
+              "reference": 99.04610492845786
+            },
+            {
+              "relative_hour": -8,
+              "current": 100.0,
+              "reference": 99.54292527821941
+            },
+            {
+              "relative_hour": -7,
+              "current": 98.98785425101214,
+              "reference": 98.23131955484897
+            },
+            {
+              "relative_hour": -6,
+              "current": 97.36842105263158,
+              "reference": 95.62798092209857
+            },
+            {
+              "relative_hour": -5,
+              "current": 96.5587044534413,
+              "reference": 87.2019077901431
+            },
+            {
+              "relative_hour": -4,
+              "current": 94.53441295546558,
+              "reference": 88.93084260731318
+            },
+            {
+              "relative_hour": -3,
+              "current": 93.72469635627529,
+              "reference": 90.89825119236885
+            },
+            {
+              "relative_hour": -2,
+              "current": 91.49797570850203,
+              "reference": 90.60015898251191
+            },
+            {
+              "relative_hour": -1,
+              "current": 92.3076923076923,
+              "reference": 94.01828298887122
+            },
+            {
+              "relative_hour": 0,
+              "current": 92.3076923076923,
+              "reference": 91.65341812400636
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "control-4ccd048d9990f3ff3479",
+        "asset_id": "pepe",
+        "cutoff": 1794880800,
+        "alert": false,
+        "assessable": true,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 12,
+            "reference_assets": 7,
+            "reference_phases": 53,
+            "calibration_windows": 239,
+            "calibration_assets": 22,
+            "fit_cutoff": 1794873600
+          },
+          "threshold": 75.40557822322677,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "유사 기준 미충족",
+          "matched": false,
+          "score": 71.05453336146037,
+          "counter_score": 89.3687928983094,
+          "margin": -18.314259536849022,
+          "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+          "reference": {
+            "case_id": "event-b92a7e5ec6b3bb262a47",
+            "asset_id": "kyo",
+            "symbol": "KYO",
+            "source": "KuCoin",
+            "pair": "KYO-USDT",
+            "peak_time": 1793905200,
+            "phase_cutoff": 1793869200,
+            "historical_hours_before_peak": 10,
+            "known_at": 1794078000,
+            "rise_pct": 148.77365101611773,
+            "fall_pct": -64.74647887323943
+          },
+          "counter_reference": {
+            "case_id": "control-0b4fdb0c2e10ace41502",
+            "asset_id": "pendle",
+            "symbol": "PENDLE",
+            "cutoff": 1793152800
+          },
+          "dimensions": [
+            {
+              "feature": "price_return_4h_pct",
+              "normalized_distance": 0.23654183826069639,
+              "similarity": 88.8455320463844,
+              "current_mean": 1.0053995251751455,
+              "reference_mean": -0.12940356067154546
+            },
+            {
+              "feature": "volume_ratio_4h",
+              "normalized_distance": 1.2452847099298092,
+              "similarity": 53.65248737608796,
+              "current_mean": 1.0093286914907835,
+              "reference_mean": 1.2328063061807666
+            },
+            {
+              "feature": "distance_vwap_pct",
+              "normalized_distance": 0.4535721861419323,
+              "similarity": 79.70912674006857,
+              "current_mean": 1.663082321592796,
+              "reference_mean": -0.10666787767306767
+            }
+          ],
+          "overlay": [
+            {
+              "relative_hour": -11,
+              "current": 100.0,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -10,
+              "current": 98.96373056994817,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -9,
+              "current": 100.25906735751295,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -8,
+              "current": 100.0,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -7,
+              "current": 101.5544041450777,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -6,
+              "current": 101.81347150259066,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -5,
+              "current": 100.77720207253887,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -4,
+              "current": 101.03626943005179,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -3,
+              "current": 101.03626943005179,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -2,
+              "current": 101.29533678756475,
+              "reference": 99.33867037939437
+            },
+            {
+              "relative_hour": -1,
+              "current": 101.03626943005179,
+              "reference": 99.33867037939437
+            },
+            {
+              "relative_hour": 0,
+              "current": 102.07253886010363,
+              "reference": 99.33867037939437
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "control-0d4178e40d7bc14777c9",
+        "asset_id": "pieverse",
+        "cutoff": 1790128800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 0,
+            "calibration_assets": 0,
+            "fit_cutoff": 1790121600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-a5745c5ad9989ce29594",
+        "asset_id": "pieverse",
+        "cutoff": 1790560800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 20,
+            "calibration_assets": 20,
+            "fit_cutoff": 1790553600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-af110f4891542fddf855",
+        "asset_id": "pieverse",
+        "cutoff": 1790992800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 42,
+            "calibration_assets": 20,
+            "fit_cutoff": 1790985600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-5f02c38f6ead2d46a074",
+        "asset_id": "pieverse",
+        "cutoff": 1791424800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 63,
+            "calibration_assets": 20,
+            "fit_cutoff": 1791417600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-c8154c261f1d9f9c9e61",
+        "asset_id": "pieverse",
+        "cutoff": 1791856800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 86,
+            "calibration_assets": 20,
+            "fit_cutoff": 1791849600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-780e481039acb8761119",
+        "asset_id": "pieverse",
+        "cutoff": 1792288800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 107,
+            "calibration_assets": 20,
+            "fit_cutoff": 1792281600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-b624bf820e8810b68331",
+        "asset_id": "pieverse",
+        "cutoff": 1792720800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 2,
+            "reference_assets": 2,
+            "reference_phases": 10,
+            "calibration_windows": 126,
+            "calibration_assets": 20,
+            "fit_cutoff": 1792713600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-64661fd5a66616ac6a2a",
+        "asset_id": "pieverse",
+        "cutoff": 1793152800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 2,
+            "reference_assets": 2,
+            "reference_phases": 10,
+            "calibration_windows": 143,
+            "calibration_assets": 20,
+            "fit_cutoff": 1793145600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-8dc62cb426c57796df98",
+        "asset_id": "pieverse",
+        "cutoff": 1793584800,
+        "alert": false,
+        "assessable": true,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 4,
+            "reference_assets": 4,
+            "reference_phases": 17,
+            "calibration_windows": 163,
+            "calibration_assets": 20,
+            "fit_cutoff": 1793577600
+          },
+          "threshold": 74.24106074024547,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "유사 기준 미충족",
+          "matched": false,
+          "score": 58.103021119529565,
+          "counter_score": 76.99489255953877,
+          "margin": -18.891871440009204,
+          "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+          "reference": {
+            "case_id": "event-861720bab221797728fd",
+            "asset_id": "aria-ai",
+            "symbol": "ARIA",
+            "source": "Gate",
+            "pair": "ARIA_USDT",
+            "peak_time": 1792350000,
+            "phase_cutoff": 1792292400,
+            "historical_hours_before_peak": 16,
+            "known_at": 1792522800,
+            "rise_pct": 64.29849220546895,
+            "fall_pct": -37.595271426349356
+          },
+          "counter_reference": {
+            "case_id": "control-c8b6025705f05e6bffad",
+            "asset_id": "worldcoin-wld",
+            "symbol": "WLD",
+            "cutoff": 1790992800
+          },
+          "dimensions": [
+            {
+              "feature": "price_return_4h_pct",
+              "normalized_distance": 0.6319683605265519,
+              "similarity": 72.90709837874107,
+              "current_mean": -0.5976164312732494,
+              "reference_mean": 2.6042833957189546
+            },
+            {
+              "feature": "volume_ratio_4h",
+              "normalized_distance": 1.4389270073636438,
+              "similarity": 48.70134668162251,
+              "current_mean": 2.205938589388988,
+              "reference_mean": 0.5286907037317717
+            },
+            {
+              "feature": "distance_vwap_pct",
+              "normalized_distance": 1.2877345128910096,
+              "similarity": 52.525718694592086,
+              "current_mean": -0.7368251232312032,
+              "reference_mean": 0.683057644567763
+            }
+          ],
+          "overlay": [
+            {
+              "relative_hour": -11,
+              "current": 100.0,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -10,
+              "current": 101.44900613041055,
+              "reference": 99.42643391521199
+            },
+            {
+              "relative_hour": -9,
+              "current": 99.10830391974734,
+              "reference": 98.30423940149626
+            },
+            {
+              "relative_hour": -8,
+              "current": 99.21976592977893,
+              "reference": 98.07980049875312
+            },
+            {
+              "relative_hour": -7,
+              "current": 97.98439531859557,
+              "reference": 98.95261845386536
+            },
+            {
+              "relative_hour": -6,
+              "current": 96.7025822032324,
+              "reference": 98.52867830423942
+            },
+            {
+              "relative_hour": -5,
+              "current": 96.90692922162361,
+              "reference": 97.58104738154614
+            },
+            {
+              "relative_hour": -4,
+              "current": 96.65613969905257,
+              "reference": 101.29675810473817
+            },
+            {
+              "relative_hour": -3,
+              "current": 96.3031766672859,
+              "reference": 103.49127182044889
+            },
+            {
+              "relative_hour": -2,
+              "current": 96.92550622329557,
+              "reference": 108.52867830423942
+            },
+            {
+              "relative_hour": -1,
+              "current": 97.27846925506223,
+              "reference": 105.71072319201996
+            },
+            {
+              "relative_hour": 0,
+              "current": 96.92550622329557,
+              "reference": 104.58852867830424
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "control-d5d13194bc3343b8788a",
+        "asset_id": "pieverse",
+        "cutoff": 1794016800,
+        "alert": false,
+        "assessable": true,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 5,
+            "reference_assets": 4,
+            "reference_phases": 22,
+            "calibration_windows": 189,
+            "calibration_assets": 22,
+            "fit_cutoff": 1794009600
+          },
+          "threshold": 74.21713998413345,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "유사 기준 미충족",
+          "matched": false,
+          "score": 70.3500673380327,
+          "counter_score": 86.99560828492078,
+          "margin": -16.645540946888076,
+          "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+          "reference": {
+            "case_id": "event-861720bab221797728fd",
+            "asset_id": "aria-ai",
+            "symbol": "ARIA",
+            "source": "Gate",
+            "pair": "ARIA_USDT",
+            "peak_time": 1792350000,
+            "phase_cutoff": 1792306800,
+            "historical_hours_before_peak": 12,
+            "known_at": 1792522800,
+            "rise_pct": 64.29849220546895,
+            "fall_pct": -37.595271426349356
+          },
+          "counter_reference": {
+            "case_id": "control-4bb1b685e3493bbf2e9b",
+            "asset_id": "floki",
+            "symbol": "FLOKI",
+            "cutoff": 1790128800
+          },
+          "dimensions": [
+            {
+              "feature": "price_return_4h_pct",
+              "normalized_distance": 0.7725566985709802,
+              "similarity": 67.95813383714983,
+              "current_mean": -0.24191469060334445,
+              "reference_mean": 1.4399046656205716
+            },
+            {
+              "feature": "volume_ratio_4h",
+              "normalized_distance": 0.4186905135008758,
+              "similarity": 81.11151443155255,
+              "current_mean": 0.7023201977173311,
+              "reference_mean": 0.44904394883819704
+            },
+            {
+              "feature": "distance_vwap_pct",
+              "normalized_distance": 1.1343700282781426,
+              "similarity": 56.7119627570322,
+              "current_mean": 1.7535492421788756,
+              "reference_mean": 2.7744407179275807
+            }
+          ],
+          "overlay": [
+            {
+              "relative_hour": -11,
+              "current": 100.0,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -10,
+              "current": 99.77567117736452,
+              "reference": 99.57157258064517
+            },
+            {
+              "relative_hour": -9,
+              "current": 100.10854620450105,
+              "reference": 98.61391129032258
+            },
+            {
+              "relative_hour": -8,
+              "current": 100.91902453144223,
+              "reference": 102.36895161290323
+            },
+            {
+              "relative_hour": -7,
+              "current": 99.94934510456618,
+              "reference": 104.5866935483871
+            },
+            {
+              "relative_hour": -6,
+              "current": 98.74086402778784,
+              "reference": 109.67741935483872
+            },
+            {
+              "relative_hour": -5,
+              "current": 100.34734785440335,
+              "reference": 106.82963709677418
+            },
+            {
+              "relative_hour": -4,
+              "current": 100.54996743613864,
+              "reference": 105.69556451612902
+            },
+            {
+              "relative_hour": -3,
+              "current": 100.74535060424054,
+              "reference": 104.1834677419355
+            },
+            {
+              "relative_hour": -2,
+              "current": 100.77429625877417,
+              "reference": 102.9233870967742
+            },
+            {
+              "relative_hour": -1,
+              "current": 101.44728272668067,
+              "reference": 103.3266129032258
+            },
+            {
+              "relative_hour": 0,
+              "current": 101.07098921774369,
+              "reference": 105.89717741935485
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "control-da357bf9a764b210d005",
+        "asset_id": "pieverse",
+        "cutoff": 1794448800,
+        "alert": false,
+        "assessable": true,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 8,
+            "reference_assets": 6,
+            "reference_phases": 35,
+            "calibration_windows": 216,
+            "calibration_assets": 22,
+            "fit_cutoff": 1794441600
+          },
+          "threshold": 75.05002828664547,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "유사 기준 미충족",
+          "matched": false,
+          "score": 64.87927441475033,
+          "counter_score": 84.72732841840673,
+          "margin": -19.8480540036564,
+          "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+          "reference": {
+            "case_id": "event-861720bab221797728fd",
+            "asset_id": "aria-ai",
+            "symbol": "ARIA",
+            "source": "Gate",
+            "pair": "ARIA_USDT",
+            "peak_time": 1792350000,
+            "phase_cutoff": 1792292400,
+            "historical_hours_before_peak": 16,
+            "known_at": 1792522800,
+            "rise_pct": 64.29849220546895,
+            "fall_pct": -37.595271426349356
+          },
+          "counter_reference": {
+            "case_id": "control-043dd5d3d8053328e80f",
+            "asset_id": "bulla-3",
+            "symbol": "BULLA",
+            "cutoff": 1790128800
+          },
+          "dimensions": [
+            {
+              "feature": "price_return_4h_pct",
+              "normalized_distance": 0.6996859862609962,
+              "similarity": 70.47987392757985,
+              "current_mean": -1.4808125348625476,
+              "reference_mean": 2.6042833957189546
+            },
+            {
+              "feature": "volume_ratio_4h",
+              "normalized_distance": 0.47976217539325366,
+              "similarity": 78.67214063591432,
+              "current_mean": 0.427507636676725,
+              "reference_mean": 0.5286907037317717
+            },
+            {
+              "feature": "distance_vwap_pct",
+              "normalized_distance": 1.9675232740906976,
+              "similarity": 37.39019667018684,
+              "current_mean": -6.99664451671714,
+              "reference_mean": 0.683057644567763
+            }
+          ],
+          "overlay": [
+            {
+              "relative_hour": -11,
+              "current": 100.0,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -10,
+              "current": 98.91803675048357,
+              "reference": 99.42643391521199
+            },
+            {
+              "relative_hour": -9,
+              "current": 101.0698742746615,
+              "reference": 98.30423940149626
+            },
+            {
+              "relative_hour": -8,
+              "current": 97.89651837524177,
+              "reference": 98.07980049875312
+            },
+            {
+              "relative_hour": -7,
+              "current": 98.57954545454545,
+              "reference": 98.95261845386536
+            },
+            {
+              "relative_hour": -6,
+              "current": 97.43109284332688,
+              "reference": 98.52867830423942
+            },
+            {
+              "relative_hour": -5,
+              "current": 96.76015473887813,
+              "reference": 97.58104738154614
+            },
+            {
+              "relative_hour": -4,
+              "current": 97.9992746615087,
+              "reference": 101.29675810473817
+            },
+            {
+              "relative_hour": -3,
+              "current": 97.58220502901354,
+              "reference": 103.49127182044889
+            },
+            {
+              "relative_hour": -2,
+              "current": 98.99057059961315,
+              "reference": 108.52867830423942
+            },
+            {
+              "relative_hour": -1,
+              "current": 98.22896518375242,
+              "reference": 105.71072319201996
+            },
+            {
+              "relative_hour": 0,
+              "current": 96.70575435203095,
+              "reference": 104.58852867830424
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "control-9a3ad5970ca3d6c6a551",
+        "asset_id": "pieverse",
+        "cutoff": 1794880800,
+        "alert": false,
+        "assessable": true,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market_derivatives",
+          "support": {
+            "reference_events": 4,
+            "reference_assets": 3,
+            "reference_phases": 20,
+            "calibration_windows": 155,
+            "calibration_assets": 14,
+            "fit_cutoff": 1794873600
+          },
+          "threshold": 80.37100279330592,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "유사 기준 미충족",
+          "matched": false,
+          "score": 65.80237702564493,
+          "counter_score": 81.31664556850316,
+          "margin": -15.514268542858233,
+          "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+          "reference": {
+            "case_id": "event-861720bab221797728fd",
+            "asset_id": "aria-ai",
+            "symbol": "ARIA",
+            "source": "Gate",
+            "pair": "ARIA_USDT",
+            "peak_time": 1792350000,
+            "phase_cutoff": 1792306800,
+            "historical_hours_before_peak": 12,
+            "known_at": 1792522800,
+            "rise_pct": 64.29849220546895,
+            "fall_pct": -37.595271426349356
+          },
+          "counter_reference": {
+            "case_id": "control-ad7462eafaf40904e9d2",
+            "asset_id": "evaa-protocol",
+            "symbol": "EVAA",
+            "cutoff": 1790560800
+          },
+          "dimensions": [
+            {
+              "feature": "price_return_4h_pct",
+              "normalized_distance": 1.0217516767367782,
+              "similarity": 59.99698719950002,
+              "current_mean": 1.2052860370273264,
+              "reference_mean": 1.4399046656205716
+            },
+            {
+              "feature": "volume_ratio_4h",
+              "normalized_distance": 1.2738086730248253,
+              "similarity": 52.8927273113146,
+              "current_mean": 1.6755551260299801,
+              "reference_mean": 0.44904394883819704
+            },
+            {
+              "feature": "distance_vwap_pct",
+              "normalized_distance": 1.5129572518464336,
+              "similarity": 46.9316158398504,
+              "current_mean": 4.10784941920022,
+              "reference_mean": 2.7744407179275807
+            },
+            {
+              "feature": "oi_change_4h_pct",
+              "normalized_distance": 0.2960748107112664,
+              "similarity": 86.23988560028141,
+              "current_mean": 0.49381726022028527,
+              "reference_mean": -1.1147295231298788
+            },
+            {
+              "feature": "funding_8h_bps",
+              "normalized_distance": 0.0,
+              "similarity": 100.0,
+              "current_mean": 1.0,
+              "reference_mean": 1.0
+            }
+          ],
+          "overlay": [
+            {
+              "relative_hour": -11,
+              "current": 100.0,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -10,
+              "current": 101.28426395939087,
+              "reference": 99.57157258064517
+            },
+            {
+              "relative_hour": -9,
+              "current": 106.35025380710661,
+              "reference": 98.61391129032258
+            },
+            {
+              "relative_hour": -8,
+              "current": 106.21319796954316,
+              "reference": 102.36895161290323
+            },
+            {
+              "relative_hour": -7,
+              "current": 102.64974619289342,
+              "reference": 104.5866935483871
+            },
+            {
+              "relative_hour": -6,
+              "current": 101.88324873096445,
+              "reference": 109.67741935483872
+            },
+            {
+              "relative_hour": -5,
+              "current": 102.32994923857868,
+              "reference": 106.82963709677418
+            },
+            {
+              "relative_hour": -4,
+              "current": 102.09644670050761,
+              "reference": 105.69556451612902
+            },
+            {
+              "relative_hour": -3,
+              "current": 100.39086294416244,
+              "reference": 104.1834677419355
+            },
+            {
+              "relative_hour": -2,
+              "current": 99.54314720812182,
+              "reference": 102.9233870967742
+            },
+            {
+              "relative_hour": -1,
+              "current": 100.09644670050761,
+              "reference": 103.3266129032258
+            },
+            {
+              "relative_hour": 0,
+              "current": 100.89340101522843,
+              "reference": 105.89717741935485
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "control-1824389f0434ba43f311",
+        "asset_id": "shiba-inu",
+        "cutoff": 1790128800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 0,
+            "calibration_assets": 0,
+            "fit_cutoff": 1790121600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-2f310c5efe210b1bf683",
+        "asset_id": "shiba-inu",
+        "cutoff": 1790560800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 20,
+            "calibration_assets": 20,
+            "fit_cutoff": 1790553600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-c86550c23c0ee6739214",
+        "asset_id": "shiba-inu",
+        "cutoff": 1790992800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 42,
+            "calibration_assets": 20,
+            "fit_cutoff": 1790985600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-ffb1b4e5dc2b6bbce1bd",
+        "asset_id": "shiba-inu",
+        "cutoff": 1791424800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 63,
+            "calibration_assets": 20,
+            "fit_cutoff": 1791417600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-8437a6c50d8fe003543f",
+        "asset_id": "shiba-inu",
+        "cutoff": 1791856800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 86,
+            "calibration_assets": 20,
+            "fit_cutoff": 1791849600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-33adb922ef1e885434e5",
+        "asset_id": "shiba-inu",
+        "cutoff": 1792288800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 0,
+            "reference_assets": 0,
+            "reference_phases": 0,
+            "calibration_windows": 107,
+            "calibration_assets": 20,
+            "fit_cutoff": 1792281600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-1d181d1d236d52b726fb",
+        "asset_id": "shiba-inu",
+        "cutoff": 1792720800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 2,
+            "reference_assets": 2,
+            "reference_phases": 10,
+            "calibration_windows": 126,
+            "calibration_assets": 20,
+            "fit_cutoff": 1792713600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-2be0372e4fe3392cbd22",
+        "asset_id": "shiba-inu",
+        "cutoff": 1793152800,
+        "alert": false,
+        "assessable": false,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 2,
+            "reference_assets": 2,
+            "reference_phases": 10,
+            "calibration_windows": 143,
+            "calibration_assets": 20,
+            "fit_cutoff": 1793145600
+          },
+          "threshold": null,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "판정 불가",
+          "score": null,
+          "matched": false,
+          "reason": "해당 시각 이전에 확정된 참조 사례·비교군 또는 12h 연속 지표가 부족합니다."
+        }
+      },
+      {
+        "case_id": "control-cb8e5f4b65d375088ccd",
+        "asset_id": "shiba-inu",
+        "cutoff": 1793584800,
+        "alert": false,
+        "assessable": true,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 4,
+            "reference_assets": 4,
+            "reference_phases": 17,
+            "calibration_windows": 163,
+            "calibration_assets": 20,
+            "fit_cutoff": 1793577600
+          },
+          "threshold": 74.24106074024547,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "유사 기준 미충족",
+          "matched": false,
+          "score": 71.26989982927992,
+          "counter_score": 90.62600179021645,
+          "margin": -19.356101960936527,
+          "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+          "reference": {
+            "case_id": "event-861720bab221797728fd",
+            "asset_id": "aria-ai",
+            "symbol": "ARIA",
+            "source": "Gate",
+            "pair": "ARIA_USDT",
+            "peak_time": 1792350000,
+            "phase_cutoff": 1792292400,
+            "historical_hours_before_peak": 16,
+            "known_at": 1792522800,
+            "rise_pct": 64.29849220546895,
+            "fall_pct": -37.595271426349356
+          },
+          "counter_reference": {
+            "case_id": "control-80f07c05536553e7752b",
+            "asset_id": "kava",
+            "symbol": "KAVA",
+            "cutoff": 1790560800
+          },
+          "dimensions": [
+            {
+              "feature": "price_return_4h_pct",
+              "normalized_distance": 0.5639001420627479,
+              "similarity": 75.43113455804003,
+              "current_mean": -0.06157799609707212,
+              "reference_mean": 2.6042833957189546
+            },
+            {
+              "feature": "volume_ratio_4h",
+              "normalized_distance": 0.6097369723369749,
+              "similarity": 73.72203226857725,
+              "current_mean": 0.8720083628732679,
+              "reference_mean": 0.5286907037317717
+            },
+            {
+              "feature": "distance_vwap_pct",
+              "normalized_distance": 1.039686871056693,
+              "similarity": 59.461363605262754,
+              "current_mean": -0.020858563320833023,
+              "reference_mean": 0.683057644567763
+            }
+          ],
+          "overlay": [
+            {
+              "relative_hour": -11,
+              "current": 100.0,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -10,
+              "current": 99.80903882877149,
+              "reference": 99.42643391521199
+            },
+            {
+              "relative_hour": -9,
+              "current": 99.74538510502866,
+              "reference": 98.30423940149626
+            },
+            {
+              "relative_hour": -8,
+              "current": 99.4907702100573,
+              "reference": 98.07980049875312
+            },
+            {
+              "relative_hour": -7,
+              "current": 99.21493740717166,
+              "reference": 98.95261845386536
+            },
+            {
+              "relative_hour": -6,
+              "current": 99.27859113091449,
+              "reference": 98.52867830423942
+            },
+            {
+              "relative_hour": -5,
+              "current": 99.42711648631445,
+              "reference": 97.58104738154614
+            },
+            {
+              "relative_hour": -4,
+              "current": 99.4907702100573,
+              "reference": 101.29675810473817
+            },
+            {
+              "relative_hour": -3,
+              "current": 99.13006577551455,
+              "reference": 103.49127182044889
+            },
+            {
+              "relative_hour": -2,
+              "current": 99.87269255251434,
+              "reference": 108.52867830423942
+            },
+            {
+              "relative_hour": -1,
+              "current": 99.25737322300023,
+              "reference": 105.71072319201996
+            },
+            {
+              "relative_hour": 0,
+              "current": 99.83025673668577,
+              "reference": 104.58852867830424
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "control-44533430f366c0449050",
+        "asset_id": "shiba-inu",
+        "cutoff": 1794016800,
+        "alert": false,
+        "assessable": true,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 5,
+            "reference_assets": 4,
+            "reference_phases": 22,
+            "calibration_windows": 189,
+            "calibration_assets": 22,
+            "fit_cutoff": 1794009600
+          },
+          "threshold": 74.21713998413345,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "유사 기준 미충족",
+          "matched": false,
+          "score": 68.850469547867,
+          "counter_score": 90.4329617449374,
+          "margin": -21.58249219707041,
+          "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+          "reference": {
+            "case_id": "event-861720bab221797728fd",
+            "asset_id": "aria-ai",
+            "symbol": "ARIA",
+            "source": "Gate",
+            "pair": "ARIA_USDT",
+            "peak_time": 1792350000,
+            "phase_cutoff": 1792292400,
+            "historical_hours_before_peak": 16,
+            "known_at": 1792522800,
+            "rise_pct": 64.29849220546895,
+            "fall_pct": -37.595271426349356
+          },
+          "counter_reference": {
+            "case_id": "control-392c86a03207c9e9490f",
+            "asset_id": "kava",
+            "symbol": "KAVA",
+            "cutoff": 1790128800
+          },
+          "dimensions": [
+            {
+              "feature": "price_return_4h_pct",
+              "normalized_distance": 0.6664534891356476,
+              "similarity": 71.6607688832092,
+              "current_mean": -0.33725522035205624,
+              "reference_mean": 2.6042833957189546
+            },
+            {
+              "feature": "volume_ratio_4h",
+              "normalized_distance": 0.6019210910827306,
+              "similarity": 74.01069726906091,
+              "current_mean": 0.6237037346834177,
+              "reference_mean": 0.5286907037317717
+            },
+            {
+              "feature": "distance_vwap_pct",
+              "normalized_distance": 1.1955822492565766,
+              "similarity": 55.002523244881175,
+              "current_mean": 0.04960470938995728,
+              "reference_mean": 0.683057644567763
+            }
+          ],
+          "overlay": [
+            {
+              "relative_hour": -11,
+              "current": 100.0,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -10,
+              "current": 100.34896401308615,
+              "reference": 99.42643391521199
+            },
+            {
+              "relative_hour": -9,
+              "current": 100.63249727371866,
+              "reference": 98.30423940149626
+            },
+            {
+              "relative_hour": -8,
+              "current": 99.93456924754636,
+              "reference": 98.07980049875312
+            },
+            {
+              "relative_hour": -7,
+              "current": 100.19629225736098,
+              "reference": 98.95261845386536
+            },
+            {
+              "relative_hour": -6,
+              "current": 100.21810250817884,
+              "reference": 98.52867830423942
+            },
+            {
+              "relative_hour": -5,
+              "current": 99.78189749182116,
+              "reference": 97.58104738154614
+            },
+            {
+              "relative_hour": -4,
+              "current": 99.69465648854961,
+              "reference": 101.29675810473817
+            },
+            {
+              "relative_hour": -3,
+              "current": 98.93129770992367,
+              "reference": 103.49127182044889
+            },
+            {
+              "relative_hour": -2,
+              "current": 99.1275899672846,
+              "reference": 108.52867830423942
+            },
+            {
+              "relative_hour": -1,
+              "current": 99.10577971646674,
+              "reference": 105.71072319201996
+            },
+            {
+              "relative_hour": 0,
+              "current": 99.10577971646674,
+              "reference": 104.58852867830424
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "control-36576badf1034835c47c",
+        "asset_id": "shiba-inu",
+        "cutoff": 1794448800,
+        "alert": false,
+        "assessable": true,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 8,
+            "reference_assets": 6,
+            "reference_phases": 35,
+            "calibration_windows": 216,
+            "calibration_assets": 22,
+            "fit_cutoff": 1794441600
+          },
+          "threshold": 75.05002828664547,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "유사 기준 미충족",
+          "matched": false,
+          "score": 75.18069757208863,
+          "counter_score": 89.5581061770798,
+          "margin": -14.37740860499116,
+          "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+          "reference": {
+            "case_id": "event-b92a7e5ec6b3bb262a47",
+            "asset_id": "kyo",
+            "symbol": "KYO",
+            "source": "KuCoin",
+            "pair": "KYO-USDT",
+            "peak_time": 1793905200,
+            "phase_cutoff": 1793869200,
+            "historical_hours_before_peak": 10,
+            "known_at": 1794078000,
+            "rise_pct": 148.77365101611773,
+            "fall_pct": -64.74647887323943
+          },
+          "counter_reference": {
+            "case_id": "control-5dd789c40629cc6938d8",
+            "asset_id": "siren-2",
+            "symbol": "SIREN",
+            "cutoff": 1791597600
+          },
+          "dimensions": [
+            {
+              "feature": "price_return_4h_pct",
+              "normalized_distance": 0.1489656296765696,
+              "similarity": 92.82234255915948,
+              "current_mean": -0.7171195595284711,
+              "reference_mean": -0.12940356067154546
+            },
+            {
+              "feature": "volume_ratio_4h",
+              "normalized_distance": 1.1384916534282308,
+              "similarity": 56.59521037473599,
+              "current_mean": 1.0957567702477125,
+              "reference_mean": 1.2328063061807666
+            },
+            {
+              "feature": "distance_vwap_pct",
+              "normalized_distance": 0.2778421258182607,
+              "similarity": 87.0296724438506,
+              "current_mean": -0.48276209339327414,
+              "reference_mean": -0.10666787767306767
+            }
+          ],
+          "overlay": [
+            {
+              "relative_hour": -11,
+              "current": 100.0,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -10,
+              "current": 100.65022421524662,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -9,
+              "current": 100.33632286995517,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -8,
+              "current": 100.33632286995517,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -7,
+              "current": 99.73094170403587,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -6,
+              "current": 99.64125560538118,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -5,
+              "current": 99.50672645739911,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -4,
+              "current": 98.99103139013454,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -3,
+              "current": 97.86995515695067,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -2,
+              "current": 97.98206278026906,
+              "reference": 99.33867037939437
+            },
+            {
+              "relative_hour": -1,
+              "current": 97.71300448430493,
+              "reference": 99.33867037939437
+            },
+            {
+              "relative_hour": 0,
+              "current": 97.35426008968611,
+              "reference": 99.33867037939437
+            }
+          ]
+        }
+      },
+      {
+        "case_id": "control-8de6edba2c524648de4b",
+        "asset_id": "shiba-inu",
+        "cutoff": 1794880800,
+        "alert": false,
+        "assessable": true,
+        "result": {
+          "model_version": "causal-sequence-v1",
+          "profile": "market",
+          "support": {
+            "reference_events": 12,
+            "reference_assets": 7,
+            "reference_phases": 53,
+            "calibration_windows": 239,
+            "calibration_assets": 22,
+            "fit_cutoff": 1794873600
+          },
+          "threshold": 75.40557822322677,
+          "notice": "과거 시장 사건 전개 구간과의 거리 기반 유사도이며 범죄 확률·향후 수익률·매매 지시가 아닙니다.",
+          "state": "유사 기준 미충족",
+          "matched": false,
+          "score": 75.18054662683068,
+          "counter_score": 92.50194692227561,
+          "margin": -17.32140029544493,
+          "reason": "점수 또는 비교군 대비 차이가 보정 기준을 충족하지 않았습니다.",
+          "reference": {
+            "case_id": "event-b92a7e5ec6b3bb262a47",
+            "asset_id": "kyo",
+            "symbol": "KYO",
+            "source": "KuCoin",
+            "pair": "KYO-USDT",
+            "peak_time": 1793905200,
+            "phase_cutoff": 1793869200,
+            "historical_hours_before_peak": 10,
+            "known_at": 1794078000,
+            "rise_pct": 148.77365101611773,
+            "fall_pct": -64.74647887323943
+          },
+          "counter_reference": {
+            "case_id": "control-eba59b7a71a343374c7d",
+            "asset_id": "siren-2",
+            "symbol": "SIREN",
+            "cutoff": 1791943200
+          },
+          "dimensions": [
+            {
+              "feature": "price_return_4h_pct",
+              "normalized_distance": 0.12797804740779373,
+              "similarity": 93.80152954078558,
+              "current_mean": 0.05673915525706933,
+              "reference_mean": -0.12940356067154546
+            },
+            {
+              "feature": "volume_ratio_4h",
+              "normalized_distance": 1.223264516369096,
+              "similarity": 54.24647035935497,
+              "current_mean": 1.1079924053787458,
+              "reference_mean": 1.2328063061807666
+            },
+            {
+              "feature": "distance_vwap_pct",
+              "normalized_distance": 0.15029164215550345,
+              "similarity": 92.76082116366896,
+              "current_mean": -0.3743844628677486,
+              "reference_mean": -0.10666787767306767
+            }
+          ],
+          "overlay": [
+            {
+              "relative_hour": -11,
+              "current": 100.0,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -10,
+              "current": 98.97330595482548,
+              "reference": 100.0
+            },
+            {
+              "relative_hour": -9,
+              "current": 99.82032854209447,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -8,
+              "current": 98.89630390143739,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -7,
+              "current": 99.5893223819302,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -6,
+              "current": 99.7946611909651,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -5,
+              "current": 99.12731006160165,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -4,
+              "current": 99.2299794661191,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -3,
+              "current": 99.12731006160165,
+              "reference": 100.41768186564568
+            },
+            {
+              "relative_hour": -2,
+              "current": 99.07597535934293,
+              "reference": 99.33867037939437
+            },
+            {
+              "relative_hour": -1,
+              "current": 98.69096509240246,
+              "reference": 99.33867037939437
+            },
+            {
+              "relative_hour": 0,
+              "current": 99.17864476386036,
+              "reference": 99.33867037939437
+            }
+          ]
+        }
+      }
+    ],
+    "method": "고정 SHA-256 자산 분리. holdout 자산은 참조·정규화·기준 보정에 미사용. 매 시점 직전 UTC 일 경계까지 라벨이 확정된 reference 자료만 사용. 현재 자산 자체 참조도 제외.",
+    "limitations": [
+      "라벨은 +50%/24h 이후 -30%/48h 시장 사건 정의입니다. 범죄/조작 정답이나 안전 자산 정답이 아닙니다.",
+      "현재 상장·시총·조회 가능 자산을 선택해 생존 편향이 있습니다. 원래 상폐된 전체 자산을 포함하지 못합니다.",
+      "API는 현재 조회한 과거 자료입니다. 당시 API 지연·정정 시점·체결 비용을 복원한 실시간 성과가 아닙니다.",
+      "비교 시점의 표본 비율은 실제 시장 발생률이 아닙니다. 표본 정밀도를 범죄 확률로 해석하지 않습니다.",
+      "모델 초기의 참조 부족은 미판정이며, 전체 놓침과 평가 가능 구간의 놓침을 함께 보고합니다."
+    ]
+  },
+  "errors": [],
+  "notice": "시장 사건 정의에 따른 시계열 유사도 연구입니다. 범죄·조작 정답으로 학습하거나 범죄 확률을 계산한 것이 아닙니다."
+}

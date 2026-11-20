@@ -39,7 +39,7 @@ async def lifespan(application):
             service.monitoring.stop()
         if not factory:get_runtime.cache_clear()
 
-app = FastAPI(title="CRIME COIN DETECTOR · 공개 데이터 행동 레이더", version="2.0.0",lifespan=lifespan,
+app = FastAPI(title="CRIME COIN DETECTOR · 공개 데이터 행동 레이더", version="3.0.0",lifespan=lifespan,
               description="공개 데이터 기반 관찰 계획, 제약 판단·재계획, 실행 로그. 투자 조언이나 범죄 판단을 하지 않습니다.")
 app.add_middleware(CORSMiddleware, allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"],
                    allow_methods=["GET", "POST", "PUT", "DELETE"], allow_headers=["Content-Type"])
@@ -419,6 +419,34 @@ def detector_backtests(service:Service):
 def detector_saved_backtest(identifier:str,service:Service):
     value=service.detector.store.backtest(identifier)
     return Success(data=value) if value else api_error(404,"NOT_FOUND","저장한 재생 결과가 없습니다.")
+
+
+@app.get('/api/patterns/status')
+def patterns_status(service:Service):return Success(data=service.detector.patterns.status())
+
+
+@app.get('/api/patterns/cases')
+def patterns_cases(service:Service):
+    patterns=service.detector.patterns
+    return Success(data={'cases':patterns.store.cases(),'status':patterns.status(),'documented_sources':references()})
+
+
+@app.get('/api/patterns/cases/{identifier}')
+def patterns_case(identifier:str,service:Service):
+    case=next((c for c in service.detector.patterns.store.cases(include_frames=True) if c['id']==identifier),None)
+    return Success(data=case) if case else api_error(404,'NOT_FOUND','저장된 사례가 없습니다.')
+
+
+@app.get('/api/patterns/evaluation')
+def patterns_evaluation(service:Service):
+    latest=service.detector.patterns.store.latest()
+    return Success(data=latest) if latest else api_error(404,'NOT_FOUND','평가 전입니다. 사례 라이브러리를 먼저 구축합니다.')
+
+
+@app.post('/api/patterns/rebuild')
+def patterns_rebuild(service:Service):
+    service.detector.patterns.request()
+    return Success(data=service.detector.patterns.status())
 
 
 app.mount("/", StaticFiles(directory=Path(__file__).resolve().parent.parent / "frontend", html=True), name="frontend")

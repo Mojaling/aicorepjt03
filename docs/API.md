@@ -144,3 +144,15 @@ Agent 실행 중 개별 Tool 실패는 실행 기록·보고서의 `tool_failure
 | GET | `/api/detector/backtests/{id}` | 당시 버전과 결과 재조회, 재실행하지 않음 |
 
 가설은 AND 조건, feature allowlist, 유한한 수치, 허용 부등호로 검증합니다. 임의 코드·SQL 실행은 지원하지 않습니다. 상태의 의미와 실제 자료 범위는 [레이더 운영 계약](DETECTOR.md)을 따릅니다. 아래는 기존 Agent API 문서입니다.
+
+## v3 과거 사례·평가 API
+
+| 메서드 | 경로 | 내용 |
+|---|---|---|
+| GET | `/api/patterns/status` | 빌드 상태·버전·원본/사례 개수·평가 분모·정책 |
+| GET | `/api/patterns/cases` | 사건/비교 구간의 출처·시각·라벨 정의. 시퀀스 배열은 목록에서 제외 |
+| GET | `/api/patterns/cases/{id}` | 진행 단계별 실제 시점 입력을 포함한 사례 원본. 없으면 404 |
+| GET | `/api/patterns/evaluation` | 버전별 고정 정책, 개별 사건/비교 구간 판정과 오탐·미탐·선행 시간 |
+| POST | `/api/patterns/rebuild` | 본문 `{}`. 기존 버전을 보존하며 백그라운드 원본 갱신·재평가 |
+
+`/api/detector/assets/{id}`의 `pattern`에 점수·대비 점수 차이·각 기준·반대 사례·지표별 값·12h 가격 비교를 추가했습니다. 후보 목록은 요약 점수와 참조 사례를 반환합니다. 범죄 확률이 아니며 최신 현물의 시각·연속 구간이 부족하면 판정 불가입니다. [정의와 실제 평가](PATTERNS.md).
