@@ -169,6 +169,7 @@ class StoreAndAPITests(unittest.TestCase):
 
     def test_new_landing_legacy_and_strict_rules_api(self):
         service=Mock();service.detector.store=self.store
+        service.detector.asset.side_effect=self.store.latest
         app.dependency_overrides[get_runtime]=lambda:service
         with TestClient(app) as client:
             self.assertIn("CRIME COIN DETECTOR",client.get('/').text)
@@ -176,6 +177,14 @@ class StoreAndAPITests(unittest.TestCase):
             self.assertEqual(len(client.get('/api/detector/rules').json()['data']['rules']),4)
             self.assertEqual(client.post('/api/detector/rules',json={"name":"invalid"}).status_code,422)
             self.assertEqual(client.get('/api/detector/assets/unknown').status_code,404)
+            saved=client.post('/api/detector/rules',json=Hypothesis(name='custom',narrative='custom rule',clauses=[{'feature':'price_return_4h_pct','operator':'>=','threshold':25}]).model_dump()).json()['data']
+            body=json.loads(json.dumps({key:saved[key] for key in ('name','narrative','clauses','counter_evidence')}));body['clauses'][0]['threshold']=30
+            updated=client.put('/api/detector/rules/'+saved['id'],json=body).json()['data']
+            self.assertEqual(updated['version'],2)
+            replay=self.store.save_backtest('sample',saved['id'],{'rule':saved,'summary':{'trigger_count':1}})
+            stored=client.get('/api/detector/backtests/'+replay['id']).json()['data']
+            self.assertEqual(stored['rule']['version'],1)
+            self.assertEqual(stored['rule']['clauses'][0]['threshold'],25)
 
 
 if __name__=='__main__':unittest.main()

@@ -22,6 +22,8 @@ class RadarStore:
               CREATE TABLE IF NOT EXISTS radar_backtests(id TEXT PRIMARY KEY,asset_id TEXT NOT NULL,rule_id TEXT NOT NULL,created REAL NOT NULL,body TEXT NOT NULL);
               CREATE TABLE IF NOT EXISTS radar_liquidations(id TEXT PRIMARY KEY,symbol TEXT NOT NULL,event_time REAL NOT NULL,body TEXT NOT NULL);
               CREATE INDEX IF NOT EXISTS radar_liquidations_symbol ON radar_liquidations(symbol,event_time);
+              CREATE TABLE IF NOT EXISTS radar_chain_jobs(asset_id TEXT PRIMARY KEY,enabled INTEGER NOT NULL DEFAULT 1,next_due REAL NOT NULL DEFAULT 0,lease_until REAL NOT NULL DEFAULT 0,last_error TEXT);
+              CREATE TABLE IF NOT EXISTS radar_stream_windows(id TEXT NOT NULL,symbol TEXT NOT NULL,started REAL NOT NULL,ended REAL NOT NULL,PRIMARY KEY(id,symbol));
             """)
             for rule in DEFAULT_RULES:db.execute("INSERT OR IGNORE INTO radar_rules VALUES(?,?,?,?)",(rule["id"],1,time.time(),dump(rule)))
 
@@ -38,7 +40,38 @@ class RadarStore:
         value=self.control()
         body={k:v for k,v in value.items() if k not in {"id","enabled","next_due","lease_until","collecting"}}
         body["progress"]=message
-        with self.base.connection() as db:db.execute("UPDATE radar_control SET body=? WHERE id=1",(dump(body),))
+        with self.base.connection() as db:db.execute("UPDATE radar_control SET body=?,lease_until=CASE WHEN lease_until>? THEN ? ELSE lease_until END WHERE id=1",(dump(body),time.time(),time.time()+600))
+
+    def sync_chain_jobs(self,identifiers):
+        with self.base.connection() as db:
+            db.execute("UPDATE radar_chain_jobs SET enabled=0")
+            for identifier in identifiers:db.execute("INSERT INTO radar_chain_jobs(asset_id) VALUES(?) ON CONFLICT(asset_id) DO UPDATE SET enabled=1",(identifier,))
+
+    def claim_chain(self):
+        now=time.time()
+        with self.base.connection() as db:
+            db.execute("BEGIN IMMEDIATE")
+            row=db.execute("SELECT asset_id FROM radar_chain_jobs WHERE enabled=1 AND next_due<=? AND lease_until<=? ORDER BY next_due,asset_id LIMIT 1",(now,now)).fetchone()
+            if not row:return None
+            db.execute("UPDATE radar_chain_jobs SET lease_until=? WHERE asset_id=?",(now+600,row[0]))
+            return row[0]
+
+    def finish_chain(self,identifier,interval,error=None):
+        with self.base.connection() as db:db.execute("UPDATE radar_chain_jobs SET lease_until=0,next_due=?,last_error=? WHERE asset_id=?",(time.time()+interval,error,identifier))
+
+    def chain_jobs(self):
+        with self.base.connection() as db:return [dict(r) for r in db.execute("SELECT * FROM radar_chain_jobs WHERE enabled=1").fetchall()]
+
+    def enrich(self,identifier,chains,combine):
+        # Read the latest market observation inside the same write transaction.
+        # A slow chain read must never overwrite a newer market snapshot.
+        with self.base.connection() as db:
+            db.execute("BEGIN IMMEDIATE")
+            row=db.execute("SELECT body FROM radar_observations WHERE asset_id=? ORDER BY id DESC LIMIT 1",(identifier,)).fetchone()
+            if not row:return None
+            value=json.loads(row[0]);value["onchain"]=chains;value=combine(value)
+            db.execute("INSERT INTO radar_observations(asset_id,observed,body) VALUES(?,?,?)",(identifier,time.time(),dump(value)))
+        return value
 
     def claim(self):
         at=time.time()
@@ -101,12 +134,34 @@ class RadarStore:
 
     def backtests(self):
         with self.base.connection() as db:rows=db.execute("SELECT id,asset_id,rule_id,created,body FROM radar_backtests ORDER BY created DESC LIMIT 20").fetchall()
-        return [{"id":r["id"],"asset_id":r["asset_id"],"rule_id":r["rule_id"],"created":r["created"],"summary":json.loads(r["body"]).get("summary")} for r in rows]
+        return [{"id":r["id"],"asset_id":r["asset_id"],"rule_id":r["rule_id"],"created":r["created"],"summary":json.loads(r["body"]).get("summary"),
+                 "rule_name":json.loads(r["body"]).get("rule",{}).get("name"),"rule_version":json.loads(r["body"]).get("rule",{}).get("version")} for r in rows]
+
+    def backtest(self,identifier):
+        with self.base.connection() as db:row=db.execute("SELECT id,body FROM radar_backtests WHERE id=?",(identifier,)).fetchone()
+        return {**json.loads(row["body"]),"id":row["id"]} if row else None
 
     def liquidation(self,event):
         with self.base.connection() as db:
-            db.execute("INSERT OR IGNORE INTO radar_liquidations VALUES(?,?,?,?)",(event["id"],event["symbol"],event["time"],dump(event)))
+            added=db.execute("INSERT OR IGNORE INTO radar_liquidations VALUES(?,?,?,?)",(event["id"],event["symbol"],event["time"],dump(event))).rowcount>0
             db.execute("DELETE FROM radar_liquidations WHERE event_time<?",(time.time()-7*86400,))
+        return added
+
+    def touch_stream(self,identifier,symbols,started,ended):
+        if ended<started:return
+        with self.base.connection() as db:
+            db.executemany("INSERT INTO radar_stream_windows VALUES(?,?,?,?) ON CONFLICT(id,symbol) DO UPDATE SET ended=MAX(ended,excluded.ended)",[(identifier,s,started,ended) for s in symbols])
+            db.execute("DELETE FROM radar_stream_windows WHERE ended<?",(time.time()-7*86400,))
+
+    def stream_covers(self,symbol,start,end):
+        if not symbol or start>=end:return False
+        with self.base.connection() as db:rows=db.execute("SELECT started,ended FROM radar_stream_windows WHERE symbol=? AND ended>=? AND started<=? ORDER BY started",(symbol,start,end)).fetchall()
+        cursor=start
+        for row in rows:
+            if row["started"]>cursor:return False
+            cursor=max(cursor,row["ended"])
+            if cursor>=end:return True
+        return False
 
     def liquidations(self,symbol,start):
         with self.base.connection() as db:rows=db.execute("SELECT body FROM radar_liquidations WHERE symbol=? AND event_time>=? ORDER BY event_time",(symbol,start)).fetchall()

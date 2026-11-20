@@ -1,5 +1,6 @@
 """Chain-scoped resumable evidence. Public RPC only, bounded reads, no archive promise."""
 import time
+import hashlib
 from decimal import Decimal,localcontext
 from datetime import datetime,timezone
 
@@ -10,11 +11,16 @@ from app.monitoring.collector import TransferCollector
 from app.schemas import Success,failure
 from app.detector.dex import inspect_v4
 from app.monitoring.patterns import compare_patterns
+from app.tools.etherscan import token_amount
+from app.detector.history import GraphHistory
 
 
 class ChainInspector:
     def __init__(self,runtime,radar_store):
         self.runtime,self.store=runtime,radar_store
+        self.history=GraphHistory(runtime.settings,radar_store)
+        settings=runtime.settings
+        self.config_tag=hashlib.sha256(repr((settings.ethereum_rpc_url,settings.bsc_rpc_url,bool(settings.graph_api_key.get_secret_value()),settings.graph_v4_subgraph_id,settings.graph_bsc_v4_subgraph_id)).encode()).hexdigest()
         self.chains={}
         for cid in (1,56):
             base=Store(runtime.settings.database_path.parent/f"detector-chain-{cid}.db")
@@ -24,8 +30,22 @@ class ChainInspector:
 
     @staticmethod
     def boundary(rpc,timestamp,head):
-        # Binary search an actual timestamp boundary; BSC needs no paid explorer plan.
-        low,high=0,head
+        # Bracket with recent headers first. Searching from genesis unnecessarily
+        # asks a pruned node for ancient blocks even for a 24-hour window.
+        latest=rpc.block(head)
+        if not latest.ok:return latest
+        if timestamp>latest.data['timestamp']:return failure('BOUNDARY_AFTER_HEAD','확정 블록 이후의 경계입니다.')
+        probe=max(0,head-1024);sample=rpc.block(probe)
+        if not sample.ok:return sample
+        elapsed=latest.data['timestamp']-sample.data['timestamp']
+        if elapsed<=0:return failure('INVALID_BLOCK_TIME','블록 시각 순서를 확인하지 못했습니다.')
+        estimate=max(1,int((latest.data['timestamp']-timestamp)*(head-probe)/elapsed)+1)
+        low=max(0,head-estimate*2);high=head
+        while True:
+            block=rpc.block(low)
+            if not block.ok:return block
+            if block.data['timestamp']<=timestamp or low==0:break
+            low=max(0,head-(head-low)*2)
         while low<high:
             mid=(low+high)//2
             block=rpc.block(mid)
@@ -65,11 +85,12 @@ class ChainInspector:
             if cid not in self.chains or stopped():continue
             key=f"chain:{cid}:{address}"
             cached=self.store.cache(key,1800)
+            if cached and cached.get('config_tag')!=self.config_tag:cached=None
             if cached and not (cached.get("transfers",{}).get("coverage") or {}).get("complete") and time.time()-cached["as_of"]>180:cached=None
             if cached:results.append(cached);continue
             scoped,rpc=self.chains[cid]
             rpc.deadline=time.monotonic()+90
-            result={"chain_id":cid,"address":address,"as_of":time.time(),"errors":[],"source":"Public JSON-RPC / GoPlus / DEX Screener"}
+            result={"chain_id":cid,"address":address,"as_of":time.time(),"errors":[],"source":"Public JSON-RPC / GoPlus / DEX Screener",'config_tag':self.config_tag}
             security=self.runtime.market.get_security(address,chain_id=cid)
             pools=self.runtime.market.get_pools(address,chain_id=cid,include_pool_ids=True)
             result["security"]=security.data if security.ok else None
@@ -80,7 +101,6 @@ class ChainInspector:
             if not observation.ok:result["errors"].append(observation.error.model_dump());results.append(result);continue
             obs=observation.data;obs["source"]="Ethereum JSON-RPC" if cid==1 else "BSC JSON-RPC"
             result["authority"]=self.authority(rpc,obs)
-            result["dex"]=inspect_v4(rpc,cid,address,result["pools"],obs,self.boundary,self.store)
             monitor=scoped.add(address,1000)
             collector=TransferCollector(scoped,rpc,None,boundary_resolver=lambda t:self.boundary(rpc,t,obs["block"]["number"]),span=4096 if cid==1 else 20000)
             collection=collector.collect(monitor,obs,12,stopped)
@@ -90,16 +110,18 @@ class ChainInspector:
             supply=int(obs["total_supply_raw"]) if obs["total_supply_raw"] is not None else None
             threshold=(supply+99)//100 if supply and supply>0 else None
             large=[e for e in transfers if threshold and int(e["raw_value"])>=threshold]
+            observed=bool(collection.get("coverage") and collection["coverage"]["covered_blocks"]>0)
             explorer="https://etherscan.io" if cid==1 else "https://bscscan.com"
             for e in events:e["explorer_url"]=explorer+"/tx/"+e["transaction_hash"]
-            result["transfers"]={"coverage":collection["coverage"],"observed_count":len(transfers),"large_count":len(large) if threshold else None,
+            result["transfers"]={"coverage":collection["coverage"],"observed_count":len(transfers) if observed else None,"large_count":len(large) if threshold and observed else None,
                                  "large_total_raw":str(sum(int(e["raw_value"]) for e in large)),"threshold_raw":str(threshold) if threshold else None,
+                                 "large_total_amount":token_amount(sum(int(e["raw_value"]) for e in large),obs["decimals"]) if observed and obs["decimals"] is not None else None,
                                  "decimals":obs["decimals"],"events":sorted(events,key=lambda e:(e["block_number"],e["transaction_index"],e["log_index"]),reverse=True)[:60],
                                  "criterion":"확정 블록 현재 총공급량의 1% 이상. 미완료 범위는 관측 건수의 하한입니다."}
             known_pools={p["pool_address"] for p in result["pools"] if p["pool_identifier_type"]=="address"}
             # v4 manager is shared by pools: do not use it as an individual pool in case matching.
             known_pools={p for p in known_pools if p!="0x000000000004444c5dc75cb358380d2e3de08a90"}
-            controllers={a for a in obs["authorities"].values() if a and int(a,16)>0}
+            controllers={a for key,a in obs["authorities"].items() if key in ("owner","admin") and a and int(a,16)>0}
             result["case_comparisons"]=compare_patterns(events,known_pools,controllers,collection["coverage"],threshold)
             if collection.get("error"):result["errors"].append(collection["error"])
             if security.ok:
@@ -120,6 +142,14 @@ class ChainInspector:
                     if value is not None and old is not None and float(old)>0:comparisons.append({"pool":pool,"previous":old,"current":value,"change_pct":(float(value)/float(old)-1)*100,"previous_time":previous["time"]})
             result["liquidity_comparisons"]=comparisons
             result["liquidity_limit"]="동일 제공자·동일 풀의 20~28시간 전 관측과 비교. 최초 수집의 과거 TVL은 확인 불가입니다."
+            result['liquidity_history']=self.history.fetch(cid,address,result['pools'],rpc,obs)
+            if result['liquidity_history'].get('initialization_block') is not None:
+                for pool in result['pools']:
+                    if pool['pool_address']==result['liquidity_history']['pool']:
+                        pool['initialization_block']=result['liquidity_history']['initialization_block']
+                        pool['verified_pool_key']=result['liquidity_history'].get('pool_key')
+            try:result["dex"]=inspect_v4(rpc,cid,address,result["pools"],obs,self.boundary,self.store)
+            except (ValueError,TypeError,KeyError,IndexError):result["dex"]={"state":"Swap 자료 확인 불가"}
             self.store.put_cache(key+":history",[h for h in history if current["time"]-h["time"]<30*86400]+[current])
             self.store.put_cache(key,result);results.append(result)
             if collection["coverage"]:scoped.prune(monitor["id"],collection["coverage"]["start_block"],datetime.now(timezone.utc))

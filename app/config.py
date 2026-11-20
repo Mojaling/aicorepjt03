@@ -44,7 +44,8 @@ class Settings(BaseModel):
     detector_cg_monthly_budget: int = Field(default=8000,ge=20,le=100000)
     coingecko_demo_key: SecretStr = SecretStr("")
     graph_api_key: SecretStr = SecretStr("")
-    graph_v4_subgraph_id: str = ""
+    graph_v4_subgraph_id: str = "8B2wKxnkciCTc5HSgsAojF6vhKn6wxQ1nVecYzMge1hA"
+    graph_bsc_v4_subgraph_id: str = ""
 
     @property
     def llm_configured(self) -> bool:
@@ -90,6 +91,7 @@ def get_settings() -> Settings:
         detector_cg_monthly_budget=values.get("DETECTOR_CG_MONTHLY_BUDGET") or "8000",
         coingecko_demo_key=values.get("COINGECKO_DEMO_API_KEY") or "",
         graph_api_key=values.get("GRAPH_API_KEY") or "",
-        graph_v4_subgraph_id=values.get("GRAPH_V4_SUBGRAPH_ID") or "",
+        graph_v4_subgraph_id=values.get("GRAPH_V4_SUBGRAPH_ID") or "8B2wKxnkciCTc5HSgsAojF6vhKn6wxQ1nVecYzMge1hA",
+        graph_bsc_v4_subgraph_id=values.get("GRAPH_BSC_V4_SUBGRAPH_ID") or "",
     )
 

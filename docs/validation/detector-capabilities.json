@@ -1,0 +1,51 @@
+{
+  "checked_at": "2026-11-20T10:17:44.029499+09:00",
+  "coingecko": {
+    "key_configured": true,
+    "authentication_http_status": 200,
+    "scanned_markets": 3000,
+    "local_monthly_budget": 8000
+  },
+  "graph": {
+    "key_configured": true,
+    "authentication_http_status": 200,
+    "ethereum_subgraph": "8B2wKxnkciCTc5HSgsAojF6vhKn6wxQ1nVecYzMge1hA",
+    "schema": "PoolSnapshot actual timestamps",
+    "block_verification": "Latest meta hash checked against RPC, query pinned by confirmed RPC block hash",
+    "local_monthly_budget": 80000,
+    "rejected_example": "DiYPVdygkfjDWhbxGSqAQxwBKmfKnkWQojqeM2rkLb3G: hasIndexingErrors=true",
+    "bsc_examples": {
+      "2qQpC8inZPZL4tYfRQPFGZhsE8mYzE67n5z3Yf5uuKMu": "indexing_error",
+      "7krGUB3mQURTaWYwU6xNTDuEA5bdaFQrtKct2UE6WabT": "no allocations"
+    },
+    "default_bsc_history_configured": false
+  },
+  "exchange_adapter_live_smoke": {
+    "OKX": {
+      "base": "BTC",
+      "closed_hourly_candles": 199,
+      "gaps": 0,
+      "quote": "USDT"
+    },
+    "Upbit": {
+      "base": "BTC",
+      "closed_hourly_candles": 199,
+      "gaps": 0,
+      "quote": "KRW"
+    }
+  },
+  "ui": {
+    "mobile_viewport_width": 390,
+    "document_client_width": 375,
+    "document_scroll_width": 375,
+    "status_cell_right_px": 339,
+    "console_errors_and_warnings": 0,
+    "saved_rule_version_observed": 2,
+    "saved_replay_version_preserved": 1
+  },
+  "tests": {
+    "count": 147,
+    "result": "OK"
+  },
+  "collectors_stopped_after_verification": true
+}

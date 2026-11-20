@@ -16,7 +16,7 @@ if __name__=="__main__":
     progress=detector.store.progress
     detector.store.progress=lambda text:(progress(text),print(text,flush=True))
     try:
-        detector.cycle()
+        detector.run_once()
         candidates=detector.candidates()
         print(json.dumps({"candidates":[{"id":a["id"],"symbol":a["symbol"],"chains":list(a["contracts"]),"status":a["status"],"events":a["event_count"]} for a in candidates],"control":detector.status()},ensure_ascii=False),flush=True)
         results=[]

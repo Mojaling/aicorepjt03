@@ -125,3 +125,22 @@ Agent 실행 중 개별 Tool 실패는 실행 기록·보고서의 `tool_failure
 실행 결과 추가 필드: `architecture`, `agent_llm_calls`, `execution_audit`, `excluded_candidates`, `worker_requests`, 문서의 `citations`, 일정의 `calendar`. 역할별 호출 수는 실패한 호출 시도도 포함한다. 토큰 보고서의 관찰 상태와 실행 로그의 규칙 판정은 별개다.
 
 원본 응답 조회에 `?event_id=N`을 주면 해당 이벤트의 응답을 반환한다. 생략하면 도구의 마지막 응답이다. 재시도 전후의 원본이 각각 보존된다. 로그 삭제는 해당 실행의 평가 기록도 함께 삭제한다.
+# CRIME COIN DETECTOR v2 추가 API
+
+2026-11-20. 아래 추가 API는 기존 Agent/계획/로그 API와 함께 제공됩니다. `/`는 새 레이더, `/legacy.html`은 기존 화면입니다. 공통 응답은 `{ok:true,data:...}` / `{ok:false,error:{code,message}}`입니다. 키는 응답하지 않습니다.
+
+| 메서드 | 경로 | 내용 |
+|---|---|---|
+| GET | `/api/detector/status` | 자동 수집 상태·탐색 범위·별도 체인 작업·청산 연결 상태·설정 유무 |
+| POST | `/api/detector/start` | 주소 입력 없이 자동 탐색/수집 시작, 본문 `{}` |
+| POST | `/api/detector/pause` | 수집·스트림 정지, 기존 이력 보존 |
+| GET | `/api/detector/candidates` | 현재 cohort/이전 대상, 상태·시점·개별 소스 오류 |
+| GET | `/api/detector/assets/{asset_id}` | CoinGecko 자산 ID 기준 현물·파생상품·체인별 근거·가설·한계 |
+| GET/POST | `/api/detector/rules` | 기본·사용자 가설 목록/새 가설 저장 |
+| PUT | `/api/detector/rules/{rule_id}` | 기존 버전을 보존하며 새 버전 저장 |
+| POST | `/api/detector/compile` | `{narrative:...}` 자연어를 허용 지표·부등호·수치의 검토용 초안으로 변환. 저장은 별도 |
+| POST | `/api/detector/backtest` | `{asset_id,rule_id}` 저장한 실제 이력으로 시간순 재생·결과 저장 |
+| GET | `/api/detector/backtests` | 최근 저장한 재생 결과 목록·당시 가설 버전 |
+| GET | `/api/detector/backtests/{id}` | 당시 버전과 결과 재조회, 재실행하지 않음 |
+
+가설은 AND 조건, feature allowlist, 유한한 수치, 허용 부등호로 검증합니다. 임의 코드·SQL 실행은 지원하지 않습니다. 상태의 의미와 실제 자료 범위는 [레이더 운영 계약](DETECTOR.md)을 따릅니다. 아래는 기존 Agent API 문서입니다.

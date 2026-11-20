@@ -1,0 +1,102 @@
+{
+  "checked_at": 1795136313.615667,
+  "key_configured": true,
+  "token": "0xfed863b6a995be69c2bbc5089bcda5414793ce24",
+  "chain_id": 1,
+  "history": {
+    "state": "조회 완료",
+    "source": "The Graph Uniswap v4 subgraph",
+    "as_of": 1795136305.7033522,
+    "chain_id": 1,
+    "pool": "0x27a3d9fcb9a179cf760757fa70342978d64a31d0449722bb761a1e33f822b2a2",
+    "indexed_block": {
+      "number": 26452856,
+      "timestamp": 1795136147,
+      "hash": "0xa23e563549e97462eb98bf80eb7049e032f93ce72411aeff97af495bf13453af"
+    },
+    "initialization_block": 26177337,
+    "hours": [],
+    "comparisons": [
+      {
+        "pool": "0x27a3d9fcb9a179cf760757fa70342978d64a31d0449722bb761a1e33f822b2a2",
+        "previous_time": 1795043315,
+        "current_time": 1795126439,
+        "previous": "36326.561236",
+        "current": "35659.024316",
+        "change_pct": -1.8376000845862173,
+        "elapsed_seconds": 83124,
+        "source": "The Graph 동일 PoolSnapshot.tvlUSD"
+      }
+    ],
+    "scope": "동일 배포·동일 풀의 실제 TVL 스냅샷. 이 배포는 관측상 일별 간격이며 최신 점은 최대 26시간 지연될 수 있습니다. 실제 간격 22~26시간끼리만 비교하고 각 시각을 표시합니다. RPC 블록 해시·PoolManager·토큰을 대조하며 가격 변화도 TVL에 영향을 줍니다.",
+    "points": [
+      {
+        "time": 1794614207,
+        "block": 26409476,
+        "tvl_usd": "20459.645316"
+      },
+      {
+        "time": 1794695303,
+        "block": 26416211,
+        "tvl_usd": "17165.50485"
+      },
+      {
+        "time": 1794785543,
+        "block": 26423716,
+        "tvl_usd": "16558.535036"
+      },
+      {
+        "time": 1794866783,
+        "block": 26430471,
+        "tvl_usd": "18934.563368"
+      },
+      {
+        "time": 1794958499,
+        "block": 26438088,
+        "tvl_usd": "35085.416644"
+      },
+      {
+        "time": 1795043315,
+        "block": 26445142,
+        "tvl_usd": "36326.561236"
+      },
+      {
+        "time": 1795126439,
+        "block": 26452051,
+        "tvl_usd": "35659.024316"
+      }
+    ],
+    "pool_key": {
+      "currency0": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "currency1": "0xfed863b6a995be69c2bbc5089bcda5414793ce24",
+      "fee": 100000,
+      "tick_spacing": 1000,
+      "hooks": "0x0000000000000000000000000000000000000000"
+    },
+    "latest_point_time": 1795126439,
+    "subgraph_id": "8B2wKxnkciCTc5HSgsAojF6vhKn6wxQ1nVecYzMge1hA"
+  },
+  "dex": {
+    "state": "관측 완료",
+    "pool": "0x27a3d9fcb9a179cf760757fa70342978d64a31d0449722bb761a1e33f822b2a2",
+    "identity": {
+      "currencies": [
+        "0xdac17f958d2ee523a2206206994597c13d831ec7",
+        "0xfed863b6a995be69c2bbc5089bcda5414793ce24"
+      ],
+      "decimals": [
+        6,
+        18
+      ],
+      "initialization_tx": null,
+      "verification": "체인 앵커를 대조한 서브그래프 PoolKey 해시 일치. Initialize 이벤트 직접 조회는 미확인."
+    },
+    "swap_count": 0,
+    "swaps": [],
+    "events": [],
+    "buyers": [],
+    "window_seconds": 3600,
+    "scope": "PoolKey를 검증한 한 Uniswap v4 풀의 최근 1시간 확정 Swap. 15분 내 -15%, 이후 60분 내 +5% 관측 기준. 전체 DEX·지갑 수익률을 뜻하지 않습니다.",
+    "identity_scope": "체인 앵커를 대조한 서브그래프 PoolKey 해시 일치. Initialize 이벤트 직접 조회는 미확인."
+  }
+}

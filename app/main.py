@@ -97,7 +97,7 @@ async def internal_error(_request: Request, _exc: Exception):
 @app.get("/health", response_model=Success[dict[str, Any]])
 def health():
     settings = get_settings()
-    return Success(data={"status": "ok", "chain_id": 1, "network": "ethereum",
+    return Success(data={"status": "ok", "service":"CRIME COIN DETECTOR","supported_chain_ids":[1,56],"chain_id": 1, "network": "ethereum",
                          "api_key_configured": bool(settings.api_key.get_secret_value()),
                          "llm_configured": settings.llm_configured, "llm_model": settings.llm_model or None,
                          "upstream_checked": False})
@@ -377,10 +377,8 @@ def detector_candidates(service:Service):
 
 @app.get("/api/detector/assets/{asset_id}")
 def detector_asset(asset_id:str,service:Service):
-    value=service.detector.store.latest(asset_id)
+    value=service.detector.asset(asset_id)
     if not value:return api_error(404,"NOT_FOUND","수집된 자산이 없습니다. 먼저 자동 탐색을 시작하세요.")
-    value["stale"]=__import__("time").time()-value["as_of"]>7200
-    if value["stale"]:value["analysis"]={**value["analysis"],"status":"판정 불가","reason":"마지막 관측이 2시간 이상 지나 현재 상태는 판정 불가입니다. 아래 값은 과거 관측입니다."}
     return Success(data=value)
 
 
@@ -400,6 +398,12 @@ def detector_compile(request:CompileRequest,service:Service):
     except LLMFailure as exc:return api_error(503,exc.code,exc.message)
 
 
+@app.put("/api/detector/rules/{rule_id}")
+def detector_update_rule(rule_id:str,request:Hypothesis,service:Service):
+    if not any(r["id"]==rule_id for r in service.detector.store.rules()):return api_error(404,"NOT_FOUND","저장된 가설이 없습니다.")
+    return Success(data=service.detector.store.save_rule({**request.model_dump(mode="json"),"id":rule_id}))
+
+
 @app.post("/api/detector/backtest")
 def detector_backtest(request:BacktestRequest,service:Service):
     value=service.detector.backtest(request.asset_id,request.rule_id)
@@ -409,6 +413,12 @@ def detector_backtest(request:BacktestRequest,service:Service):
 @app.get("/api/detector/backtests")
 def detector_backtests(service:Service):
     return Success(data=service.detector.store.backtests())
+
+
+@app.get("/api/detector/backtests/{identifier}")
+def detector_saved_backtest(identifier:str,service:Service):
+    value=service.detector.store.backtest(identifier)
+    return Success(data=value) if value else api_error(404,"NOT_FOUND","저장한 재생 결과가 없습니다.")
 
 
 app.mount("/", StaticFiles(directory=Path(__file__).resolve().parent.parent / "frontend", html=True), name="frontend")

@@ -53,7 +53,7 @@ def features_at(candles,oi,funding,index,liquidations=None):
         values["funding_8h_bps"]=latest_funding["rate"]*8/latest_funding["interval_hours"]*10000
     if liquidations is not None:
         # None은 수집 안 됨, []는 해당 관측 구간에 수신된 이벤트 없음이다.
-        values["short_liquidation_1h_usdt"]=sum(r["notional"] for r in liquidations if cutoff-3600<=r["time"]<=cutoff and r["side"]=="short")
+        values["short_liquidation_1h_usdt"]=sum(r["notional"] for r in liquidations if cutoff-3600<=r["time"]<cutoff and r["side"]=="short")
     return {"time":cutoff,"values":values,"vwap_24h":vwap,"twap_close_24h":twap,
             "latest_oi":latest_oi,"latest_funding":latest_funding}
 
@@ -110,14 +110,15 @@ def analyze_market(candles,derivatives,rules,as_of,liquidations=None):
                 "reason":"완료된 현물 캔들을 확보하지 못했습니다."}
     feature=features_at(candles,oi,funding,len(candles)-1,liquidations)
     evaluations=[evaluate(rule,feature) for rule in rules]
+    current_matches=[e for e in evaluations if e["state"]=="충족"]
     events=[event for rule in rules for event in replay(candles,oi,funding,rule)["events"] if as_of-86400<=event["time"]<=as_of]
     events.sort(key=lambda e:e["time"],reverse=True)
     core_ready=feature["values"]["price_return_4h_pct"] is not None and feature["values"]["volume_ratio_4h"] is not None and 0<=as_of-feature["time"]<=7200
-    status="관찰 필요" if events else "정상" if core_ready else "판정 불가"
+    status="관찰 필요" if events or current_matches else "정상" if core_ready else "판정 불가"
     overlays=[]
     for i in range(len(candles)):
         f=features_at(candles,[],[],i)
         overlays.append({"time":candles[i]["time"],"vwap":f["vwap_24h"],"twap":f["twap_close_24h"]})
-    return {"status":status,"feature":feature,"evaluations":evaluations,"events":events[:60],"overlays":overlays,"core_ready":core_ready,
-            "reason":"최근 24시간에 가설 조건의 일치 구간을 관측했습니다." if events else "확보한 현물 가격·거래량 범위에서 기본 가설 조건 미해당입니다." if core_ready else "현물 구간·시각·거래량 기준 자료가 부족합니다.",
+    return {"status":status,"feature":feature,"evaluations":evaluations,"events":events[:60],"current_matches":current_matches,"overlays":overlays,"core_ready":core_ready,
+            "reason":"현재 가설 조건의 충족을 관측했습니다." if current_matches else "최근 24시간에 가설 조건의 일치 구간을 관측했습니다." if events else "확보한 현물 가격·거래량 범위에서 기본 가설 조건 미해당입니다." if core_ready else "현물 구간·시각·거래량 기준 자료가 부족합니다.",
             "scope":"관찰 상태와 자료 충족도를 분리합니다. 미확인 선물·온체인 항목은 별도로 표시합니다."}

@@ -107,7 +107,7 @@ class MarketClient:
         # 자료가 풍부한 풀부터 확인하되 투자 우선순위로 해석하지 않는다.
         pools.sort(key=lambda pool: Decimal(pool["liquidity_usd"] or "0"), reverse=True)
         if not pools:
-            return failure("NO_POOLS", "제공자가 반환한 목록에서 해당 토큰의 Ethereum 풀을 확인하지 못했습니다.")
+            return failure("NO_POOLS", "제공자가 반환한 목록에서 해당 체인·토큰의 풀을 확인하지 못했습니다.")
         return Success(data={
             "token_address": token_address, "chain_id": chain_id, "pools": pools,
             "queried_at": datetime.now(timezone.utc).isoformat(),

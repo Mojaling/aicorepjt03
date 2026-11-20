@@ -1,0 +1,90 @@
+{
+  "checked_at": 1795136600.5729663,
+  "results": [
+    {
+      "asset": "nesa",
+      "chains": [
+        {
+          "chain_id": 56,
+          "coverage": {
+            "start_block": 134408685,
+            "end_block": 134600597,
+            "covered_blocks": 191913,
+            "total_blocks": 191913,
+            "complete": true,
+            "queried_block_percent": 100.0,
+            "window_start": 1795048697,
+            "window_end": 1795135097,
+            "confirmations": 12,
+            "source": "BSC JSON-RPC eth_getLogs",
+            "scope_addresses": [
+              "0x097acf27503753e77bca940277806156c5925b81",
+              "0x0f1fedead8b7a8e091bbb3e7f37f94aea1083ac3",
+              "0x12c940009b062eb489acbcafaccb018f44ab8526"
+            ]
+          },
+          "errors": [
+            {
+              "code": "NO_POOLS",
+              "message": "제공자가 반환한 목록에서 해당 토큰의 Ethereum 풀을 확인하지 못했습니다."
+            }
+          ],
+          "dex": "미지원 풀"
+        },
+        {
+          "chain_id": 1,
+          "coverage": {
+            "start_block": 26445701,
+            "end_block": 26452880,
+            "covered_blocks": 7180,
+            "total_blocks": 7180,
+            "complete": true,
+            "queried_block_percent": 100.0,
+            "window_start": 1795050035,
+            "window_end": 1795136435,
+            "confirmations": 12,
+            "source": "Ethereum JSON-RPC eth_getLogs",
+            "scope_addresses": [
+              "0x13a39383303ad4ce340c2f949d82394515418ecd",
+              "0x863f08a3d3b14fbd3d42ffd061d0e290f7dbc538",
+              "0xc32a6aa6f8f2054dbcdb278e6ef38c997d631412"
+            ]
+          },
+          "errors": [
+            {
+              "code": "NO_POOLS",
+              "message": "제공자가 반환한 목록에서 해당 체인·토큰의 풀을 확인하지 못했습니다."
+            }
+          ],
+          "dex": "미지원 풀"
+        }
+      ]
+    },
+    {
+      "asset": "akedo",
+      "chains": [
+        {
+          "chain_id": 56,
+          "coverage": {
+            "start_block": 134409578,
+            "end_block": 134601490,
+            "covered_blocks": 191913,
+            "total_blocks": 191913,
+            "complete": true,
+            "queried_block_percent": 100.0,
+            "window_start": 1795049099,
+            "window_end": 1795135499,
+            "confirmations": 12,
+            "source": "BSC JSON-RPC eth_getLogs",
+            "scope_addresses": [
+              "0x2c3a8ee94ddd97244a93bc48298f97d2c412f7db",
+              "0xfbe13515e519c3dcdf962e531ca7a3335158d86b"
+            ]
+          },
+          "errors": [],
+          "dex": "Initialize 확인 불가"
+        }
+      ]
+    }
+  ]
+}
