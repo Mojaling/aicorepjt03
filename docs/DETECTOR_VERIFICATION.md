@@ -2,7 +2,7 @@
 
 v3 추가 실제 확인: 37개 시장 사건·293개 비교 구간의 버전별 출처·해시, 26개 자산의 현재 유사도 계산, [빈 DB 복원·전체 공개 원본 해시 검증](validation/pattern-bootstrap.json)을 확인했습니다. 복원 후 현재 입력으로 계산할 때 네트워크 호출은 0회였습니다. [최종 평가 화면](screenshots/pattern-evaluation.jpg), [현재/과거 비교 그래프](screenshots/pattern-comparison.jpg), [모바일](screenshots/pattern-mobile.jpg). 390px 테스트에서 문서 너비/scrollWidth 모두 375px, 데스크톱은 모두 1265px이며 브라우저 오류·경고는 0개였습니다. 테스트용 로컬 서버는 검증 후 종료했습니다.
 
-# CRIME COIN DETECTOR 검증 · 2026-11-20
+# ONCHAIN ANALYST 검증 · 2026-11-20
 
 한국 시각 기준. 유료 주문·거래·가입·지갑 서명을 수행하지 않았습니다. 실제 데이터 조회와 자동 테스트를 구분합니다.
 

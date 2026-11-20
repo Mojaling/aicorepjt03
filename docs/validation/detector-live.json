@@ -95,7 +95,7 @@
     "max_assets": 6,
     "llm_configured": true,
     "coingecko_key_configured": true,
-    "notice": "CRIME는 서비스 이름입니다. 공개 데이터 기반 패턴 관찰이며 범죄 판단·투자 조언이 아닙니다."
+    "notice": "ONCHAIN ANALYST는 공개 데이터 분석 서비스입니다. 공개 데이터 기반 패턴 관찰이며 범죄 판단·투자 조언이 아닙니다."
   },
   "results": [
     {

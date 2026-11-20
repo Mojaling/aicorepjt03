@@ -26,8 +26,8 @@ class DetectorService:
     def start(self):
         if self.thread and self.thread.is_alive():return
         self.stopped.clear()
-        self.thread=Thread(target=self._loop,name="crime-market",daemon=True)
-        self.chain_thread=Thread(target=self._chain_loop,name="crime-onchain",daemon=True)
+        self.thread=Thread(target=self._loop,name="onchain-market",daemon=True)
+        self.chain_thread=Thread(target=self._chain_loop,name="onchain-chain",daemon=True)
         self.thread.start();self.chain_thread.start()
         self.patterns.start()
 
@@ -48,7 +48,7 @@ class DetectorService:
                 "interval_seconds":self.settings.detector_interval_seconds,"chains":[1,56],"max_assets":self.settings.detector_max_assets,
                 "llm_configured":self.settings.llm_configured,"coingecko_key_configured":bool(self.settings.coingecko_demo_key.get_secret_value()),
                 'pattern_library':self.patterns.status(),'universe_limit':self.settings.pattern_universe_size,
-                "notice":"CRIME는 서비스 이름입니다. 공개 데이터 기반 패턴 관찰이며 범죄 판단·투자 조언이 아닙니다."}
+                "notice":"ONCHAIN ANALYST는 공개 데이터 분석 서비스입니다. 공개 데이터 기반 패턴 관찰이며 범죄 판단·투자 조언이 아닙니다."}
 
     def cancelled(self):return self.stopped.is_set() or not self.store.control()["enabled"]
 

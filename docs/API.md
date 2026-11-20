@@ -125,7 +125,7 @@ Agent 실행 중 개별 Tool 실패는 실행 기록·보고서의 `tool_failure
 실행 결과 추가 필드: `architecture`, `agent_llm_calls`, `execution_audit`, `excluded_candidates`, `worker_requests`, 문서의 `citations`, 일정의 `calendar`. 역할별 호출 수는 실패한 호출 시도도 포함한다. 토큰 보고서의 관찰 상태와 실행 로그의 규칙 판정은 별개다.
 
 원본 응답 조회에 `?event_id=N`을 주면 해당 이벤트의 응답을 반환한다. 생략하면 도구의 마지막 응답이다. 재시도 전후의 원본이 각각 보존된다. 로그 삭제는 해당 실행의 평가 기록도 함께 삭제한다.
-# CRIME COIN DETECTOR v2 추가 API
+# ONCHAIN ANALYST v2 추가 API
 
 2026-11-20. 아래 추가 API는 기존 Agent/계획/로그 API와 함께 제공됩니다. `/`는 새 레이더, `/legacy.html`은 기존 화면입니다. 공통 응답은 `{ok:true,data:...}` / `{ok:false,error:{code,message}}`입니다. 키는 응답하지 않습니다.
 

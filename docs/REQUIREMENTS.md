@@ -1,4 +1,4 @@
-# 요구사항 정의서 - CHAINNOTE
+# 요구사항 정의서 - ONCHAIN ANALYST
 
 ## 도메인 선정
 

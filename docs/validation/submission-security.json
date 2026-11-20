@@ -1,0 +1,9 @@
+{
+  "project": "ONCHAIN ANALYST",
+  "git_history_blobs_scanned": 363,
+  "configured_credential_types_checked": 4,
+  "credential_matches": 0,
+  "authentication_files_in_history": 0,
+  "uploaded_checklist_sha256": "5095fd7e731842388343e07c731bb39d28a5453d86bad8bf479de70ff5e6d751",
+  "checks": "Git 전체 이력과 과거 압축본·엑셀 내부의 실제 키 값 검사. 현재 제출 파일 검사는 package_submission.py에서 별도 실행."
+}

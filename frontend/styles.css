@@ -78,6 +78,7 @@ input::-webkit-inner-spin-button {
   align-items:center;
   gap:11px;
   color:#f7faf6}
+.brand-name{display:block;line-height:1.1}.brand-name small{display:block;font-size:11px;letter-spacing:2px;margin-top:5px}.brand-mark{flex-shrink:0}
 .brand-dot {
   color:var(--lime);
   margin-left:-9px}

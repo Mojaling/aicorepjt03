@@ -39,7 +39,7 @@ async def lifespan(application):
             service.monitoring.stop()
         if not factory:get_runtime.cache_clear()
 
-app = FastAPI(title="CRIME COIN DETECTOR · 공개 데이터 행동 레이더", version="3.0.0",lifespan=lifespan,
+app = FastAPI(title="ONCHAIN ANALYST · 공개 데이터 행동 레이더", version="3.0.0",lifespan=lifespan,
               description="공개 데이터 기반 관찰 계획, 제약 판단·재계획, 실행 로그. 투자 조언이나 범죄 판단을 하지 않습니다.")
 app.add_middleware(CORSMiddleware, allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"],
                    allow_methods=["GET", "POST", "PUT", "DELETE"], allow_headers=["Content-Type"])
@@ -97,7 +97,7 @@ async def internal_error(_request: Request, _exc: Exception):
 @app.get("/health", response_model=Success[dict[str, Any]])
 def health():
     settings = get_settings()
-    return Success(data={"status": "ok", "service":"CRIME COIN DETECTOR","supported_chain_ids":[1,56],"chain_id": 1, "network": "ethereum",
+    return Success(data={"status": "ok", "service":"ONCHAIN ANALYST","supported_chain_ids":[1,56],"chain_id": 1, "network": "ethereum",
                          "api_key_configured": bool(settings.api_key.get_secret_value()),
                          "llm_configured": settings.llm_configured, "llm_model": settings.llm_model or None,
                          "upstream_checked": False})

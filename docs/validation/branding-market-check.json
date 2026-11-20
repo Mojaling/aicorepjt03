@@ -1,0 +1,10 @@
+{
+  "checked_at": 1795155252.5348492,
+  "purpose": "ONCHAIN ANALYST 명칭 변경 후 단일 자산의 공개 현물·사례 비교 화면 확인. 새 탐지 성능 평가가 아닙니다.",
+  "asset_id": "pieverse",
+  "source": "Gate",
+  "candles": 199,
+  "data_as_of": 1795154400,
+  "pattern_score": 77.79362349423279,
+  "scope": "별도 임시 DB에서 조회. 기존 실행 DB와 기존 과거 평가 결과는 변경하지 않았습니다."
+}

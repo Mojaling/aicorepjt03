@@ -172,8 +172,8 @@ class StoreAndAPITests(unittest.TestCase):
         service.detector.asset.side_effect=self.store.latest
         app.dependency_overrides[get_runtime]=lambda:service
         with TestClient(app) as client:
-            self.assertIn("CRIME COIN DETECTOR",client.get('/').text)
-            self.assertIn("CHAINNOTE",client.get('/legacy.html').text)
+            self.assertIn("ONCHAIN ANALYST",client.get('/').text)
+            self.assertIn("ONCHAIN ANALYST",client.get('/legacy.html').text)
             self.assertEqual(len(client.get('/api/detector/rules').json()['data']['rules']),4)
             self.assertEqual(client.post('/api/detector/rules',json={"name":"invalid"}).status_code,422)
             self.assertEqual(client.get('/api/detector/assets/unknown').status_code,404)

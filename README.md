@@ -37,8 +37,8 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }   # 아래 절차대�
 
 | 화면 | 주소 |
 |---|---|
-| Agent 관찰 플래너·저장한 계획·실행 기록·문서·일정 (CHAINNOTE) | http://127.0.0.1:8001/legacy.html |
-| 확장 기능: CRIME COIN DETECTOR 레이더 | http://127.0.0.1:8001/ |
+| Agent 관찰 플래너·저장한 계획·실행 기록·문서·일정 | http://127.0.0.1:8001/legacy.html |
+| 확장 기능: ONCHAIN ANALYST 레이더 | http://127.0.0.1:8001/ |
 | API 문서(Swagger) | http://127.0.0.1:8001/docs |
 
 API와 화면을 같은 서버에서 제공합니다(단일 프로세스 기준). 서버를 끄려면 `Ctrl+C`를 누릅니다.
@@ -161,10 +161,11 @@ flowchart LR
 
 | 제출처 | 파일 |
 |---|---|
-| 개인 GitLab 프로젝트 | `AI 코어프로젝트3_ONCHAIN ANALYST_광주4반.zip`: Git 추적 산출물 전체(`.env`·`data/`·`.venv/`·`tmp/` 제외) |
-| 광주4반 GitLab `AICorePJT03` | `README_이원희.md`: 이 README |
+| 개인 GitLab 프로젝트 | [AI 코어프로젝트3_ONCHAIN ANALYST_광주_4반_이원희.zip](<AI 코어프로젝트3_ONCHAIN ANALYST_광주_4반_이원희.zip>): 산출물 8종과 증빙을 포함한 제출 압축본 |
 
-## 확장 기능: CRIME COIN DETECTOR 레이더
+제공받은 최종 체크리스트를 내용 변경 없이 포함했습니다(통과 31, 미확인 1). 압축본에는 `.env`, 캘린더 인증 파일, 실행 DB, 가상환경과 임시 파일을 넣지 않습니다. [제출 기록·체크리스트 원본 해시·재압축 방법](docs/SUBMISSION.md). 압축본은 자기 자신이나 이전 압축본을 포함하지 않습니다.
+
+## 확장 기능: ONCHAIN ANALYST 레이더
 
 과제 Agent와 별도로, 메인 화면(`/`)에서 **자동 탐색 시작** 한 번으로 CEX 상장 후보를 찾고 현물·선물·Ethereum/BSC 온체인 근거가 겹치는 흐름을 관찰하는 레이더를 제공합니다. 기본 후보는 시총 USD 1M 이상·24h 거래량 $100K 이상·ETH/BSC 주소 매핑·CEX 활성 현물이 확인된 자산이며, 시총 순 최대 3,000개에서 최대 30개를 골라 6개씩 순환합니다. 기본 탐지·가설 재생은 LLM을 쓰지 않습니다.
 
