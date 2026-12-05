@@ -19,7 +19,7 @@ AI 코어 프로젝트 3회차 · 광주4반 · 이원희
 | 3 | Tool 정의서 | [docs/TOOLS.md](docs/TOOLS.md): Tool별 이름·설명·입력·출력·실패 코드, 등록·확장 방법, 출처·한도·약관 |
 | 4 | API 명세서 | [docs/API.md](docs/API.md): 대화·계획·실행 로그 API. 실행 중에는 `/docs`(Swagger) |
 | 5 | 검증 결과 | [docs/VERIFICATION.md](docs/VERIFICATION.md): 대표 시나리오 기록·처리 시간·차이와 수정 · [대표 요청 전체 실행 로그(재계획 포함)](docs/validation/live-run.json) · [항목별 실행 결과 화면·로그](docs/validation/self-check/) |
-| 6 | 셀프 체크리스트 | [셀프체크리스트_결과.xlsx](docs/validation/self-check/셀프체크리스트_결과.xlsx) · [점검 결과 정리](docs/validation/self-check/SELF_CHECK_RESULT.md): 32개 중 통과 31, 미확인 1 |
+| 6 | 셀프 체크리스트 | `셀프체크리스트_결과.xlsx`(팀원 이름이 있어 공개 저장소에서는 뺐습니다) · [점검 결과 정리](docs/validation/self-check/SELF_CHECK_RESULT.md): 32개 중 통과 31, 미확인 1 |
 | 7 | 구현 소스코드 | `app/`(FastAPI 백엔드), `app/agent/`(Agent), `app/tools/`(Tool), `frontend/`(화면), `tests/`(테스트 167개) |
 | 8 | README.md | 이 문서 |
 
